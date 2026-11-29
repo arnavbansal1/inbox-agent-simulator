@@ -71,8 +71,10 @@ I chose a bounded workflow with one model call per message. The alternatives wer
 
 ## From a correction to a rule
 
-![From a CSR correction to a rule: candidate, owner approval, regression rerun, rollback](img/flow_correction_to_rule.png)
+![The intended flow from a CSR correction to a rule: candidate, owner approval, regression run, activation, rollback](img/flow_correction_to_rule.png)
+
+*The figure shows the intended production order. The simulator does not enforce it: see the second paragraph below.*
 
 A correction becomes an inactive candidate. The requirement is that a candidate becomes an active rule only when both things have happened: the site owner approved it, and the regression set passed. Approval alone must not activate a rule. Code refuses any candidate that touches sending, authorization or draft-only operation, and a version can be rolled back.
 
-The simulator is narrower than that requirement. Two staged corrections and a button stand in for the flow. Clicking approve creates the new configuration version at once and then shows the regression rerun and what changed. Holding activation until the rerun passes is not built.
+The simulator is narrower than that requirement. Two staged corrections and a button stand in for the flow. Clicking approve creates the new configuration version at once and then shows the regression rerun and what changed. The displayed rerun is information only: it does not gate activation. Holding the existing version active until the rerun passes is a production control that is not built.
