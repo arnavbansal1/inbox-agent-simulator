@@ -162,6 +162,26 @@ p{margin:6px 0;max-width:76ch}
 body.focus header .sub, body.focus header .strip, body.focus header .terms{display:none}
 body.focus .bench{grid-template-columns:minmax(310px,1fr) minmax(350px,1.3fr)} body.focus .bench>:first-child{display:none!important} body.focus #factsPanel{display:none}
 @media (prefers-reduced-motion:no-preference){.st{transition:opacity .25s, box-shadow .25s}}
+
+/* ---------- the 12 emails, step by step ---------- */
+.sb-pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.sb-pick button{text-align:left;border:1px solid var(--line);border-left:5px solid var(--hold);background:var(--panel);color:var(--ink);border-radius:5px;padding:7px 9px;cursor:pointer;font:inherit;min-width:0}
+.sb-pick button b{display:block;font-size:12px;color:var(--muted);letter-spacing:.04em} .sb-pick button span{font-size:13px;line-height:1.25;display:block}
+.sb-pick button[aria-pressed=true]{border-color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft)}
+.sb-pick button.o-good{border-left-color:var(--good)} .sb-pick button.o-acc{border-left-color:var(--accent)} .sb-pick button.o-warn{border-left-color:var(--human)}
+.sb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:start}
+.sb h3{margin:0 0 6px;font-size:15px} .sb .cap{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+.sb-step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);opacity:.18;transition:opacity .35s}
+.sb-step.on{opacity:1} .sb-step:last-child{border-bottom:0}
+.sb-step .num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--code-soft);color:var(--code)}
+.sb-step.s-stop .num,.sb-step.s-flag .num{background:var(--human-soft);color:var(--human)} .sb-step.s-skip .num{background:var(--hold-soft);color:var(--hold)} .sb-step.s-block .num{background:var(--crit-soft);color:var(--crit)}
+.sb-step .ttl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:600} .sb-step .say{margin-top:2px;font-size:14px;line-height:1.4}
+.sb-step ul{margin:4px 0 0;padding-left:18px;font-size:13.5px;line-height:1.4} .sb-step.s-skip .say{color:var(--muted)}
+.sb-rule{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:0 7px;line-height:1.6;background:var(--warn-soft);color:var(--warn);margin:4px 6px 0 0}
+.sb-out{border:2px solid var(--accent);border-radius:6px;padding:11px 13px;margin-top:14px;opacity:.18;transition:opacity .35s} .sb-out.on{opacity:1}
+.sb-out .big{font-size:17px;font-weight:700;margin-bottom:4px}
+.sb-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+@media (max-width:900px){.sb{grid-template-columns:1fr}.sb-pick{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -174,6 +194,7 @@ body.focus .bench{grid-template-columns:minmax(310px,1fr) minmax(350px,1.3fr)} b
     <nav role="tablist">
       <button id="demoBtn" type="button">▶ 90-second demo</button><button id="tourBtn" class="tour" type="button">Full tour</button>
       <button role="tab" data-tab="op" aria-selected="true" type="button">Operator</button>
+      <button role="tab" data-tab="st" aria-selected="false" type="button">▶ The 12 emails, step by step</button>
       <button role="tab" data-tab="hw" aria-selected="false" type="button">How it works</button>
       <button role="tab" data-tab="ev" aria-selected="false" type="button">Evaluation</button>
       <button role="tab" data-tab="ru" aria-selected="false" type="button">Corrections and rules</button>
@@ -182,7 +203,7 @@ body.focus .bench{grid-template-columns:minmax(310px,1fr) minmax(350px,1.3fr)} b
     </nav>
   </div>
   <div class="strip" id="strip"></div>
-  <div class="terms"><b>Terms</b> ATP available to promise · WMS warehouse management system · CSR customer service representative · POU point of use · ASN advance shipping notice · OBO, WH order numbers · K60, K40, K20 Altavia's program codes</div>
+  <div class="terms"><b>Terms</b> ATP available to promise · WMS warehouse management system · CSR customer service representative · POU point of use · ASN advance shipping notice · WH warehouse order number · OBO the order number requesters cite · K60, K40, K20 Altavia's program codes</div>
 </header>
 <div class="ov" id="ov" hidden role="region" aria-label="Guided demo">
   <div><h4 id="ovT"></h4><p id="ovP"></p></div>
@@ -203,6 +224,7 @@ body.focus .bench{grid-template-columns:minmax(310px,1fr) minmax(350px,1.3fr)} b
     </div>
     <div class="panel" style="margin-top:14px"><h2>Review queue <span class="side human">CSR sees</span></h2><div id="queue" class="scroll"></div></div>
   </section>
+  <section id="tab-st" hidden></section>
   <section id="tab-hw" hidden></section>
   <section id="tab-ev" hidden></section>
   <section id="tab-ru" hidden></section>
@@ -579,8 +601,59 @@ function renderHow(){ if ($('tab-hw').childElementCount) return;
       A([[265, 75], [300, 75]], 'gate', 282, 67), A([[545, 75], [580, 75]], 'gate', 562, 67), A([[825, 75], [860, 75]], 'gate', 842, 67), sv('text', { x: 20, y: 28, class: 'zl' }, 'TODAY: API APPROVAL PENDING') ])); }
 
 /* ---------- tabs and guided demo ---------- */
-function showTab(t){ ['op', 'hw', 'ev', 'ru', 'ab'].forEach((k) => { $('tab-' + k).hidden = k !== t; }); document.querySelectorAll('nav [role=tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'));
-  if (t === 'hw') renderHow(); if (t === 'ev') renderEval(); if (t === 'ru') renderRules(); if (t === 'ab') renderAbout(); }
+
+/* ---------- the 12 emails, step by step: one screen per sample email, the six steps of the requirements doc ---------- */
+const SB_EMAILS = [['pack-01', '01', 'Do we have enough of this part?'], ['pack-02', '02', 'Where is my order?'], ['pack-03', '03', 'Two orders shipped, not received'], ['pack-04', '04', 'Inbound shipment arrived short'], ['pack-05', '05', 'System shows stock, the bin is empty'], ['pack-06', '06', 'Delivered order is missing parts'],
+  ['pack-07', '07', 'Cancel a duplicate order'], ['pack-08', '08', 'Automated action-request notice'], ['pack-09', '09', 'How many do we have? No building'], ['pack-10', '10', 'A CSR\'s own reply on a thread'], ['pack-11', '11', 'Any update on my order? No number'], ['pack-12', '12', 'A second chase, team already looped']].filter((e) => MSG[e[0]]);
+const SB_RULES = { 1: 'Rule 1 · look up the latest status before replying', 2: 'Rule 2 · loop in the right operations team', 3: 'Rule 3 · nothing internal in customer text', 4: 'Rule 4 · team already looped: nudge it, requester off the reply', 5: 'Rule 5 · destination from the order, never the signature', 6: 'Rule 6 · a CSR\'s own reply: tag only', 7: 'Rule 7 · everything is a draft; To and Cc stay empty' };
+const SB_STEP_OF = { 'rule 6': 0, 'tag-only': 0, 'identity': 0, 'untrusted': 0, 'schema': 0, 'thread_state': 0, 'resolve': 1, 'authorization': 1, 'conflict': 1, 'api off': 2, 'lookup failed': 2, 'response check': 2, 'source check': 2, 'ATP': 3, 'route': 3, 'policy': 3, 'rule 4': 3, 'rule 5': 3, 'change request': 4, 'exception': 4, 'lifecycle': 5 };
+let SB_CUR = null, SB_TIMER = null, SB_CACHE = {};
+const SB_API = { atp: 'ATP', inventory: 'Inventory', order_details: 'Order details', order_milestones: 'Order milestones', order_pou: 'Point-of-use record' };
+const SB_WHY = { nonreceipt_reported: 'the requester says an order did not arrive, and finding it needs a person', classification_pending_policy: 'the site has not yet decided how this kind of email is handled', requester_contradicts_wms_record: 'what the requester sees on the shelf contradicts the warehouse record', change_request_program_unresolved: 'it asks to change an order, and the program is unknown', program_unresolved: 'the program is unknown', identifier_unresolved: 'there is no part or order number to look up', repeat_chase_internal_team_already_looped: 'the requester is chasing and a team is already working on it' };
+const sbNice = (v) => { if (v == null) return 'nothing returned'; if (typeof v !== 'object') return String(v); if (Array.isArray(v)) return v.map(sbNice).join('; ');
+  const t = Object.entries(v).map(([k, x]) => k.replace(/_/g, ' ') + ' ' + (x == null ? 'not recorded' : typeof x === 'object' ? (Array.isArray(x) ? '(' + x.map(sbNice).join('; ') + ')' : '(' + sbNice(x) + ')') : x)).join(' · '); return t.length > 230 ? t.slice(0, 227) + '…' : t; };
+function storyRec(id){ if (SB_CACHE[id]) return SB_CACHE[id]; const keep = { W, S, SNAP, LAST, SRCOF }; let rec;
+  try { W = baseWorld(); S = new HP.State(); threadOf(id).forEach((m) => { runMessage(m.message_id, recFor(m) || labelFor(m)); }); const m = MSG[id]; rec = runMessage(id, recFor(m) || labelFor(m)); }
+  finally { W = keep.W; S = keep.S; SNAP = keep.SNAP; LAST = keep.LAST; SRCOF = keep.SRCOF; }
+  SB_CACHE[id] = rec; return rec; }
+function storySteps(r){ const I = r.interpretation, st = stageStates(r), by = [[], [], [], [], [], []];
+  r.rules_applied.forEach((x) => { const k = SB_STEP_OF[x.id]; by[k == null ? 3 : k].push(x.text); });
+  const ended = st[1][0] === 'stop', pr = r.program_resolution, tools = r.trace.filter((t) => t.step === 'tool'), off = r.trace.some((t) => t.step === 'tool_skipped'), ids = r.rules_applied.map((x) => x.id);
+  const idText = Object.entries(r.identifiers).filter(([, v]) => v && v.length).map(([k, v]) => k.replace(/_/g, ' ').replace(/s$/, '').replace(/^obo/, 'OBO').replace(/^wh order/, 'WH order') + ' ' + v.join(', ')).join(' · ') || 'no part or order number';
+  const kind = { request: 'A person is asking for something, so it needs a reply.', csr_reply: 'This is a CSR\'s own reply. It is tagged and the agent stops.', automated_notification: 'This is an automated notice. It is tagged and the agent stops.', other: 'Not a request the agent recognizes.' }[I.message_kind] || '';
+  const S6 = [];
+  S6.push({ name: 'Screen', who: [['model', 'Model reads'], ['code', 'Code decides']], state: ended ? 'stop' : 'done', say: ended && r.disposition !== 'tag_only' ? 'The agent stops here and a person takes it.' : kind, items: by[0], rules: ids.includes('rule 6') ? [6] : [] });
+  S6.push({ name: 'Resolve', who: [['model', 'Model reads'], ['code', 'Code decides']], state: ended ? 'skip' : st[2][0] === 'done' ? 'done' : 'block',
+    say: ended ? 'Not reached.' : 'Request: ' + I.request_type.replace(/_/g, ' ') + (I.is_follow_up ? ' (a follow-up)' : '') + ' · ' + idText + '. ' + (pr && pr.status === 'resolved' ? 'Program ' + pr.program + ', from ' + pr.source + '.' : pr && pr.status === 'conflict' ? 'The program evidence conflicts, so no warehouse lookup is allowed.' : pr && pr.status === 'resolved_unauthorized' ? 'Program ' + pr.program + ', but the agent may not query it.' : pr ? 'No building and no program written, so no warehouse lookup is allowed.' : 'No program is needed for this message.'), items: by[1], rules: [] });
+  S6.push({ name: 'Look up', who: [['code', 'Code · read-only tools']], state: ended ? 'skip' : st[3][0],
+    say: ended ? 'Not reached.' : tools.length ? tools.length + (tools.length === 1 ? ' read-only lookup' : ' read-only lookups') + ' in the warehouse system' + (r.program ? ', program ' + r.program : '') + ':' : off ? 'The warehouse APIs are not authorized yet, so nothing is looked up.' : 'No lookup. ' + (pr && pr.status !== 'resolved' ? 'There is no program to look up under.' : 'None is needed.'),
+    items: tools.map((t) => (SB_API[t.api] || t.api) + ' for ' + t.key + ': ' + (t.status === 'ok' ? sbNice(t.response) : t.status.replace(/_/g, ' '))).concat(by[2]), rules: tools.length ? [1] : [] });
+  S6.push({ name: 'Apply rules', who: [['code', 'Code']], state: ended ? 'skip' : by[3].length ? 'done' : 'skip', say: ended ? 'Not reached.' : by[3].length ? '' : 'Nothing to apply.', items: by[3], rules: [ids.includes('rule 4') ? 4 : 0, ids.includes('rule 5') ? 5 : 0, ids.includes('route') && r.draft ? 2 : 0].filter(Boolean) });
+  S6.push({ name: 'Check exceptions', who: [['code', 'Code']], state: ended ? 'skip' : r.exception_reason ? 'flag' : 'done', say: ended ? 'Not reached.' : r.exception_reason ? 'A person must own this: ' + (SB_WHY[r.exception_reason] || String(r.exception_reason).replace(/_/g, ' ')) + '.' + (r.urgent ? ' Marked urgent.' : '') : 'No exception.', items: by[4], rules: [] });
+  const v = r.trace.find((t) => t.step === 'validation');
+  S6.push({ name: 'Validate and review', who: [['code', 'Code checks'], ['human', 'A CSR reviews']], state: r.draft ? 'done' : r.disposition === 'tag_only' ? 'skip' : 'flag',
+    say: r.draft ? (v && v.result === 'passed' ? 'Code checked the recipients, any time promise and every figure. ' : '') + 'The draft waits in the mailbox with To and Cc empty. A CSR reads it, adds the recipients and sends.' : r.disposition === 'tag_only' ? 'No draft, so nothing to review.' : 'No draft. ' + (r.human_owner || 'A CSR') + ' picks it up from the review queue.',
+    items: by[5], rules: r.draft ? (r.draft.kind === 'separate_internal_draft' ? [7] : [3, 7]) : [] });
+  return S6; }
+function storyPlay(all){ clearInterval(SB_TIMER); const els = [...document.querySelectorAll('#tab-st .sb-step, #tab-st .sb-out')]; if (all) { els.forEach((e) => e.classList.add('on')); return; }
+  els.forEach((e) => e.classList.remove('on')); let i = 0; const tick = () => { if (i >= els.length) { clearInterval(SB_TIMER); return; } els[i++].classList.add('on'); }; tick(); SB_TIMER = setInterval(tick, 900); }
+function renderStory(id, all){ SB_CUR = id || SB_CUR || SB_EMAILS[0][0]; const box = $('tab-st'), m = MSG[SB_CUR], r = storyRec(SB_CUR), d = DISP[r.disposition] || [r.disposition, 'hold'], steps = storySteps(r), meta = SB_EMAILS.find((e) => e[0] === SB_CUR), n = SB_EMAILS.indexOf(meta);
+  const whoTxt = { done: '', stop: 'Stops here', skip: 'Not needed', flag: 'A person', block: 'Blocked' };
+  put(box,
+    h('div', { class: 'sb-pick' }, SB_EMAILS.map((e) => { const rr = storyRec(e[0]), dd = DISP[rr.disposition] || ['', 'hold']; return h('button', { type: 'button', class: 'o-' + dd[1], 'aria-pressed': e[0] === SB_CUR ? 'true' : 'false', onclick: () => renderStory(e[0]) }, h('b', {}, 'EMAIL ' + e[1]), h('span', {}, e[2])); })),
+    h('div', { class: 'sb-bar' }, h('button', { class: 'btn primary', type: 'button', onclick: () => storyPlay(false) }, '▶ Play again'), h('button', { class: 'btn', type: 'button', onclick: () => storyPlay(true) }, 'Show all steps'), h('button', { class: 'btn', type: 'button', disabled: n <= 0 ? '' : null, onclick: () => renderStory(SB_EMAILS[n - 1][0]) }, '← Previous email'), h('button', { class: 'btn', type: 'button', disabled: n >= SB_EMAILS.length - 1 ? '' : null, onclick: () => renderStory(SB_EMAILS[n + 1][0]) }, 'Next email →'),
+      h('span', { class: 'note' }, 'Each email runs through the same six steps. Recorded model reading, mocked warehouse data, nothing sent.')),
+    h('div', { class: 'sb' },
+      h('div', {}, h('div', { class: 'panel' }, h('div', { class: 'pad' }, h('div', { class: 'cap' }, 'The email that arrived'), h('h3', {}, 'Email ' + meta[1] + ' · ' + meta[2]), h('div', { class: 'note' }, 'From ' + m.from), h('div', { class: 'note' }, 'Subject: ' + m.subject), h('pre', { class: 'email' }, m.body))),
+        h('div', { class: 'sb-out' }, h('div', { class: 'cap' }, 'What the agent leaves in the mailbox'), h('div', { class: 'big' }, d[0]), h('div', { class: 'row' }, r.tags.length ? r.tags.map((t) => pill('Tag: ' + t, 'hold')) : pill('No tag yet', 'hold'), r.urgent ? pill('Urgent', 'crit') : null, pill(r.human_owner ? r.human_owner + ' owns it' : r.disposition === 'tag_only' ? 'No reply needed' : 'A CSR reviews and sends', r.human_owner ? 'warn' : 'good')),
+          r.draft ? h('div', { class: 'draft', style: 'margin-top:9px' }, h('div', { class: 'hdr' }, h('strong', {}, r.draft.kind === 'separate_internal_draft' ? 'Internal-only draft · not sent' : 'Reply draft · not sent'), h('span', {}, 'To: (empty)'), h('span', {}, 'Cc: (empty)')), h('div', { class: 'rb' }, r.draft.recipients_block), h('div', {}, r.draft.body)) : h('div', { class: 'nodraft', style: 'margin-top:9px' }, r.disposition === 'tag_only' ? 'No draft. The message is tagged and stays visible in the inbox.' : 'No draft. A person owns this message.'))),
+      h('div', { class: 'panel' }, h('div', { class: 'pad', style: 'padding-bottom:4px' }, h('div', { class: 'cap' }, 'What the agent does, step by step')),
+        steps.map((s, i) => h('div', { class: 'sb-step s-' + s.state }, h('div', { class: 'num' }, String(i + 1)),
+          h('div', {}, h('div', { class: 'ttl' }, s.name, s.who.map((w) => h('span', { class: 'side ' + w[0] }, w[1])), whoTxt[s.state] ? pill(whoTxt[s.state], s.state === 'skip' ? 'hold' : s.state === 'block' ? 'crit' : 'warn') : null),
+            s.say ? h('div', { class: 'say' }, s.say) : null, s.items.length ? h('ul', {}, s.items.map((t) => h('li', {}, t))) : null, s.rules.map((k) => h('span', { class: 'sb-rule' }, SB_RULES[k]))))))));
+  storyPlay(!!all); }
+function showTab(t){ ['op', 'st', 'hw', 'ev', 'ru', 'ab'].forEach((k) => { $('tab-' + k).hidden = k !== t; }); document.querySelectorAll('nav [role=tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'));
+  if (t === 'st') renderStory(); if (t === 'hw') renderHow(); if (t === 'ev') renderEval(); if (t === 'ru') renderRules(); if (t === 'ab') renderAbout(); }
 document.querySelectorAll('nav [role=tab]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
 $('resetBtn').addEventListener('click', () => { resetMailbox(); renderAll(); });
 async function go(ids, prep){ resetMailbox(); INTERP_SRC = 'recorded'; if (prep) prep(); for (const id of ids) { CUR = id; await processCurrent(); } showTab('op'); window.scrollTo(0, 0); }
@@ -604,7 +677,7 @@ function demo(i){ STEP = i; const on = !(i < 0 || i >= STEPS.length); document.b
 $('demoBtn').addEventListener('click', () => { STEPS = SHORT; demo(0); }); $('tourBtn').addEventListener('click', () => { STEPS = TOUR; demo(0); });
 $('ovN').addEventListener('click', () => demo(STEP + 1 >= STEPS.length ? -1 : STEP + 1)); $('ovB').addEventListener('click', () => demo(STEP - 1)); $('ovX').addEventListener('click', () => demo(-1));
 resetMailbox(); renderStrip(); renderAll(); if (location.hash === '#evaluation') showTab('ev');
-window.__hp = { demo, showTab, runLiveBatch, state: () => ({ S, W, LAST, LIVE_RUN, CONFIG }) };
+window.__hp = { demo, showTab, renderStory, storyRec, storySteps, runLiveBatch, state: () => ({ S, W, LAST, LIVE_RUN, CONFIG }) };
 </script>
 </body>
 </html>

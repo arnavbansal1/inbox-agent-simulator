@@ -36,6 +36,10 @@ In every step the To and Cc fields stay empty, and the draft waits for a CSR.
 
 ![Step 4: the order record as a tracker, with each milestone's date and the ship-to](docs/img/demo_order_status.png)
 
+**Every sample email, step by step.** The tab "The 12 emails, step by step" plays each email through the six workflow steps: who acts at each step (model, code or a person), the lookups made, the rules applied, and what is left in the mailbox.
+
+![One email played through the six steps, with the rule applied at each](docs/img/demo_step_by_step.png)
+
 ## How it works
 
 Violet is the model, green is code, orange is a person. Dashed boxes are mocked in the simulator.
