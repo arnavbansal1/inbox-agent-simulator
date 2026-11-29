@@ -68,6 +68,6 @@ Optional: `pip install deepeval`, then `python3 harness/deepeval_toolcheck.py <o
 
 - Synthetic email, small samples. One person directed the agent, the development fixtures and the development key.
 - The independent review was AI-assisted, not adjudicated by a domain expert.
-- Draft wording quality is untested. Returned-program validation covers Order Details only, timestamps get a format check only, and sender identity and requester entitlement are not established.
+- The template drafts were evaluated with deterministic checks. Comprehensive semantic quality and free-form generation were not evaluated. Returned-program validation covers Order Details only, timestamps get a format check only, and sender identity and requester entitlement are not established.
 - Thread behavior is shown against synthetic mocks, not a real mailbox.
 - The page runtime did not report which model answered; runs record the prompt version and time.

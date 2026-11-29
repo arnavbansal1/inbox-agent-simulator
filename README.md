@@ -10,7 +10,7 @@ This is a small test bench for a requirements document, not a deployed agent. It
 
 > **Scope of the evidence.** Everything here is development evidence on synthetic email. The mailbox and the warehouse system are mocked. Nothing can be sent. None of these results satisfies a production release gate.
 >
-> **This public copy uses stand-ins.** Company, mailbox and people names, part, order and location numbers, program and building codes, and a few tag names were replaced, and the sample emails were reworded, all after the runs were made. The recorded model readings were produced on the original wording. A replay of the public inputs reproduces the recorded outputs, and the scores are unchanged. This is not a full anonymization: the scenario and its operating rules are the same.
+> **This public copy uses stand-ins.** Company, mailbox and people names, part, order and location numbers, program and building codes, and a few tag names were replaced, and the sample emails were reworded, all after the runs were made. The recorded model readings were produced on the original wording. A replay of the public inputs reproduces the recorded outputs, and the scores are unchanged. That shows replay equivalence under the modified inputs and grader patterns, not that the model is robust to the reworded emails. This is not a full anonymization: the scenario and its operating rules are the same. Details are in [`VERSIONS.md`](VERSIONS.md).
 
 **Who did what.** I designed and directed the requirements and the evaluation approach. Claude implemented the simulator. GPT wrote and graded the ten independent cases.
 
@@ -110,7 +110,7 @@ The three failures from the independent first run were the most useful result: i
 | Draft wording | Templates filled by code. No model wording pass |
 | Mailbox and the five WMS lookups | Mocked from fixture data |
 | Sending, moving mail, WMS writes | Not built. No code path sends or writes |
-| Site-owner approval of a rule | Simulated by a button |
+| Site-owner approval of a rule | Simulated by a button. Holding activation until the regression rerun passes is not built |
 | CSR review queue and monitoring | Proposed in the ARD, not built. The Operator tab is a demonstration view |
 | Sender authentication, requester entitlement | Not built. Production work |
 | Human expert adjudication, live mail | Not done |

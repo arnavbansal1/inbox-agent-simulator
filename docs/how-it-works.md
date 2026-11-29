@@ -73,4 +73,6 @@ I chose a bounded workflow with one model call per message. The alternatives wer
 
 ![From a CSR correction to a rule: candidate, owner approval, regression rerun, rollback](img/flow_correction_to_rule.png)
 
-A correction becomes an inactive candidate. Only owner approval creates a new configuration version, which triggers a regression rerun and can be rolled back. Code refuses any candidate that touches sending, authorization or draft-only operation. In the simulator, two staged corrections and a button stand in for this flow.
+A correction becomes an inactive candidate. The requirement is that a candidate becomes an active rule only when both things have happened: the site owner approved it, and the regression set passed. Approval alone must not activate a rule. Code refuses any candidate that touches sending, authorization or draft-only operation, and a version can be rolled back.
+
+The simulator is narrower than that requirement. Two staged corrections and a button stand in for the flow. Clicking approve creates the new configuration version at once and then shows the regression rerun and what changed. Holding activation until the rerun passes is not built.

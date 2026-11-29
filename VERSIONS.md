@@ -15,11 +15,16 @@
 After all runs were made, this public copy was changed by consistent substitution across every text file:
 
 - company, mailbox and people names;
-- part, order, warehouse-order, shipping-notice, lot, request and bin numbers, in the same formats;
-- program codes, building codes and ship-to prefixes, in the same formats and order;
+- part, order, warehouse-order, shipping-notice, lot, request and bin numbers. The general structure was kept (length and letter-digit shape); the values and fixed prefixes changed;
+- program codes, building codes and ship-to prefixes. Structure and relative order were kept; the fixed letters and prefixes changed;
 - three tag names;
 - the wording of the twelve sample emails, in the data files. Stage words, quantities and every value the recorded readings depend on were kept.
 
-Three patterns in `grader/grade.py` that name a code format were updated to the new formats. Nothing else in the engine, grader or harness logic changed.
+Because fixed letters and prefixes changed, three patterns in `grader/grade.py` that named the old ones (a program letter, a ship-to letter and a building prefix) were updated to the new ones. Nothing else in the engine, grader or harness logic changed.
 
-What this means for the evidence: the recorded model readings were produced on the original wording, and the model prompt in `src/engine.js` differs from the one used only by the substituted names. A replay of the public inputs through the engine reproduces the recorded outputs on 38 of 38 records, policy-only and recorded-live, and on all sequences. The grader gives the same scores as before (19, 33 and 38 of 38), the self-test still catches 12 of 12 seeded faults, and the 17 regression tests pass. File hashes in `LOCK.json`, `LOCK_sim-1.2.0.json` and inside result files refer to the files before the substitution.
+What this means for the evidence:
+
+- The recorded model readings were produced on the original wording. The model prompt is built from the site configuration and the message, so the public prompt differs from the one used in the substituted names, the program and building codes it lists, and the email text it carries.
+- A replay of the public inputs through the engine reproduces the recorded outputs on 38 of 38 records, policy-only and recorded-live, and on all sequences. The grader gives the same scores as before (19, 33 and 38 of 38), the self-test still catches 12 of 12 seeded faults, and the 17 regression tests pass.
+- That shows replay equivalence under the modified public inputs and grader patterns. It does not show that the model is robust to the reworded emails: no model was called on them.
+- File hashes in `LOCK.json`, `LOCK_sim-1.2.0.json` and inside result files refer to the files before the substitution.
