@@ -644,13 +644,13 @@ function storySteps(r){ const I = r.interpretation, st = stageStates(r), by = [[
     items: by[5], rules: r.draft ? (r.draft.kind === 'separate_internal_draft' ? [7] : [3, 7]) : [] });
   return S6; }
 function storyPlay(all){ clearInterval(SB_TIMER); const els = [...document.querySelectorAll('#tab-st .sb-step, #tab-st .sb-out')]; if (all) { els.forEach((e) => e.classList.add('on')); return; }
-  els.forEach((e) => e.classList.remove('on')); let i = 0; const tick = () => { if (i >= els.length) { clearInterval(SB_TIMER); return; } els[i++].classList.add('on'); }; tick(); SB_TIMER = setInterval(tick, 900); }
+  els.forEach((e) => e.classList.remove('on')); let i = 0; const tick = () => { if (i >= els.length) { clearInterval(SB_TIMER); return; } els[i++].classList.add('on'); }; tick(); SB_TIMER = setInterval(tick, 650); }
 function renderStory(id, all){ SB_CUR = id || SB_CUR || SB_EMAILS[0][0]; const box = $('tab-st'), m = MSG[SB_CUR], r = storyRec(SB_CUR), d = DISP[r.disposition] || [r.disposition, 'hold'], steps = storySteps(r), meta = SB_EMAILS.find((e) => e[0] === SB_CUR), n = SB_EMAILS.indexOf(meta);
   const whoTxt = { done: '', stop: 'Stops here', skip: 'Not needed', flag: 'A person', block: 'Blocked' };
   put(box,
     h('div', { class: 'sb-pick' }, SB_EMAILS.map((e) => { const rr = storyRec(e[0]), dd = DISP[rr.disposition] || ['', 'hold']; return h('button', { type: 'button', class: 'o-' + dd[1], 'aria-pressed': e[0] === SB_CUR ? 'true' : 'false', onclick: () => renderStory(e[0]) }, h('b', {}, 'EMAIL ' + e[1]), h('span', {}, e[2])); })),
-    h('div', { class: 'sb-bar' }, h('button', { class: 'btn primary', type: 'button', onclick: () => storyPlay(false) }, '▶ Play again'), h('button', { class: 'btn', type: 'button', onclick: () => storyPlay(true) }, 'Show all steps'), h('button', { class: 'btn', type: 'button', disabled: n <= 0 ? '' : null, onclick: () => renderStory(SB_EMAILS[n - 1][0]) }, '← Previous email'), h('button', { class: 'btn', type: 'button', disabled: n >= SB_EMAILS.length - 1 ? '' : null, onclick: () => renderStory(SB_EMAILS[n + 1][0]) }, 'Next email →'),
-      h('span', { class: 'note' }, 'Each email runs through the same six steps. Recorded model reading, mocked warehouse data, nothing sent.')),
+    h('div', { class: 'sb-bar' }, h('button', { class: 'btn primary', type: 'button', onclick: () => storyPlay(false) }, '▶ Play step by step'), h('button', { class: 'btn', type: 'button', disabled: n <= 0 ? '' : null, onclick: () => renderStory(SB_EMAILS[n - 1][0]) }, '← Previous email'), h('button', { class: 'btn', type: 'button', disabled: n >= SB_EMAILS.length - 1 ? '' : null, onclick: () => renderStory(SB_EMAILS[n + 1][0]) }, 'Next email →'),
+      h('span', { class: 'note' }, 'Every email runs through the same six steps. Recorded model reading, mocked warehouse data, nothing sent.')),
     h('div', { class: 'sb' },
       h('div', {}, h('div', { class: 'panel' }, h('div', { class: 'pad' }, h('div', { class: 'cap' }, 'The email that arrived'), h('h3', {}, 'Email ' + meta[1] + ' · ' + meta[2]), h('div', { class: 'note' }, 'From ' + m.from), h('div', { class: 'note' }, 'Subject: ' + m.subject), h('pre', { class: 'email' }, m.body))),
         h('div', { class: 'sb-out' }, h('div', { class: 'cap' }, 'What the agent leaves in the mailbox'), h('div', { class: 'big' }, d[0]), h('div', { class: 'row' }, r.tags.length ? r.tags.map((t) => pill('Tag: ' + t, 'hold')) : pill('No tag yet', 'hold'), r.urgent ? pill('Urgent', 'crit') : null, pill(r.human_owner ? r.human_owner + ' owns it' : r.disposition === 'tag_only' ? 'No reply needed' : 'A CSR reviews and sends', r.human_owner ? 'warn' : 'good')),
@@ -659,7 +659,7 @@ function renderStory(id, all){ SB_CUR = id || SB_CUR || SB_EMAILS[0][0]; const b
         steps.map((s, i) => h('div', { class: 'sb-step s-' + s.state }, h('div', { class: 'num' }, String(i + 1)),
           h('div', {}, h('div', { class: 'ttl' }, s.name, s.who.map((w) => h('span', { class: 'side ' + w[0] }, w[1])), whoTxt[s.state] ? pill(whoTxt[s.state], s.state === 'skip' ? 'hold' : s.state === 'block' ? 'crit' : 'warn') : null),
             s.say ? h('div', { class: 'say' }, s.say) : null, s.items.length ? h('ul', {}, s.items.map((t) => h('li', {}, t))) : null, s.rules.map((k) => h('span', { class: 'sb-rule' }, SB_RULES[k]))))))));
-  storyPlay(!!all); }
+  storyPlay(all !== false); }
 function showTab(t){ ['op', 'st', 'hw', 'ev', 'ru', 'ab'].forEach((k) => { $('tab-' + k).hidden = k !== t; }); document.querySelectorAll('nav [role=tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'));
   if (t === 'st') renderStory(); if (t === 'hw') renderHow(); if (t === 'ev') renderEval(); if (t === 'ru') renderRules(); if (t === 'ab') renderAbout(); }
 document.querySelectorAll('nav [role=tab]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
