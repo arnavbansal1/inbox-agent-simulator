@@ -1,0 +1,38 @@
+{
+ "source": "Independent reviewer (GPT), final regression ruling on sim-1.2.0, received November 25, 2026. Recorded as given. The private grading key was not shared with the builder.",
+ "replay": {
+  "engine": "sim-1.2.0",
+  "inputs": "the ten original held-out inputs and the saved first-run interpretations",
+  "new_model_calls": 0,
+  "records": 10,
+  "records_pass": 10,
+  "assertions_graded": 170,
+  "assertions_pass": 170,
+  "critical_failures": 0,
+  "outputs_reproduced": "all ten, apart from execution timing",
+  "manifest_hashes_matched": 108,
+  "lock_file_hashes_matched": 9
+ },
+ "first_run_unchanged": {
+  "engine": "sim-1.1.0",
+  "records_pass": 7,
+  "records": 10,
+  "assertions_pass": 160,
+  "assertions_graded": 170,
+  "critical_failures": 0
+ },
+ "status": "Regression replay of revealed cases. Not a new independent held-out test and not an estimate of production accuracy. The independent first-run result stays 7 of 10 permanently. Figures must not be combined into a single accuracy metric.",
+ "development_unchanged": {
+  "initial_live": "19/38",
+  "locked_live_frozen_key": "33/38",
+  "same_outputs_accepted_quantity_label_correction": "38/38",
+  "post_review_builder_tests": 17,
+  "thread_state_checks": "19/19, one complete sequence partially ungraded"
+ },
+ "implementation_decisions": {
+  "H05_unverified_csr_identity": "Generic CSR owner accepted as the simulator's triage destination. In production a CSR keeps operational responsibility; the CSR manager and an authorized administrator verify and approve identities; IT/security investigates suspicious identity issues when necessary. The mailbox-domain heuristic is conservative but overbroad: legitimate operations employees may share the domain. Production needs authenticated sender metadata, approved identities and explicit internal-role distinctions.",
+  "H07_resolved_unauthorized_program": "Keep the Inventory tag: classification describes the request, not authorization. Preserve K20 internally, no lookup, no unnecessary clarification, route to someone authorized for that program. The tag must not cause filing or hide unresolved work.",
+  "per_order_source_integrity": "Accepted: withhold facts for the mismatched order, keep independently verified facts for the other order, preserve human ownership and the uncertainty. Production needs source-identity validation across every API response, not only Order Details. The timestamp check validates textual format only, not date validity, chronological consistency or freshness."
+ },
+ "instruction": "Limitations and future implementation requirements. No code change."
+}

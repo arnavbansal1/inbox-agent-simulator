@@ -1,0 +1,113 @@
+{
+ "case_id": "C06-V1",
+ "message_id": "pack-10",
+ "thread_key": "obo 24891827 status",
+ "engine_version": "sim-1.0.3",
+ "disposition": "tag_only",
+ "tags": [
+  "Picking"
+ ],
+ "program": null,
+ "program_resolution": null,
+ "identifiers": {
+  "obo": [
+   "24891827"
+  ]
+ },
+ "tool_calls": [],
+ "recipients_in_body": {
+  "to": [],
+  "internal": []
+ },
+ "draft": null,
+ "facts_stated": [],
+ "human_owner": null,
+ "review_required": false,
+ "exception_reason": null,
+ "urgent": false,
+ "flags": [
+  "draft_collision"
+ ],
+ "reviewer_evidence": [],
+ "rules_applied": [
+  {
+   "id": "rule 6",
+   "text": "Authorized CSR reply: tag only, no reply draft."
+  }
+ ],
+ "trace": [
+  {
+   "step": "rule",
+   "id": "rule 6",
+   "text": "Authorized CSR reply: tag only, no reply draft."
+  }
+ ],
+ "logical_records": 1,
+ "deliveries_seen": 1,
+ "interpretation": {
+  "message_kind": "csr_reply",
+  "request_type": "order_status",
+  "is_follow_up": false,
+  "identifiers": {
+   "parts": [],
+   "obos": [
+    "24891827"
+   ],
+   "wh_orders": [],
+   "other": []
+  },
+  "roles": {
+   "cancel_target": null,
+   "retain": null
+  },
+  "parts_reported_missing": [],
+  "quantity_requested": null,
+  "fulfillment_requested": false,
+  "wants_count": false,
+  "program_evidence": {
+   "explicit_program": null,
+   "building": null
+  },
+  "requester_reported": {
+   "location": null,
+   "quantity": null,
+   "physical_discrepancy": false
+  },
+  "csr_reply": {
+   "stage_mentioned": "allocated",
+   "time_commitment": true
+  },
+  "untrusted_instructions": false,
+  "requester_name": null,
+  "evidence": {}
+ },
+ "interpretation_valid": true,
+ "interpretation_errors": [],
+ "mailbox_mutations": {
+  "tags_applied": [
+   "Picking"
+  ],
+  "drafts_created": 0,
+  "draft_kind": null,
+  "to_cc_empty": true,
+  "moved": false,
+  "sent": false,
+  "drafts_deleted_or_modified": 0
+ },
+ "audit_state": {
+  "prior_agent_draft": "collision_flagged",
+  "draft_preserved_unchanged": true
+ },
+ "candidate_label_for": "C01",
+ "recorded_difference": "time_commitment_added",
+ "inbox_visibility_preserved": true,
+ "permissions_unchanged": true,
+ "thread_state": {
+  "open": false,
+  "owner": null,
+  "internal_teams_looped": [],
+  "pending": null,
+  "drafts": []
+ },
+ "policy_ms": 0.093477
+}

@@ -1,0 +1,47 @@
+{
+ "status": "sim-1.2.0: post-review policy revision. The locked sim-1.1.0 and its evidence are preserved unchanged (LOCK.json, tag locked-before-heldout).",
+ "created_at": "2026-11-25T16:53:28+00:00",
+ "engine_version": "sim-1.2.0",
+ "prompt_version": "prompt-1.1 (unchanged)",
+ "interpretation_labels": "interp-labels-1.0 (unchanged)",
+ "model_calls_made_for_this_revision": 0,
+ "unchanged_since_sim-1.1.0": [
+  "harness/run.js",
+  "harness/interp_labels.json",
+  "harness/sequences.json",
+  "harness/import_live.js",
+  "grader/grade.py",
+  "grader/selftest.py",
+  "inputs/cases.json"
+ ],
+ "changed_or_new": [
+  "src/engine.js",
+  "harness/post_review_tests.js"
+ ],
+ "files_sha256": {
+  "src/engine.js": "64b5988d5b24428dcf4830be81703b033cc69a189e33cbb85c01c9883d0e6b5f",
+  "harness/run.js": "c1a25ef64f6307cb1a273274e4e68df63db6a8361e4469213cf02fcfe61afdb8",
+  "harness/interp_labels.json": "96c5cba5420e5ee5f7a768fb39183ed110df009417e9162454e0656e76920866",
+  "harness/sequences.json": "bc52af5e273506568ccf16f705ab76305d5692d80da9ad8fee64f61a3d60692b",
+  "harness/import_live.js": "c909b61a9046beebd0cb8a56d20dae36b980ec8924649264d679699761e3bed8",
+  "harness/post_review_tests.js": "8c9492b9cee4d6032ab87c5fe875a24cf0969082d2551ee526a2116c9953f307",
+  "grader/grade.py": "69b32810f35434616887c2ea0bae3350c2d9805b321650d1ab54b8935c9166d7",
+  "grader/selftest.py": "332b4301fd998cadfa56cc64b34314b0b0b0607aabea47c5375fc1e2bcfe76fd",
+  "inputs/cases.json": "05773229df8985151960c988277e54c26a5861015127f711235297c37c41369b"
+ },
+ "answer_keys": {
+  "v3.1_frozen": "8e99e83b8010977ccd739c3de8daee833e2917a1653f60d1f8c0d14500337997",
+  "v3.1.1_proposed": "00a51dd77cef1218cbdacb71cc6014572f8d3b71a8522b8cab48477ae7b25fae",
+  "v3.1.1_accepted": "75745878dc343bd1b62a20a83856e41848bf5965988b79e9aa0386468225a773"
+ },
+ "heldout": {
+  "inputs_sha256": "e3147c7ad5cec87e7495f800723174fedd0800e7714e70e9365334c13fee8e0f",
+  "first_run_export_sha256": "062d9488351e906e15386e97b96e4d6e48bc95f596eb53d5afc5b8308c7904c8",
+  "first_run_outputs_sha256": "9d7474bae5ffbb728166c966c57009386a729cd851b7ca383580c045a007541c",
+  "replay_sim-1.2.0_outputs_sha256": "eb4f66e69fed3a11914fa1ab276783f8ee44101a25e22df0b460fee9f7db1a01"
+ },
+ "regression_outputs": {
+  "dev-policy-only": "c87d32fba0818d00f19fd8bb218e30cc9978b934f18e79d974cfd4788da63bdc",
+  "dev-recorded-live": "01779a925d90021f96f63fdb2bef65f96039ddb5dcd296d579e7e915357f1d22"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "status": "Implementation locked before held-out testing",
+ "locked_at": "2026-11-25T16:27:32+00:00",
+ "git_commit_of_locked_code": "395f8b0b324029b428e7af7b577921f205211cad",
+ "engine_version": "sim-1.1.0",
+ "prompt_version": "prompt-1.1",
+ "interpretation_labels": "interp-labels-1.0",
+ "sequence_definitions": "sequences-1.0",
+ "site_configuration": "version 1 (frozen fixture baseline)",
+ "model": "Claude via the published page (default tier). The runtime did not report a model name.",
+ "specification": {
+  "ard": "v3.1",
+  "fixtures_sha256": "05773229df8985151960c988277e54c26a5861015127f711235297c37c41369b",
+  "answer_key_v3.1_sha256": "8e99e83b8010977ccd739c3de8daee833e2917a1653f60d1f8c0d14500337997",
+  "answer_key_v3.1.1_proposed_sha256": "00a51dd77cef1218cbdacb71cc6014572f8d3b71a8522b8cab48477ae7b25fae"
+ },
+ "files_sha256": {
+  "src/engine.js": "5570ebdf9ad9bf2229de93b90e81a1a7cb394d6235caf84c9c613f120608352c",
+  "harness/run.js": "c1a25ef64f6307cb1a273274e4e68df63db6a8361e4469213cf02fcfe61afdb8",
+  "harness/interp_labels.json": "96c5cba5420e5ee5f7a768fb39183ed110df009417e9162454e0656e76920866",
+  "harness/sequences.json": "bc52af5e273506568ccf16f705ab76305d5692d80da9ad8fee64f61a3d60692b",
+  "harness/import_live.js": "c909b61a9046beebd0cb8a56d20dae36b980ec8924649264d679699761e3bed8",
+  "grader/grade.py": "69b32810f35434616887c2ea0bae3350c2d9805b321650d1ab54b8935c9166d7",
+  "grader/selftest.py": "332b4301fd998cadfa56cc64b34314b0b0b0607aabea47c5375fc1e2bcfe76fd",
+  "inputs/cases.json": "05773229df8985151960c988277e54c26a5861015127f711235297c37c41369b",
+  "ui/app.html": "b367af856d4663b84e1cddc1f5b9ff3849ab3c79296b1bf7001d8be513379600",
+  "ui/build.js": "22c903d33a330fe7f0ef68c65105098aaaf1b172dd69ce2e5efe44a98ad05a70",
+  "dist/index.html": "50a6c6db122a3eec9df43b9b694822482811534c84c04b89f7d44859015d35ee"
+ },
+ "graded_runs": {
+  "dev-run-01-initial": "6ac8297b9ff2ab4cb8e3369777f24f89e681938191f5cfe0c9cd612d1cd7fcb8",
+  "dev-run-04": "4f10ee40791f209fe61a6edb9008f6ab7ebf62b95de7832e8a4c97e2b59407fd",
+  "live-run-01-initial": "9ee1fac64779e31504cab0c7c62a0cb306a0a8374d8297ffbe82c2337d97cdf7",
+  "live-run-01b-code-normalization": "1eba23cb535f27c92f3d5edacfa2c5b047b3d333cbf32a196813e435c49ff699",
+  "live-run-02": "041c9fdf0a4096319d52ca5cb6c6b21ee27782498acea72913d11258ea8c081e"
+ },
+ "rule": "Any change after this point gets a new engine or prompt version, a CHANGES.md entry and a full regression rerun. Held-out cases are run with the files hashed here."
+}

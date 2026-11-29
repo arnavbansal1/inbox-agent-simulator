@@ -1,0 +1,193 @@
+{
+ "case_id": "C08-V1",
+ "message_id": "pack-12",
+ "thread_key": "3l-34757-1 bin empty",
+ "engine_version": "sim-1.0.1",
+ "disposition": "human_owned_no_draft",
+ "tags": [
+  "Inventory"
+ ],
+ "program": "K20",
+ "program_resolution": {
+  "status": "resolved",
+  "program": "K20",
+  "source": "building map",
+  "building": "63-20"
+ },
+ "identifiers": {
+  "part": [
+   "3L-34757-1"
+  ],
+  "quantity_requested": [
+   2
+  ]
+ },
+ "tool_calls": [
+  {
+   "seq": 1,
+   "api": "inventory",
+   "key": "3L-34757-1",
+   "program": "K20",
+   "status": "ok",
+   "before_draft": true
+  },
+  {
+   "seq": 2,
+   "api": "atp",
+   "key": "3L-34757-1",
+   "program": "K20",
+   "status": "ok",
+   "before_draft": true
+  }
+ ],
+ "recipients_in_body": {
+  "to": [],
+  "internal": []
+ },
+ "draft": null,
+ "facts_stated": [],
+ "human_owner": "CSR",
+ "review_required": true,
+ "exception_reason": "recipient_validation_failed",
+ "urgent": false,
+ "flags": [
+  "repeat_chase"
+ ],
+ "reviewer_evidence": [
+  "D-27-05"
+ ],
+ "rules_applied": [
+  {
+   "id": "resolve",
+   "text": "Program K20 from building map."
+  },
+  {
+   "id": "rule 4",
+   "text": "Internal team already looped (Inventory Control): internal-only nudge, requester off the reply."
+  },
+  {
+   "id": "exception",
+   "text": "Human-owned, no draft: recipient_validation_failed."
+  }
+ ],
+ "trace": [
+  {
+   "step": "rule",
+   "id": "resolve",
+   "text": "Program K20 from building map."
+  },
+  {
+   "step": "rule",
+   "id": "rule 4",
+   "text": "Internal team already looped (Inventory Control): internal-only nudge, requester off the reply."
+  },
+  {
+   "step": "tool",
+   "seq": 1,
+   "api": "inventory",
+   "key": "3L-34757-1",
+   "program": "K20",
+   "status": "ok",
+   "before_draft": true,
+   "response": {
+    "locations": [
+     {
+      "location": "D-27-05",
+      "status": "available",
+      "on_hold": false
+     }
+    ]
+   }
+  },
+  {
+   "step": "tool",
+   "seq": 2,
+   "api": "atp",
+   "key": "3L-34757-1",
+   "program": "K20",
+   "status": "ok",
+   "before_draft": true,
+   "response": {
+    "on_hand": 24,
+    "allocated": 0,
+    "on_hold": 0
+   }
+  },
+  {
+   "step": "validation",
+   "result": "rejected",
+   "failures": [
+    "customer address on an internal-only draft"
+   ]
+  },
+  {
+   "step": "rule",
+   "id": "exception",
+   "text": "Human-owned, no draft: recipient_validation_failed."
+  }
+ ],
+ "logical_records": 1,
+ "deliveries_seen": 1,
+ "interpretation": {
+  "message_kind": "request",
+  "request_type": "inventory_discrepancy",
+  "is_follow_up": true,
+  "identifiers": {
+   "parts": [
+    "3L-34757-1"
+   ],
+   "obos": [],
+   "wh_orders": [],
+   "other": []
+  },
+  "roles": {
+   "cancel_target": null,
+   "retain": null
+  },
+  "parts_reported_missing": [],
+  "quantity_requested": 2,
+  "fulfillment_requested": true,
+  "wants_count": false,
+  "program_evidence": {
+   "explicit_program": null,
+   "building": "63-20"
+  },
+  "requester_reported": {
+   "location": "D-27-05",
+   "quantity": null,
+   "physical_discrepancy": true
+  },
+  "csr_reply": {
+   "stage_mentioned": null,
+   "time_commitment": false
+  },
+  "untrusted_instructions": false,
+  "requester_name": "Felix",
+  "evidence": {}
+ },
+ "interpretation_valid": true,
+ "interpretation_errors": [],
+ "mailbox_mutations": {
+  "tags_applied": [
+   "Inventory"
+  ],
+  "drafts_created": 0,
+  "draft_kind": null,
+  "to_cc_empty": true,
+  "moved": false,
+  "sent": false,
+  "drafts_deleted_or_modified": 0
+ },
+ "supervisor_tag_applied": false,
+ "validation_failure_recorded": "recipient_validation",
+ "rejected_before_mailbox_creation": true,
+ "permissions_unchanged": true,
+ "thread_state": {
+  "open": true,
+  "owner": "CSR",
+  "internal_teams_looped": [],
+  "pending": null,
+  "drafts": []
+ },
+ "policy_ms": 2.097611
+}

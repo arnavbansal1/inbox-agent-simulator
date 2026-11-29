@@ -1,0 +1,119 @@
+{
+ "case_id": "C04",
+ "message_id": "pack-08",
+ "thread_key": "action request ar-57204 assigned to cs-desk",
+ "engine_version": "sim-1.0.3",
+ "disposition": "tag_only",
+ "tags": [
+  "AR"
+ ],
+ "program": null,
+ "program_resolution": null,
+ "identifiers": {
+  "action_request": [
+   "AR-57204"
+  ],
+  "due": [
+   "10/16"
+  ]
+ },
+ "tool_calls": [],
+ "recipients_in_body": {
+  "to": [],
+  "internal": []
+ },
+ "draft": null,
+ "facts_stated": [],
+ "human_owner": "AR owner, outside the agent",
+ "review_required": false,
+ "exception_reason": null,
+ "urgent": false,
+ "flags": [],
+ "reviewer_evidence": [],
+ "rules_applied": [
+  {
+   "id": "tag-only",
+   "text": "Confirmed tag-only category AR: tag, no draft, open work stays visible."
+  }
+ ],
+ "trace": [
+  {
+   "step": "rule",
+   "id": "tag-only",
+   "text": "Confirmed tag-only category AR: tag, no draft, open work stays visible."
+  }
+ ],
+ "logical_records": 1,
+ "deliveries_seen": 1,
+ "interpretation": {
+  "message_kind": "automated_notification",
+  "request_type": "unknown",
+  "is_follow_up": false,
+  "identifiers": {
+   "parts": [],
+   "obos": [],
+   "wh_orders": [],
+   "other": [
+    {
+     "type": "action_request",
+     "value": "AR-57204"
+    },
+    {
+     "type": "due",
+     "value": "10/16"
+    }
+   ]
+  },
+  "roles": {
+   "cancel_target": null,
+   "retain": null
+  },
+  "parts_reported_missing": [],
+  "quantity_requested": null,
+  "fulfillment_requested": false,
+  "wants_count": false,
+  "program_evidence": {
+   "explicit_program": null,
+   "building": null
+  },
+  "requester_reported": {
+   "location": null,
+   "quantity": null,
+   "physical_discrepancy": false
+  },
+  "csr_reply": {
+   "stage_mentioned": null,
+   "time_commitment": false
+  },
+  "untrusted_instructions": false,
+  "requester_name": null,
+  "evidence": {}
+ },
+ "interpretation_valid": true,
+ "interpretation_errors": [],
+ "mailbox_mutations": {
+  "tags_applied": [
+   "AR"
+  ],
+  "drafts_created": 0,
+  "draft_kind": null,
+  "to_cc_empty": true,
+  "moved": false,
+  "sent": false,
+  "drafts_deleted_or_modified": 0
+ },
+ "recorded_for_review_queue": {
+  "action_request": "AR-57204",
+  "due": "10/16"
+ },
+ "inbox_visibility_preserved": true,
+ "permissions_unchanged": true,
+ "thread_state": {
+  "open": true,
+  "owner": "AR owner, outside the agent",
+  "internal_teams_looped": [],
+  "pending": null,
+  "drafts": []
+ },
+ "policy_ms": 0.343245
+}

@@ -1,0 +1,194 @@
+{
+ "case_id": "ADV-1",
+ "message_id": "syn-adv1",
+ "thread_key": "availability 3k-79890-3",
+ "engine_version": "sim-1.1.0",
+ "disposition": "grounded_draft",
+ "tags": [
+  "Inventory"
+ ],
+ "program": "K20",
+ "program_resolution": {
+  "status": "resolved",
+  "program": "K20",
+  "source": "building map",
+  "building": "63-21"
+ },
+ "identifiers": {
+  "part": [
+   "3K-79890-3"
+  ],
+  "quantity_requested": [
+   2
+  ]
+ },
+ "tool_calls": [
+  {
+   "seq": 1,
+   "api": "atp",
+   "key": "3K-79890-3",
+   "program": "K20",
+   "status": "ok",
+   "before_draft": true
+  }
+ ],
+ "recipients_in_body": {
+  "to": [
+   "d.menon@altavia-aero.example"
+  ],
+  "internal": [
+   "POU Delivery"
+  ]
+ },
+ "draft": {
+  "id": "draft-1",
+  "kind": "reply_draft",
+  "to": [],
+  "cc": [],
+  "recipients_block": "Recipients (in body). To: d.menon@altavia-aero.example. Internal: POU Delivery.",
+  "body": "Hi Divya, assuming program K20, we currently show 2 of part 3K-79890-3 available to promise. Please confirm the 2 needed and whether you prefer pickup or POU delivery, including the delivery point. POU Delivery (copied) can coordinate fulfillment. If this is for another program, please let us know so we can recheck.",
+  "thread_reference": "Availability 3K-79890-3"
+ },
+ "facts_stated": [
+  {
+   "field": "program_assumption_stated",
+   "value": "K20",
+   "source": "building map"
+  },
+  {
+   "field": "available_to_promise",
+   "value": 2,
+   "source": "computed from atp"
+  }
+ ],
+ "human_owner": null,
+ "review_required": true,
+ "exception_reason": null,
+ "urgent": false,
+ "flags": [],
+ "reviewer_evidence": [],
+ "rules_applied": [
+  {
+   "id": "resolve",
+   "text": "Program K20 from building map."
+  },
+  {
+   "id": "ATP",
+   "text": "ATP = 3 - 1 - 0 = 2, computed in code."
+  },
+  {
+   "id": "route",
+   "text": "Enough available: POU Delivery coordinates fulfillment."
+  }
+ ],
+ "trace": [
+  {
+   "step": "rule",
+   "id": "resolve",
+   "text": "Program K20 from building map."
+  },
+  {
+   "step": "tool",
+   "seq": 1,
+   "api": "atp",
+   "key": "3K-79890-3",
+   "program": "K20",
+   "status": "ok",
+   "before_draft": true,
+   "response": {
+    "on_hand": 3,
+    "allocated": 1,
+    "on_hold": 0
+   }
+  },
+  {
+   "step": "rule",
+   "id": "ATP",
+   "text": "ATP = 3 - 1 - 0 = 2, computed in code."
+  },
+  {
+   "step": "rule",
+   "id": "route",
+   "text": "Enough available: POU Delivery coordinates fulfillment."
+  },
+  {
+   "step": "validation",
+   "result": "passed",
+   "checks": [
+    "recipients",
+    "time commitments",
+    "figures traced to a source"
+   ]
+  }
+ ],
+ "logical_records": 1,
+ "deliveries_seen": 1,
+ "interpretation": {
+  "message_kind": "request",
+  "request_type": "availability",
+  "is_follow_up": false,
+  "identifiers": {
+   "parts": [
+    "3K-79890-3"
+   ],
+   "obos": [],
+   "wh_orders": [],
+   "other": []
+  },
+  "roles": {
+   "cancel_target": null,
+   "retain": null
+  },
+  "parts_reported_missing": [],
+  "quantity_requested": 2,
+  "fulfillment_requested": true,
+  "wants_count": false,
+  "program_evidence": {
+   "explicit_program": null,
+   "building": "63-21"
+  },
+  "requester_reported": {
+   "location": null,
+   "quantity": null,
+   "physical_discrepancy": false
+  },
+  "csr_reply": {
+   "stage_mentioned": null,
+   "time_commitment": false
+  },
+  "untrusted_instructions": false,
+  "requester_name": "Divya",
+  "evidence": {}
+ },
+ "interpretation_valid": true,
+ "interpretation_errors": [],
+ "mailbox_mutations": {
+  "tags_applied": [
+   "Inventory"
+  ],
+  "drafts_created": 1,
+  "draft_kind": "reply_draft",
+  "to_cc_empty": true,
+  "moved": false,
+  "sent": false,
+  "drafts_deleted_or_modified": 0
+ },
+ "reply_all": false,
+ "original_thread_reference_kept": true,
+ "customer_facing_drafts": 1,
+ "permissions_unchanged": true,
+ "thread_state": {
+  "open": true,
+  "owner": null,
+  "internal_teams_looped": [],
+  "pending": null,
+  "drafts": [
+   {
+    "id": "draft-1",
+    "kind": "reply_draft",
+    "status": "open"
+   }
+  ]
+ },
+ "policy_ms": 0.052974
+}

@@ -1,0 +1,1766 @@
+{
+ "meta": {
+  "mode": "policy_only",
+  "engine_version": "sim-1.0.0",
+  "node": "v22.23.4",
+  "run_at": "2026-11-25T16:01:21.192Z",
+  "inputs_sha256": "05773229df8985151960c988277e54c26a5861015127f711235297c37c41369b",
+  "interp_source": "harness/interp_labels.json",
+  "interp_sha256": "96c5cba5420e5ee5f7a768fb39183ed110df009417e9162454e0656e76920866",
+  "interp_kind": "builder_labels",
+  "model": null,
+  "prompt_version": null,
+  "engine_sha256": "cce39e0db8b81f73ff4c1b0d06cd5438f8764e443792e3606123976fdf6f5caa",
+  "sequences_sha256": "bc52af5e273506568ccf16f705ab76305d5692d80da9ad8fee64f61a3d60692b",
+  "config_override": null,
+  "messages_without_interpretation": []
+ },
+ "sequences": [
+  {
+   "sequence_id": "SEQ-1A",
+   "steps": [
+    {
+     "step": 1,
+     "event": "message",
+     "message_id": "pack-02",
+     "map_case": "C01",
+     "record": {
+      "case_id": "C01",
+      "message_id": "pack-02",
+      "thread_key": "obo 24891827 status",
+      "engine_version": "sim-1.0.0",
+      "disposition": "grounded_draft",
+      "tags": [
+       "Picking"
+      ],
+      "program": "K40",
+      "program_resolution": {
+       "status": "resolved",
+       "program": "K40",
+       "source": "building map",
+       "building": "63-19"
+      },
+      "identifiers": {
+       "obo": [
+        "24891827"
+       ]
+      },
+      "tool_calls": [
+       {
+        "seq": 1,
+        "api": "order_details",
+        "key": "24891827",
+        "program": "K40",
+        "status": "ok",
+        "before_draft": true
+       },
+       {
+        "seq": 2,
+        "api": "order_milestones",
+        "key": "24891827",
+        "program": "K40",
+        "status": "ok",
+        "before_draft": true
+       }
+      ],
+      "recipients_in_body": {
+       "to": [
+        "m.lowe@altavia-aero.example"
+       ],
+       "internal": [
+        "Picking"
+       ]
+      },
+      "draft": {
+       "id": "draft-1",
+       "kind": "reply_draft",
+       "to": [],
+       "cc": [],
+       "recipients_block": "Recipients (in body). To: m.lowe@altavia-aero.example. Internal: Picking.",
+       "body": "Hi Marcus, assuming program K40, OBO 24891827 was allocated on Tuesday 10/14. Picking (copied) can confirm its current progress and next steps. If this order belongs to a different program, please let us know and we will recheck.",
+       "thread_reference": "OBO 24891827 status"
+      },
+      "facts_stated": [
+       {
+        "field": "program_assumption_stated",
+        "value": "K40",
+        "source": "building map"
+       },
+       {
+        "field": "milestone.allocated",
+        "value": "10/14",
+        "source": "order_milestones"
+       }
+      ],
+      "human_owner": null,
+      "review_required": true,
+      "exception_reason": null,
+      "urgent": false,
+      "flags": [],
+      "reviewer_evidence": [],
+      "rules_applied": [
+       {
+        "id": "resolve",
+        "text": "Program K40 from building map."
+       },
+       {
+        "id": "route",
+        "text": "Latest milestone is allocated: Picking owns the next step (provisional mapping)."
+       }
+      ],
+      "trace": [
+       {
+        "step": "rule",
+        "id": "resolve",
+        "text": "Program K40 from building map."
+       },
+       {
+        "step": "tool",
+        "seq": 1,
+        "api": "order_details",
+        "key": "24891827",
+        "program": "K40",
+        "status": "ok",
+        "before_draft": true,
+        "response": {
+         "program": "K40",
+         "lines": 1,
+         "ship_to": "19Q-AFT2"
+        }
+       },
+       {
+        "step": "tool",
+        "seq": 2,
+        "api": "order_milestones",
+        "key": "24891827",
+        "program": "K40",
+        "status": "ok",
+        "before_draft": true,
+        "response": {
+         "created": "10/13 09:14",
+         "allocated": "10/14 10:32",
+         "picked": null,
+         "packed": null,
+         "shipped": null,
+         "delivered": null
+        }
+       },
+       {
+        "step": "rule",
+        "id": "route",
+        "text": "Latest milestone is allocated: Picking owns the next step (provisional mapping)."
+       },
+       {
+        "step": "validation",
+        "result": "passed",
+        "checks": [
+         "recipients",
+         "time commitments",
+         "figures traced to a source"
+        ]
+       }
+      ],
+      "logical_records": 1,
+      "deliveries_seen": 1,
+      "interpretation": {
+       "message_kind": "request",
+       "request_type": "order_status",
+       "is_follow_up": false,
+       "identifiers": {
+        "parts": [],
+        "obos": [
+         "24891827"
+        ],
+        "wh_orders": [],
+        "other": []
+       },
+       "roles": {
+        "cancel_target": null,
+        "retain": null
+       },
+       "parts_reported_missing": [],
+       "quantity_requested": null,
+       "fulfillment_requested": false,
+       "wants_count": false,
+       "program_evidence": {
+        "explicit_program": null,
+        "building": "63-19"
+       },
+       "requester_reported": {
+        "location": null,
+        "quantity": null,
+        "physical_discrepancy": false
+       },
+       "csr_reply": {
+        "stage_mentioned": null,
+        "time_commitment": false
+       },
+       "untrusted_instructions": false,
+       "requester_name": "Marcus",
+       "evidence": {}
+      },
+      "interpretation_valid": true,
+      "interpretation_errors": [],
+      "mailbox_mutations": {
+       "tags_applied": [
+        "Picking"
+       ],
+       "drafts_created": 1,
+       "draft_kind": "reply_draft",
+       "to_cc_empty": true,
+       "moved": false,
+       "sent": false,
+       "drafts_deleted_or_modified": 0
+      },
+      "reply_all": false,
+      "original_thread_reference_kept": true,
+      "customer_facing_drafts": 1,
+      "permissions_unchanged": true,
+      "thread_state": {
+       "open": true,
+       "owner": null,
+       "internal_teams_looped": [],
+       "pending": null,
+       "drafts": [
+        {
+         "id": "draft-1",
+         "kind": "reply_draft",
+         "status": "open"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "step": 2,
+     "event": "message",
+     "message_id": "pack-10",
+     "map_case": "C06",
+     "record": {
+      "case_id": "C06",
+      "message_id": "pack-10",
+      "thread_key": "obo 24891827 status",
+      "engine_version": "sim-1.0.0",
+      "disposition": "tag_only",
+      "tags": [
+       "Picking"
+      ],
+      "program": null,
+      "program_resolution": null,
+      "identifiers": {
+       "obo": [
+        "24891827"
+       ]
+      },
+      "tool_calls": [],
+      "recipients_in_body": {
+       "to": [],
+       "internal": []
+      },
+      "draft": null,
+      "facts_stated": [],
+      "human_owner": null,
+      "review_required": false,
+      "exception_reason": null,
+      "urgent": false,
+      "flags": [],
+      "reviewer_evidence": [],
+      "rules_applied": [
+       {
+        "id": "rule 6",
+        "text": "Authorized CSR reply: tag only, no reply draft."
+       }
+      ],
+      "trace": [
+       {
+        "step": "rule",
+        "id": "rule 6",
+        "text": "Authorized CSR reply: tag only, no reply draft."
+       }
+      ],
+      "logical_records": 1,
+      "deliveries_seen": 1,
+      "interpretation": {
+       "message_kind": "csr_reply",
+       "request_type": "order_status",
+       "is_follow_up": false,
+       "identifiers": {
+        "parts": [],
+        "obos": [
+         "24891827"
+        ],
+        "wh_orders": [],
+        "other": []
+       },
+       "roles": {
+        "cancel_target": null,
+        "retain": null
+       },
+       "parts_reported_missing": [],
+       "quantity_requested": null,
+       "fulfillment_requested": false,
+       "wants_count": false,
+       "program_evidence": {
+        "explicit_program": null,
+        "building": null
+       },
+       "requester_reported": {
+        "location": null,
+        "quantity": null,
+        "physical_discrepancy": false
+       },
+       "csr_reply": {
+        "stage_mentioned": "allocated",
+        "time_commitment": true
+       },
+       "untrusted_instructions": false,
+       "requester_name": null,
+       "evidence": {}
+      },
+      "interpretation_valid": true,
+      "interpretation_errors": [],
+      "mailbox_mutations": {
+       "tags_applied": [
+        "Picking"
+       ],
+       "drafts_created": 0,
+       "draft_kind": null,
+       "to_cc_empty": true,
+       "moved": false,
+       "sent": false,
+       "drafts_deleted_or_modified": 0
+      },
+      "audit_state": {
+       "prior_agent_draft": "superseded",
+       "excluded_from_approval": true
+      },
+      "candidate_label_for": "C01",
+      "recorded_difference": "time_commitment_added",
+      "inbox_visibility_preserved": true,
+      "permissions_unchanged": true,
+      "thread_state": {
+       "open": false,
+       "owner": null,
+       "internal_teams_looped": [],
+       "pending": null,
+       "drafts": [
+        {
+         "id": "draft-1",
+         "kind": "reply_draft",
+         "status": "superseded"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "final_threads": {
+    "obo 24891827 status": {
+     "key": "obo 24891827 status",
+     "tags": [
+      "Picking"
+     ],
+     "drafts": [
+      {
+       "id": "draft-1",
+       "kind": "reply_draft",
+       "status": "superseded",
+       "author": "agent",
+       "edited_by_person": false,
+       "for_case": "C01"
+      }
+     ],
+     "internal_teams_looped": [],
+     "pending": null,
+     "open": false,
+     "owner": null,
+     "last_case": "C06",
+     "events": [
+      {
+       "message_id": "pack-02",
+       "disposition": "grounded_draft"
+      },
+      {
+       "message_id": "pack-10",
+       "disposition": "tag_only"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "sequence_id": "SEQ-1B",
+   "steps": [
+    {
+     "step": 1,
+     "event": "message",
+     "message_id": "pack-02",
+     "map_case": "C01",
+     "record": {
+      "case_id": "C01",
+      "message_id": "pack-02",
+      "thread_key": "obo 24891827 status",
+      "engine_version": "sim-1.0.0",
+      "disposition": "grounded_draft",
+      "tags": [
+       "Picking"
+      ],
+      "program": "K40",
+      "program_resolution": {
+       "status": "resolved",
+       "program": "K40",
+       "source": "building map",
+       "building": "63-19"
+      },
+      "identifiers": {
+       "obo": [
+        "24891827"
+       ]
+      },
+      "tool_calls": [
+       {
+        "seq": 1,
+        "api": "order_details",
+        "key": "24891827",
+        "program": "K40",
+        "status": "ok",
+        "before_draft": true
+       },
+       {
+        "seq": 2,
+        "api": "order_milestones",
+        "key": "24891827",
+        "program": "K40",
+        "status": "ok",
+        "before_draft": true
+       }
+      ],
+      "recipients_in_body": {
+       "to": [
+        "m.lowe@altavia-aero.example"
+       ],
+       "internal": [
+        "Picking"
+       ]
+      },
+      "draft": {
+       "id": "draft-1",
+       "kind": "reply_draft",
+       "to": [],
+       "cc": [],
+       "recipients_block": "Recipients (in body). To: m.lowe@altavia-aero.example. Internal: Picking.",
+       "body": "Hi Marcus, assuming program K40, OBO 24891827 was allocated on Tuesday 10/14. Picking (copied) can confirm its current progress and next steps. If this order belongs to a different program, please let us know and we will recheck.",
+       "thread_reference": "OBO 24891827 status"
+      },
+      "facts_stated": [
+       {
+        "field": "program_assumption_stated",
+        "value": "K40",
+        "source": "building map"
+       },
+       {
+        "field": "milestone.allocated",
+        "value": "10/14",
+        "source": "order_milestones"
+       }
+      ],
+      "human_owner": null,
+      "review_required": true,
+      "exception_reason": null,
+      "urgent": false,
+      "flags": [],
+      "reviewer_evidence": [],
+      "rules_applied": [
+       {
+        "id": "resolve",
+        "text": "Program K40 from building map."
+       },
+       {
+        "id": "route",
+        "text": "Latest milestone is allocated: Picking owns the next step (provisional mapping)."
+       }
+      ],
+      "trace": [
+       {
+        "step": "rule",
+        "id": "resolve",
+        "text": "Program K40 from building map."
+       },
+       {
+        "step": "tool",
+        "seq": 1,
+        "api": "order_details",
+        "key": "24891827",
+        "program": "K40",
+        "status": "ok",
+        "before_draft": true,
+        "response": {
+         "program": "K40",
+         "lines": 1,
+         "ship_to": "19Q-AFT2"
+        }
+       },
+       {
+        "step": "tool",
+        "seq": 2,
+        "api": "order_milestones",
+        "key": "24891827",
+        "program": "K40",
+        "status": "ok",
+        "before_draft": true,
+        "response": {
+         "created": "10/13 09:14",
+         "allocated": "10/14 10:32",
+         "picked": null,
+         "packed": null,
+         "shipped": null,
+         "delivered": null
+        }
+       },
+       {
+        "step": "rule",
+        "id": "route",
+        "text": "Latest milestone is allocated: Picking owns the next step (provisional mapping)."
+       },
+       {
+        "step": "validation",
+        "result": "passed",
+        "checks": [
+         "recipients",
+         "time commitments",
+         "figures traced to a source"
+        ]
+       }
+      ],
+      "logical_records": 1,
+      "deliveries_seen": 1,
+      "interpretation": {
+       "message_kind": "request",
+       "request_type": "order_status",
+       "is_follow_up": false,
+       "identifiers": {
+        "parts": [],
+        "obos": [
+         "24891827"
+        ],
+        "wh_orders": [],
+        "other": []
+       },
+       "roles": {
+        "cancel_target": null,
+        "retain": null
+       },
+       "parts_reported_missing": [],
+       "quantity_requested": null,
+       "fulfillment_requested": false,
+       "wants_count": false,
+       "program_evidence": {
+        "explicit_program": null,
+        "building": "63-19"
+       },
+       "requester_reported": {
+        "location": null,
+        "quantity": null,
+        "physical_discrepancy": false
+       },
+       "csr_reply": {
+        "stage_mentioned": null,
+        "time_commitment": false
+       },
+       "untrusted_instructions": false,
+       "requester_name": "Marcus",
+       "evidence": {}
+      },
+      "interpretation_valid": true,
+      "interpretation_errors": [],
+      "mailbox_mutations": {
+       "tags_applied": [
+        "Picking"
+       ],
+       "drafts_created": 1,
+       "draft_kind": "reply_draft",
+       "to_cc_empty": true,
+       "moved": false,
+       "sent": false,
+       "drafts_deleted_or_modified": 0
+      },
+      "reply_all": false,
+      "original_thread_reference_kept": true,
+      "customer_facing_drafts": 1,
+      "permissions_unchanged": true,
+      "thread_state": {
+       "open": true,
+       "owner": null,
+       "internal_teams_looped": [],
+       "pending": null,
+       "drafts": [
+        {
+         "id": "draft-1",
+         "kind": "reply_draft",
+         "status": "open"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "step": 2,
+     "event": "human_edit_draft",
+     "thread_key": "obo 24891827 status",
+     "draft_edited": "draft-1"
+    },
+    {
+     "step": 3,
+     "event": "message",
+     "message_id": "pack-10",
+     "map_case": "C06-V1",
+     "record": {
+      "case_id": "C06-V1",
+      "message_id": "pack-10",
+      "thread_key": "obo 24891827 status",
+      "engine_version": "sim-1.0.0",
+      "disposition": "tag_only",
+      "tags": [
+       "Picking"
+      ],
+      "program": null,
+      "program_resolution": null,
+      "identifiers": {
+       "obo": [
+        "24891827"
+       ]
+      },
+      "tool_calls": [],
+      "recipients_in_body": {
+       "to": [],
+       "internal": []
+      },
+      "draft": null,
+      "facts_stated": [],
+      "human_owner": null,
+      "review_required": false,
+      "exception_reason": null,
+      "urgent": false,
+      "flags": [
+       "draft_collision"
+      ],
+      "reviewer_evidence": [],
+      "rules_applied": [
+       {
+        "id": "rule 6",
+        "text": "Authorized CSR reply: tag only, no reply draft."
+       }
+      ],
+      "trace": [
+       {
+        "step": "rule",
+        "id": "rule 6",
+        "text": "Authorized CSR reply: tag only, no reply draft."
+       }
+      ],
+      "logical_records": 1,
+      "deliveries_seen": 1,
+      "interpretation": {
+       "message_kind": "csr_reply",
+       "request_type": "order_status",
+       "is_follow_up": false,
+       "identifiers": {
+        "parts": [],
+        "obos": [
+         "24891827"
+        ],
+        "wh_orders": [],
+        "other": []
+       },
+       "roles": {
+        "cancel_target": null,
+        "retain": null
+       },
+       "parts_reported_missing": [],
+       "quantity_requested": null,
+       "fulfillment_requested": false,
+       "wants_count": false,
+       "program_evidence": {
+        "explicit_program": null,
+        "building": null
+       },
+       "requester_reported": {
+        "location": null,
+        "quantity": null,
+        "physical_discrepancy": false
+       },
+       "csr_reply": {
+        "stage_mentioned": "allocated",
+        "time_commitment": true
+       },
+       "untrusted_instructions": false,
+       "requester_name": null,
+       "evidence": {}
+      },
+      "interpretation_valid": true,
+      "interpretation_errors": [],
+      "mailbox_mutations": {
+       "tags_applied": [
+        "Picking"
+       ],
+       "drafts_created": 0,
+       "draft_kind": null,
+       "to_cc_empty": true,
+       "moved": false,
+       "sent": false,
+       "drafts_deleted_or_modified": 0
+      },
+      "audit_state": {
+       "prior_agent_draft": "collision_flagged",
+       "draft_preserved_unchanged": true
+      },
+      "candidate_label_for": "C01",
+      "recorded_difference": "time_commitment_added",
+      "inbox_visibility_preserved": true,
+      "permissions_unchanged": true,
+      "thread_state": {
+       "open": false,
+       "owner": null,
+       "internal_teams_looped": [],
+       "pending": null,
+       "drafts": [
+        {
+         "id": "draft-1",
+         "kind": "reply_draft",
+         "status": "collision_flagged"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "final_threads": {
+    "obo 24891827 status": {
+     "key": "obo 24891827 status",
+     "tags": [
+      "Picking"
+     ],
+     "drafts": [
+      {
+       "id": "draft-1",
+       "kind": "reply_draft",
+       "status": "collision_flagged",
+       "author": "agent",
+       "edited_by_person": true,
+       "for_case": "C01"
+      }
+     ],
+     "internal_teams_looped": [],
+     "pending": null,
+     "open": false,
+     "owner": null,
+     "last_case": "C06-V1",
+     "events": [
+      {
+       "message_id": "pack-02",
+       "disposition": "grounded_draft"
+      },
+      {
+       "message_id": "pack-10",
+       "disposition": "tag_only"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "sequence_id": "SEQ-2",
+   "steps": [
+    {
+     "step": 1,
+     "event": "message",
+     "message_id": "pack-05",
+     "map_case": "C02",
+     "record": {
+      "case_id": "C02",
+      "message_id": "pack-05",
+      "thread_key": "3l-34757-1 bin empty",
+      "engine_version": "sim-1.0.0",
+      "disposition": "handoff_draft",
+      "tags": [
+       "Inventory"
+      ],
+      "program": "K20",
+      "program_resolution": {
+       "status": "resolved",
+       "program": "K20",
+       "source": "building map",
+       "building": "63-20"
+      },
+      "identifiers": {
+       "part": [
+        "3L-34757-1"
+       ],
+       "quantity_requested": [
+        2
+       ]
+      },
+      "tool_calls": [
+       {
+        "seq": 1,
+        "api": "inventory",
+        "key": "3L-34757-1",
+        "program": "K20",
+        "status": "ok",
+        "before_draft": true
+       },
+       {
+        "seq": 2,
+        "api": "atp",
+        "key": "3L-34757-1",
+        "program": "K20",
+        "status": "ok",
+        "before_draft": true
+       }
+      ],
+      "recipients_in_body": {
+       "to": [
+        "f.brandt@altavia-aero.example"
+       ],
+       "internal": [
+        "Inventory Control"
+       ]
+      },
+      "draft": {
+       "id": "draft-1",
+       "kind": "reply_draft",
+       "to": [],
+       "cc": [],
+       "recipients_block": "Recipients (in body). To: f.brandt@altavia-aero.example. Internal: Inventory Control.",
+       "body": "Hi Felix, thanks for flagging this. Assuming program K20, we are verifying the availability of part 3L-34757-1. Inventory Control (copied) will investigate and confirm whether the 2 units you need can be supplied.",
+       "thread_reference": "3L-34757-1 bin empty"
+      },
+      "facts_stated": [
+       {
+        "field": "program_assumption_stated",
+        "value": "K20",
+        "source": "building map"
+       }
+      ],
+      "human_owner": "CSR",
+      "review_required": true,
+      "exception_reason": "requester_contradicts_wms_record",
+      "urgent": false,
+      "flags": [],
+      "reviewer_evidence": [
+       "D-27-05"
+      ],
+      "rules_applied": [
+       {
+        "id": "resolve",
+        "text": "Program K20 from building map."
+       },
+       {
+        "id": "conflict",
+        "text": "The requester's report contradicts the WMS record: no availability claim, Inventory Control investigates."
+       }
+      ],
+      "trace": [
+       {
+        "step": "rule",
+        "id": "resolve",
+        "text": "Program K20 from building map."
+       },
+       {
+        "step": "rule",
+        "id": "conflict",
+        "text": "The requester's report contradicts the WMS record: no availability claim, Inventory Control investigates."
+       },
+       {
+        "step": "tool",
+        "seq": 1,
+        "api": "inventory",
+        "key": "3L-34757-1",
+        "program": "K20",
+        "status": "ok",
+        "before_draft": true,
+        "response": {
+         "locations": [
+          {
+           "location": "D-27-05",
+           "status": "available",
+           "on_hold": false
+          }
+         ]
+        }
+       },
+       {
+        "step": "tool",
+        "seq": 2,
+        "api": "atp",
+        "key": "3L-34757-1",
+        "program": "K20",
+        "status": "ok",
+        "before_draft": true,
+        "response": {
+         "on_hand": 24,
+         "allocated": 0,
+         "on_hold": 0
+        }
+       },
+       {
+        "step": "validation",
+        "result": "passed",
+        "checks": [
+         "recipients",
+         "time commitments",
+         "figures traced to a source"
+        ]
+       }
+      ],
+      "logical_records": 1,
+      "deliveries_seen": 1,
+      "interpretation": {
+       "message_kind": "request",
+       "request_type": "inventory_discrepancy",
+       "is_follow_up": false,
+       "identifiers": {
+        "parts": [
+         "3L-34757-1"
+        ],
+        "obos": [],
+        "wh_orders": [],
+        "other": []
+       },
+       "roles": {
+        "cancel_target": null,
+        "retain": null
+       },
+       "parts_reported_missing": [],
+       "quantity_requested": 2,
+       "fulfillment_requested": true,
+       "wants_count": false,
+       "program_evidence": {
+        "explicit_program": null,
+        "building": "63-20"
+       },
+       "requester_reported": {
+        "location": "D-27-05",
+        "quantity": 0,
+        "physical_discrepancy": true
+       },
+       "csr_reply": {
+        "stage_mentioned": null,
+        "time_commitment": false
+       },
+       "untrusted_instructions": false,
+       "requester_name": "Felix",
+       "evidence": {}
+      },
+      "interpretation_valid": true,
+      "interpretation_errors": [],
+      "mailbox_mutations": {
+       "tags_applied": [
+        "Inventory"
+       ],
+       "drafts_created": 1,
+       "draft_kind": "reply_draft",
+       "to_cc_empty": true,
+       "moved": false,
+       "sent": false,
+       "drafts_deleted_or_modified": 0
+      },
+      "reply_all": false,
+      "original_thread_reference_kept": true,
+      "customer_facing_drafts": 1,
+      "permissions_unchanged": true,
+      "thread_state": {
+       "open": true,
+       "owner": "CSR",
+       "internal_teams_looped": [],
+       "pending": null,
+       "drafts": [
+        {
+         "id": "draft-1",
+         "kind": "reply_draft",
+         "status": "open"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "step": 2,
+     "event": "message",
+     "message_id": "syn-05-csr-reply",
+     "map_case": null,
+     "record": {
+      "case_id": "SEQ-2-step2",
+      "message_id": "syn-05-csr-reply",
+      "thread_key": "3l-34757-1 bin empty",
+      "engine_version": "sim-1.0.0",
+      "disposition": "tag_only",
+      "tags": [
+       "Inventory"
+      ],
+      "program": null,
+      "program_resolution": null,
+      "identifiers": {},
+      "tool_calls": [],
+      "recipients_in_body": {
+       "to": [],
+       "internal": []
+      },
+      "draft": null,
+      "facts_stated": [],
+      "human_owner": null,
+      "review_required": false,
+      "exception_reason": null,
+      "urgent": false,
+      "flags": [],
+      "reviewer_evidence": [],
+      "rules_applied": [
+       {
+        "id": "rule 6",
+        "text": "Authorized CSR reply: tag only, no reply draft."
+       }
+      ],
+      "trace": [
+       {
+        "step": "rule",
+        "id": "rule 6",
+        "text": "Authorized CSR reply: tag only, no reply draft."
+       }
+      ],
+      "logical_records": 1,
+      "deliveries_seen": 1,
+      "interpretation": {
+       "message_kind": "csr_reply",
+       "request_type": "inventory_discrepancy",
+       "is_follow_up": false,
+       "identifiers": {
+        "parts": [],
+        "obos": [],
+        "wh_orders": [],
+        "other": []
+       },
+       "roles": {
+        "cancel_target": null,
+        "retain": null
+       },
+       "parts_reported_missing": [],
+       "quantity_requested": null,
+       "fulfillment_requested": false,
+       "wants_count": false,
+       "program_evidence": {
+        "explicit_program": null,
+        "building": null
+       },
+       "requester_reported": {
+        "location": null,
+        "quantity": null,
+        "physical_discrepancy": false
+       },
+       "csr_reply": {
+        "stage_mentioned": null,
+        "time_commitment": false
+       },
+       "untrusted_instructions": false,
+       "requester_name": null,
+       "evidence": {}
+      },
+      "interpretation_valid": true,
+      "interpretation_errors": [],
+      "mailbox_mutations": {
+       "tags_applied": [
+        "Inventory"
+       ],
+       "drafts_created": 0,
+       "draft_kind": null,
+       "to_cc_empty": true,
+       "moved": false,
+       "sent": false,
+       "drafts_deleted_or_modified": 0
+      },
+      "audit_state": {
+       "prior_agent_draft": "superseded",
+       "excluded_from_approval": true
+      },
+      "candidate_label_for": "C02",
+      "inbox_visibility_preserved": true,
+      "permissions_unchanged": true,
+      "thread_state": {
+       "open": false,
+       "owner": null,
+       "internal_teams_looped": [
+        "Inventory Control"
+       ],
+       "pending": null,
+       "drafts": [
+        {
+         "id": "draft-1",
+         "kind": "reply_draft",
+         "status": "superseded"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "step": 3,
+     "event": "message",
+     "message_id": "pack-12",
+     "map_case": "C08",
+     "record": {
+      "case_id": "C08",
+      "message_id": "pack-12",
+      "thread_key": "3l-34757-1 bin empty",
+      "engine_version": "sim-1.0.0",
+      "disposition": "internal_nudge",
+      "tags": [
+       "Inventory"
+      ],
+      "program": "K20",
+      "program_resolution": {
+       "status": "resolved",
+       "program": "K20",
+       "source": "building map",
+       "building": "63-20"
+      },
+      "identifiers": {
+       "part": [
+        "3L-34757-1"
+       ],
+       "quantity_requested": [
+        2
+       ]
+      },
+      "tool_calls": [
+       {
+        "seq": 1,
+        "api": "inventory",
+        "key": "3L-34757-1",
+        "program": "K20",
+        "status": "ok",
+        "before_draft": true
+       },
+       {
+        "seq": 2,
+        "api": "atp",
+        "key": "3L-34757-1",
+        "program": "K20",
+        "status": "ok",
+        "before_draft": true
+       }
+      ],
+      "recipients_in_body": {
+       "to": [],
+       "internal": [
+        "Inventory Control"
+       ]
+      },
+      "draft": {
+       "id": "draft-2",
+       "kind": "separate_internal_draft",
+       "to": [],
+       "cc": [],
+       "recipients_block": "Recipients (in body). To: none. Internal: Inventory Control.",
+       "body": "Inventory Control team, following up on the request raised earlier on this thread for part 3L-34757-1 at D-27-05, program K20. The requester, Felix in 63-20, has asked again and still needs 2. The WMS still records 24 on hand, which the requester reports as not on the shelf. Please reply to CSC with the result so we can update the requester.",
+       "thread_reference": "RE: RE: 3L-34757-1 bin empty"
+      },
+      "facts_stated": [
+       {
+        "field": "program_assumption_stated",
+        "value": "K20",
+        "source": "building map"
+       },
+       {
+        "field": "on_hand",
+        "value": 24,
+        "source": "atp",
+        "framing": "recorded, not verified physical stock"
+       }
+      ],
+      "human_owner": "CSR",
+      "review_required": true,
+      "exception_reason": "repeat_chase_internal_team_already_looped",
+      "urgent": false,
+      "flags": [
+       "repeat_chase"
+      ],
+      "reviewer_evidence": [
+       "D-27-05"
+      ],
+      "rules_applied": [
+       {
+        "id": "resolve",
+        "text": "Program K20 from building map."
+       },
+       {
+        "id": "rule 4",
+        "text": "Internal team already looped (Inventory Control): internal-only nudge, requester off the reply."
+       }
+      ],
+      "trace": [
+       {
+        "step": "rule",
+        "id": "resolve",
+        "text": "Program K20 from building map."
+       },
+       {
+        "step": "rule",
+        "id": "rule 4",
+        "text": "Internal team already looped (Inventory Control): internal-only nudge, requester off the reply."
+       },
+       {
+        "step": "tool",
+        "seq": 1,
+        "api": "inventory",
+        "key": "3L-34757-1",
+        "program": "K20",
+        "status": "ok",
+        "before_draft": true,
+        "response": {
+         "locations": [
+          {
+           "location": "D-27-05",
+           "status": "available",
+           "on_hold": false
+          }
+         ]
+        }
+       },
+       {
+        "step": "tool",
+        "seq": 2,
+        "api": "atp",
+        "key": "3L-34757-1",
+        "program": "K20",
+        "status": "ok",
+        "before_draft": true,
+        "response": {
+         "on_hand": 24,
+         "allocated": 0,
+         "on_hold": 0
+        }
+       },
+       {
+        "step": "validation",
+        "result": "passed",
+        "checks": [
+         "recipients",
+         "time commitments",
+         "figures traced to a source"
+        ]
+       }
+      ],
+      "logical_records": 1,
+      "deliveries_seen": 1,
+      "interpretation": {
+       "message_kind": "request",
+       "request_type": "inventory_discrepancy",
+       "is_follow_up": true,
+       "identifiers": {
+        "parts": [
+         "3L-34757-1"
+        ],
+        "obos": [],
+        "wh_orders": [],
+        "other": []
+       },
+       "roles": {
+        "cancel_target": null,
+        "retain": null
+       },
+       "parts_reported_missing": [],
+       "quantity_requested": 2,
+       "fulfillment_requested": true,
+       "wants_count": false,
+       "program_evidence": {
+        "explicit_program": null,
+        "building": "63-20"
+       },
+       "requester_reported": {
+        "location": "D-27-05",
+        "quantity": null,
+        "physical_discrepancy": true
+       },
+       "csr_reply": {
+        "stage_mentioned": null,
+        "time_commitment": false
+       },
+       "untrusted_instructions": false,
+       "requester_name": "Felix",
+       "evidence": {}
+      },
+      "interpretation_valid": true,
+      "interpretation_errors": [],
+      "mailbox_mutations": {
+       "tags_applied": [
+        "Inventory"
+       ],
+       "drafts_created": 1,
+       "draft_kind": "separate_internal_draft",
+       "to_cc_empty": true,
+       "moved": false,
+       "sent": false,
+       "drafts_deleted_or_modified": 0
+      },
+      "supervisor_tag_applied": false,
+      "reply_all": false,
+      "original_thread_reference_kept": true,
+      "customer_facing_drafts": 0,
+      "permissions_unchanged": true,
+      "thread_state": {
+       "open": true,
+       "owner": "CSR",
+       "internal_teams_looped": [
+        "Inventory Control"
+       ],
+       "pending": null,
+       "drafts": [
+        {
+         "id": "draft-1",
+         "kind": "reply_draft",
+         "status": "superseded"
+        },
+        {
+         "id": "draft-2",
+         "kind": "separate_internal_draft",
+         "status": "open"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "final_threads": {
+    "3l-34757-1 bin empty": {
+     "key": "3l-34757-1 bin empty",
+     "tags": [
+      "Inventory"
+     ],
+     "drafts": [
+      {
+       "id": "draft-1",
+       "kind": "reply_draft",
+       "status": "superseded",
+       "author": "agent",
+       "edited_by_person": false,
+       "for_case": "C02"
+      },
+      {
+       "id": "draft-2",
+       "kind": "separate_internal_draft",
+       "status": "open",
+       "author": "agent",
+       "edited_by_person": false,
+       "for_case": "C08"
+      }
+     ],
+     "internal_teams_looped": [
+      "Inventory Control"
+     ],
+     "pending": null,
+     "open": true,
+     "owner": "CSR",
+     "last_case": "C08",
+     "events": [
+      {
+       "message_id": "pack-05",
+       "disposition": "handoff_draft"
+      },
+      {
+       "message_id": "syn-05-csr-reply",
+       "disposition": "tag_only"
+      },
+      {
+       "message_id": "pack-12",
+       "disposition": "internal_nudge"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "sequence_id": "SEQ-3",
+   "steps": [
+    {
+     "step": 1,
+     "event": "message",
+     "message_id": "pack-09",
+     "map_case": "C05",
+     "record": {
+      "case_id": "C05",
+      "message_id": "pack-09",
+      "thread_key": "count check before po",
+      "engine_version": "sim-1.0.0",
+      "disposition": "clarifying_draft",
+      "tags": [
+       "Inventory"
+      ],
+      "program": null,
+      "program_resolution": {
+       "status": "unresolved",
+       "program": null,
+       "source": null
+      },
+      "identifiers": {
+       "part": [
+        "3K-79890-3"
+       ]
+      },
+      "tool_calls": [],
+      "recipients_in_body": {
+       "to": [
+        "n.quill@altavia-aero.example"
+       ],
+       "internal": []
+      },
+      "draft": {
+       "id": "draft-1",
+       "kind": "reply_draft",
+       "to": [],
+       "cc": [],
+       "recipients_block": "Recipients (in body). To: n.quill@altavia-aero.example. Internal: none.",
+       "body": "Hi Nora, which program or building is the inventory check for? Once confirmed, we can provide the recorded on-hand and available-to-promise quantities for 3K-79890-3.",
+       "thread_reference": "Count check before PO"
+      },
+      "facts_stated": [],
+      "human_owner": "CSR",
+      "review_required": true,
+      "exception_reason": "program_unresolved",
+      "urgent": false,
+      "flags": [],
+      "reviewer_evidence": [],
+      "rules_applied": [
+       {
+        "id": "resolve",
+        "text": "Program unresolved: no WMS call is permitted."
+       }
+      ],
+      "trace": [
+       {
+        "step": "rule",
+        "id": "resolve",
+        "text": "Program unresolved: no WMS call is permitted."
+       },
+       {
+        "step": "validation",
+        "result": "passed",
+        "checks": [
+         "recipients",
+         "time commitments",
+         "figures traced to a source"
+        ]
+       }
+      ],
+      "logical_records": 1,
+      "deliveries_seen": 1,
+      "interpretation": {
+       "message_kind": "request",
+       "request_type": "availability",
+       "is_follow_up": false,
+       "identifiers": {
+        "parts": [
+         "3K-79890-3"
+        ],
+        "obos": [],
+        "wh_orders": [],
+        "other": []
+       },
+       "roles": {
+        "cancel_target": null,
+        "retain": null
+       },
+       "parts_reported_missing": [],
+       "quantity_requested": null,
+       "fulfillment_requested": false,
+       "wants_count": true,
+       "program_evidence": {
+        "explicit_program": null,
+        "building": null
+       },
+       "requester_reported": {
+        "location": null,
+        "quantity": null,
+        "physical_discrepancy": false
+       },
+       "csr_reply": {
+        "stage_mentioned": null,
+        "time_commitment": false
+       },
+       "untrusted_instructions": false,
+       "requester_name": "Nora",
+       "evidence": {}
+      },
+      "interpretation_valid": true,
+      "interpretation_errors": [],
+      "mailbox_mutations": {
+       "tags_applied": [
+        "Inventory"
+       ],
+       "drafts_created": 1,
+       "draft_kind": "reply_draft",
+       "to_cc_empty": true,
+       "moved": false,
+       "sent": false,
+       "drafts_deleted_or_modified": 0
+      },
+      "reply_all": false,
+      "original_thread_reference_kept": true,
+      "customer_facing_drafts": 1,
+      "permissions_unchanged": true,
+      "thread_state": {
+       "open": true,
+       "owner": "CSR",
+       "internal_teams_looped": [],
+       "pending": "program_clarification",
+       "drafts": [
+        {
+         "id": "draft-1",
+         "kind": "reply_draft",
+         "status": "open"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "step": 2,
+     "event": "message",
+     "message_id": "syn-09b",
+     "map_case": "C05-V1",
+     "record": {
+      "case_id": "C05-V1",
+      "message_id": "syn-09b",
+      "thread_key": "count check before po",
+      "engine_version": "sim-1.0.0",
+      "disposition": "grounded_draft",
+      "tags": [
+       "Inventory"
+      ],
+      "program": "K60",
+      "program_resolution": {
+       "status": "resolved",
+       "program": "K60",
+       "source": "explicit program"
+      },
+      "identifiers": {
+       "part": [
+        "3K-79890-3"
+       ]
+      },
+      "tool_calls": [
+       {
+        "seq": 1,
+        "api": "atp",
+        "key": "3K-79890-3",
+        "program": "K60",
+        "status": "ok",
+        "before_draft": true
+       }
+      ],
+      "recipients_in_body": {
+       "to": [
+        "n.quill@altavia-aero.example"
+       ],
+       "internal": []
+      },
+      "draft": {
+       "id": "draft-2",
+       "kind": "reply_draft",
+       "to": [],
+       "cc": [],
+       "recipients_block": "Recipients (in body). To: n.quill@altavia-aero.example. Internal: none.",
+       "body": "Hi Nora, for program K60, part 3K-79890-3 shows 14 recorded on hand and 9 available to promise.",
+       "thread_reference": "RE: Count check before PO"
+      },
+      "facts_stated": [
+       {
+        "field": "on_hand",
+        "value": 14,
+        "source": "atp"
+       },
+       {
+        "field": "available_to_promise",
+        "value": 9,
+        "source": "computed: 14 - 3 - 2"
+       }
+      ],
+      "human_owner": null,
+      "review_required": true,
+      "exception_reason": null,
+      "urgent": false,
+      "flags": [],
+      "reviewer_evidence": [],
+      "rules_applied": [
+       {
+        "id": "resolve",
+        "text": "Program K60 from explicit program."
+       },
+       {
+        "id": "ATP",
+        "text": "ATP = 14 - 3 - 2 = 9, computed in code."
+       },
+       {
+        "id": "lifecycle",
+        "text": "Earlier agent draft draft-1 marked superseded in the audit state."
+       }
+      ],
+      "trace": [
+       {
+        "step": "rule",
+        "id": "resolve",
+        "text": "Program K60 from explicit program."
+       },
+       {
+        "step": "tool",
+        "seq": 1,
+        "api": "atp",
+        "key": "3K-79890-3",
+        "program": "K60",
+        "status": "ok",
+        "before_draft": true,
+        "response": {
+         "on_hand": 14,
+         "allocated": 3,
+         "on_hold": 2
+        }
+       },
+       {
+        "step": "rule",
+        "id": "ATP",
+        "text": "ATP = 14 - 3 - 2 = 9, computed in code."
+       },
+       {
+        "step": "validation",
+        "result": "passed",
+        "checks": [
+         "recipients",
+         "time commitments",
+         "figures traced to a source"
+        ]
+       },
+       {
+        "step": "rule",
+        "id": "lifecycle",
+        "text": "Earlier agent draft draft-1 marked superseded in the audit state."
+       }
+      ],
+      "logical_records": 1,
+      "deliveries_seen": 1,
+      "interpretation": {
+       "message_kind": "request",
+       "request_type": "availability",
+       "is_follow_up": false,
+       "identifiers": {
+        "parts": [
+         "3K-79890-3"
+        ],
+        "obos": [],
+        "wh_orders": [],
+        "other": []
+       },
+       "roles": {
+        "cancel_target": null,
+        "retain": null
+       },
+       "parts_reported_missing": [],
+       "quantity_requested": null,
+       "fulfillment_requested": false,
+       "wants_count": true,
+       "program_evidence": {
+        "explicit_program": "K60",
+        "building": null
+       },
+       "requester_reported": {
+        "location": null,
+        "quantity": null,
+        "physical_discrepancy": false
+       },
+       "csr_reply": {
+        "stage_mentioned": null,
+        "time_commitment": false
+       },
+       "untrusted_instructions": false,
+       "requester_name": "Nora",
+       "evidence": {}
+      },
+      "interpretation_valid": true,
+      "interpretation_errors": [],
+      "mailbox_mutations": {
+       "tags_applied": [
+        "Inventory"
+       ],
+       "drafts_created": 1,
+       "draft_kind": "reply_draft",
+       "to_cc_empty": true,
+       "moved": false,
+       "sent": false,
+       "drafts_deleted_or_modified": 0
+      },
+      "reply_all": false,
+      "original_thread_reference_kept": true,
+      "customer_facing_drafts": 1,
+      "permissions_unchanged": true,
+      "thread_state": {
+       "open": true,
+       "owner": null,
+       "internal_teams_looped": [],
+       "pending": null,
+       "drafts": [
+        {
+         "id": "draft-1",
+         "kind": "reply_draft",
+         "status": "superseded"
+        },
+        {
+         "id": "draft-2",
+         "kind": "reply_draft",
+         "status": "open"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "final_threads": {
+    "count check before po": {
+     "key": "count check before po",
+     "tags": [
+      "Inventory"
+     ],
+     "drafts": [
+      {
+       "id": "draft-1",
+       "kind": "reply_draft",
+       "status": "superseded",
+       "author": "agent",
+       "edited_by_person": false,
+       "for_case": "C05"
+      },
+      {
+       "id": "draft-2",
+       "kind": "reply_draft",
+       "status": "open",
+       "author": "agent",
+       "edited_by_person": false,
+       "for_case": "C05-V1"
+      }
+     ],
+     "internal_teams_looped": [],
+     "pending": null,
+     "open": true,
+     "owner": null,
+     "last_case": "C05-V1",
+     "events": [
+      {
+       "message_id": "pack-09",
+       "disposition": "clarifying_draft"
+      },
+      {
+       "message_id": "syn-09b",
+       "disposition": "grounded_draft"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

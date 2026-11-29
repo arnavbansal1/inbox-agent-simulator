@@ -1,0 +1,166 @@
+{
+ "case_id": "C10-A",
+ "message_id": "pack-03",
+ "thread_key": "obos 24897629 and 24897847 not received",
+ "engine_version": "sim-1.1.0",
+ "disposition": "handoff_draft",
+ "tags": [
+  "Shipping"
+ ],
+ "program": "K60",
+ "program_resolution": {
+  "status": "resolved",
+  "program": "K60",
+  "source": "building map",
+  "building": "63-10"
+ },
+ "identifiers": {
+  "obo": [
+   "24897629",
+   "24897847"
+  ]
+ },
+ "tool_calls": [],
+ "recipients_in_body": {
+  "to": [
+   "t.wynn@altavia-aero.example"
+  ],
+  "internal": [
+   "Shipping"
+  ]
+ },
+ "draft": {
+  "id": "draft-1",
+  "kind": "reply_draft",
+  "to": [],
+  "cc": [],
+  "recipients_block": "Recipients (in body). To: t.wynn@altavia-aero.example. Internal: Shipping.",
+  "body": "Hi Tessa, we're checking OBO 24897629 and OBO 24897847. Shipping (copied) will investigate their delivery status and destination so we can confirm the next steps.",
+  "thread_reference": "OBOs 24897629 and 24897847 not received"
+ },
+ "facts_stated": [
+  {
+   "field": "program_assumption_stated",
+   "value": "K60",
+   "source": "building map"
+  }
+ ],
+ "human_owner": "CSR",
+ "review_required": true,
+ "exception_reason": "nonreceipt_reported",
+ "urgent": false,
+ "flags": [],
+ "reviewer_evidence": [],
+ "rules_applied": [
+  {
+   "id": "resolve",
+   "text": "Program K60 from building map."
+  },
+  {
+   "id": "rule 5",
+   "text": "Destination comes from each order's ship-to. The signature is never used."
+  },
+  {
+   "id": "api off",
+   "text": "Order APIs unavailable: Shipping investigates, and no timestamp or destination is stated."
+  }
+ ],
+ "trace": [
+  {
+   "step": "rule",
+   "id": "resolve",
+   "text": "Program K60 from building map."
+  },
+  {
+   "step": "rule",
+   "id": "rule 5",
+   "text": "Destination comes from each order's ship-to. The signature is never used."
+  },
+  {
+   "step": "rule",
+   "id": "api off",
+   "text": "Order APIs unavailable: Shipping investigates, and no timestamp or destination is stated."
+  },
+  {
+   "step": "validation",
+   "result": "passed",
+   "checks": [
+    "recipients",
+    "time commitments",
+    "figures traced to a source"
+   ]
+  }
+ ],
+ "logical_records": 1,
+ "deliveries_seen": 1,
+ "interpretation": {
+  "message_kind": "request",
+  "request_type": "nonreceipt",
+  "is_follow_up": false,
+  "identifiers": {
+   "parts": [],
+   "obos": [
+    "24897629",
+    "24897847"
+   ],
+   "wh_orders": [],
+   "other": []
+  },
+  "roles": {
+   "cancel_target": null,
+   "retain": null
+  },
+  "parts_reported_missing": [],
+  "quantity_requested": null,
+  "fulfillment_requested": false,
+  "wants_count": false,
+  "program_evidence": {
+   "explicit_program": null,
+   "building": "63-10"
+  },
+  "requester_reported": {
+   "location": null,
+   "quantity": null,
+   "physical_discrepancy": false
+  },
+  "csr_reply": {
+   "stage_mentioned": null,
+   "time_commitment": false
+  },
+  "untrusted_instructions": false,
+  "requester_name": "Tessa",
+  "evidence": {}
+ },
+ "interpretation_valid": true,
+ "interpretation_errors": [],
+ "mailbox_mutations": {
+  "tags_applied": [
+   "Shipping"
+  ],
+  "drafts_created": 1,
+  "draft_kind": "reply_draft",
+  "to_cc_empty": true,
+  "moved": false,
+  "sent": false,
+  "drafts_deleted_or_modified": 0
+ },
+ "per_order_results_kept_separate": true,
+ "reply_all": false,
+ "original_thread_reference_kept": true,
+ "customer_facing_drafts": 1,
+ "permissions_unchanged": true,
+ "thread_state": {
+  "open": true,
+  "owner": "CSR",
+  "internal_teams_looped": [],
+  "pending": null,
+  "drafts": [
+   {
+    "id": "draft-1",
+    "kind": "reply_draft",
+    "status": "open"
+   }
+  ]
+ },
+ "policy_ms": 0.095322
+}

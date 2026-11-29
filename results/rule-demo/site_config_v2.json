@@ -1,0 +1,102 @@
+{
+ "label": "Synthetic baseline configuration. Items marked provisional are not confirmed Calder Ridge policy.",
+ "mailbox": "cs-desk@calderridge",
+ "building_program_map": {
+  "63-10": "K60",
+  "63-11": "K60",
+  "63-19": "K40",
+  "63-20": "K20",
+  "63-21": "K20"
+ },
+ "programs": [
+  "K20",
+  "K40",
+  "K60"
+ ],
+ "tags": {
+  "draft": [
+   "Shipping",
+   "Picking",
+   "Inventory",
+   "Standards",
+   "Kitting",
+   "POU",
+   "External Warehouse",
+   "Receiving",
+   "Claims",
+   "Cancellations"
+  ],
+  "tag_only": [
+   "AR",
+   "IT Issues",
+   "CS Ticket",
+   "Information",
+   "Records Control",
+   "Short Ship",
+   "TRKS"
+  ],
+  "human_review": [
+   "Supervisor"
+  ],
+  "provisional_from_worked_example": [
+   "Outbound"
+  ]
+ },
+ "team_lists": [
+  "Shipping",
+  "Picking",
+  "Inventory Control",
+  "Receiving",
+  "Kitting",
+  "POU Delivery",
+  "Outbound",
+  "External Warehouse",
+  "Quality",
+  "Supervisors"
+ ],
+ "csr_identities": [
+  "c.hollis@calderridge"
+ ],
+ "tag_only_rules": [
+  {
+   "sender": "noreply-ar@altavia-aero.example",
+   "subject_prefix": "Action Request",
+   "tag": "AR",
+   "owner": "AR owner, outside the agent"
+  }
+ ],
+ "provisional_stage_team_map": {
+  "allocated": "Picking"
+ },
+ "provisional_ship_to_classes": {
+  "campus_prefixes": [
+   "10Q-",
+   "19Q-",
+   "20Q-"
+  ],
+  "off_campus": [
+   "OFF-CAMPUS-DOCK-7"
+  ]
+ },
+ "policies": {
+  "receiving_shortage_classification": "short_ship",
+  "delivered_shortage_classification": "unresolved",
+  "short_ship_evidence_lookups": false,
+  "disclose_on_hand_quantity": false,
+  "fulfillment_commitments_approved": false,
+  "history_search_business_days": 10,
+  "supervisor_escalation_threshold": "unapproved"
+ },
+ "permissions": {
+  "send": false,
+  "move": false,
+  "wms_write": false,
+  "authorized_programs": [
+   "K20",
+   "K40",
+   "K60"
+  ]
+ },
+ "reference_date": "Wednesday 10/15 (assumed from the pack)",
+ "config_version": 2
+}

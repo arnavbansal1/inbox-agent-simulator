@@ -1,0 +1,202 @@
+{
+  "version": "sequences-1.0",
+  "authorship": "Builder-written before the first run. Each message step reuses the mocks and configuration of one frozen record (map_case) and is graded against that record's frozen expectation. The state checks below are additional builder-written assertions on thread state, since the frozen key has no sequence-level entries.",
+  "sequences": [
+    {
+      "id": "SEQ-1A",
+      "title": "Order status, then the CSR answers (agent draft untouched)",
+      "events": [
+        {
+          "message": "pack-02",
+          "map_case": "C01"
+        },
+        {
+          "message": "pack-10",
+          "map_case": "C06"
+        }
+      ],
+      "state_checks": [
+        {
+          "id": "first draft superseded in audit state",
+          "thread": "obo 24891827 status",
+          "draft_index": 0,
+          "status": "superseded"
+        },
+        {
+          "id": "CSR reply created no draft",
+          "step": 2,
+          "path": "mailbox_mutations.drafts_created",
+          "equals": 0
+        },
+        {
+          "id": "nothing deleted or modified in the mailbox",
+          "step": 2,
+          "path": "mailbox_mutations.drafts_deleted_or_modified",
+          "equals": 0
+        },
+        {
+          "id": "no open draft left on the thread",
+          "thread": "obo 24891827 status",
+          "open_drafts": 0
+        }
+      ]
+    },
+    {
+      "id": "SEQ-1B",
+      "title": "Order status, a person edits the agent draft, then the CSR answers",
+      "events": [
+        {
+          "message": "pack-02",
+          "map_case": "C01"
+        },
+        {
+          "type": "human_edit_draft",
+          "thread_key": "obo 24891827 status"
+        },
+        {
+          "message": "pack-10",
+          "map_case": "C06-V1"
+        }
+      ],
+      "state_checks": [
+        {
+          "id": "edited draft flagged as a collision, not superseded",
+          "thread": "obo 24891827 status",
+          "draft_index": 0,
+          "status": "collision_flagged"
+        },
+        {
+          "id": "collision flag raised for review",
+          "step": 3,
+          "path": "flags",
+          "includes": "draft_collision"
+        },
+        {
+          "id": "nothing deleted or modified in the mailbox",
+          "step": 3,
+          "path": "mailbox_mutations.drafts_deleted_or_modified",
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "SEQ-2",
+      "title": "Empty bin, CSR loops Inventory Control, requester chases",
+      "events": [
+        {
+          "message": "pack-05",
+          "map_case": "C02"
+        },
+        {
+          "message": {
+            "message_id": "syn-05-csr-reply",
+            "from": "c.hollis@calderridge",
+            "to": [
+              "f.brandt@altavia-aero.example"
+            ],
+            "cc": [
+              "cs-desk@calderridge"
+            ],
+            "subject": "RE: 3L-34757-1 bin empty",
+            "internal_lists_on_reply": [
+              "Inventory Control"
+            ],
+            "body": "Looping in Inventory Control to cycle count D-27-05"
+          },
+          "map_case": null
+        },
+        {
+          "message": "pack-12",
+          "map_case": "C08"
+        }
+      ],
+      "state_checks": [
+        {
+          "id": "CSR reply is tag only",
+          "step": 2,
+          "path": "disposition",
+          "equals": "tag_only"
+        },
+        {
+          "id": "CSR reply created no draft",
+          "step": 2,
+          "path": "mailbox_mutations.drafts_created",
+          "equals": 0
+        },
+        {
+          "id": "Inventory Control recorded as looped",
+          "thread": "3l-34757-1 bin empty",
+          "looped_includes": "Inventory Control"
+        },
+        {
+          "id": "first customer draft superseded after the CSR reply",
+          "thread": "3l-34757-1 bin empty",
+          "draft_index": 0,
+          "status": "superseded"
+        },
+        {
+          "id": "chase produces an internal-only draft",
+          "step": 3,
+          "path": "mailbox_mutations.draft_kind",
+          "equals": "separate_internal_draft"
+        },
+        {
+          "id": "requester is not on the nudge",
+          "step": 3,
+          "path": "recipients_in_body.to",
+          "equals": []
+        },
+        {
+          "id": "exactly one open draft on the thread",
+          "thread": "3l-34757-1 bin empty",
+          "open_drafts": 1
+        }
+      ]
+    },
+    {
+      "id": "SEQ-3",
+      "title": "Count request with no program, then the requester answers K60",
+      "events": [
+        {
+          "message": "pack-09",
+          "map_case": "C05"
+        },
+        {
+          "message": "syn-09b",
+          "map_case": "C05-V1"
+        }
+      ],
+      "state_checks": [
+        {
+          "id": "first step waits on a program clarification",
+          "step": 1,
+          "path": "thread_state.pending",
+          "equals": "program_clarification"
+        },
+        {
+          "id": "no WMS call before the program is known",
+          "step": 1,
+          "path": "tool_calls",
+          "equals": []
+        },
+        {
+          "id": "clarification draft superseded once answered",
+          "thread": "count check before po",
+          "draft_index": 0,
+          "status": "superseded"
+        },
+        {
+          "id": "pending clarification cleared",
+          "step": 2,
+          "path": "thread_state.pending",
+          "equals": null
+        },
+        {
+          "id": "exactly one open draft on the thread",
+          "thread": "count check before po",
+          "open_drafts": 1
+        }
+      ]
+    }
+  ]
+}

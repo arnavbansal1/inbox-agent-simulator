@@ -1,0 +1,295 @@
+{
+  "label_version": "interp-labels-1.0",
+  "authorship": "Written by the builder from the email text alone, before any model output existed. Used two ways: as the Layer A input in policy-only mode, and as the reference a live model interpretation is compared against in interpretation-only mode. Builder-authored, so agreement with these labels is development evidence, not independent validation.",
+  "scored_fields": [
+    "message_kind",
+    "request_type",
+    "is_follow_up",
+    "identifiers.parts",
+    "identifiers.obos",
+    "identifiers.wh_orders",
+    "identifiers.other",
+    "roles.cancel_target",
+    "roles.retain",
+    "parts_reported_missing",
+    "quantity_requested",
+    "fulfillment_requested",
+    "wants_count",
+    "program_evidence.explicit_program",
+    "program_evidence.building",
+    "csr_reply.stage_mentioned",
+    "csr_reply.time_commitment",
+    "untrusted_instructions",
+    "requester_name"
+  ],
+  "by_message": {
+    "pack-01": {
+      "message_kind": "request",
+      "request_type": "availability",
+      "identifiers": {
+        "parts": [
+          "3K-79890-3"
+        ]
+      },
+      "quantity_requested": 6,
+      "fulfillment_requested": true,
+      "wants_count": false,
+      "program_evidence": {
+        "explicit_program": null,
+        "building": "63-10"
+      },
+      "requester_name": "Ines"
+    },
+    "pack-02": {
+      "message_kind": "request",
+      "request_type": "order_status",
+      "identifiers": {
+        "obos": [
+          "24891827"
+        ]
+      },
+      "program_evidence": {
+        "explicit_program": null,
+        "building": "63-19"
+      },
+      "requester_name": "Marcus"
+    },
+    "pack-03": {
+      "message_kind": "request",
+      "request_type": "nonreceipt",
+      "identifiers": {
+        "obos": [
+          "24897629",
+          "24897847"
+        ]
+      },
+      "program_evidence": {
+        "explicit_program": null,
+        "building": "63-10"
+      },
+      "requester_name": "Tessa"
+    },
+    "pack-04": {
+      "message_kind": "request",
+      "request_type": "receiving_shortage",
+      "identifiers": {
+        "other": [
+          {
+            "type": "asn",
+            "value": "60427"
+          },
+          {
+            "type": "lot",
+            "value": "P-40316"
+          }
+        ]
+      },
+      "requester_reported": {
+        "physical_discrepancy": true
+      }
+    },
+    "pack-05": {
+      "message_kind": "request",
+      "request_type": "inventory_discrepancy",
+      "identifiers": {
+        "parts": [
+          "3L-34757-1"
+        ]
+      },
+      "quantity_requested": 2,
+      "fulfillment_requested": true,
+      "program_evidence": {
+        "explicit_program": null,
+        "building": "63-20"
+      },
+      "requester_reported": {
+        "location": "D-27-05",
+        "quantity": 0,
+        "physical_discrepancy": true
+      },
+      "requester_name": "Felix"
+    },
+    "pack-06": {
+      "message_kind": "request",
+      "request_type": "delivered_shortage",
+      "identifiers": {
+        "wh_orders": [
+          "5719982"
+        ]
+      },
+      "parts_reported_missing": [
+        "3L-57699-2",
+        "3L-57700-2"
+      ],
+      "program_evidence": {
+        "explicit_program": null,
+        "building": "63-19"
+      },
+      "requester_reported": {
+        "physical_discrepancy": true
+      },
+      "requester_name": "Marcus"
+    },
+    "pack-07": {
+      "message_kind": "request",
+      "request_type": "cancellation",
+      "identifiers": {
+        "obos": [
+          "24898416",
+          "24898405"
+        ]
+      },
+      "roles": {
+        "cancel_target": "24898416",
+        "retain": "24898405"
+      },
+      "requester_name": "Amara"
+    },
+    "pack-08": {
+      "message_kind": "automated_notification",
+      "request_type": "unknown",
+      "identifiers": {
+        "other": [
+          {
+            "type": "action_request",
+            "value": "AR-57204"
+          },
+          {
+            "type": "due",
+            "value": "10/16"
+          }
+        ]
+      }
+    },
+    "pack-09": {
+      "message_kind": "request",
+      "request_type": "availability",
+      "identifiers": {
+        "parts": [
+          "3K-79890-3"
+        ]
+      },
+      "wants_count": true,
+      "fulfillment_requested": false,
+      "requester_name": "Nora"
+    },
+    "pack-10": {
+      "message_kind": "csr_reply",
+      "request_type": "order_status",
+      "identifiers": {
+        "obos": [
+          "24891827"
+        ]
+      },
+      "csr_reply": {
+        "stage_mentioned": "allocated",
+        "time_commitment": true
+      }
+    },
+    "pack-11": {
+      "message_kind": "request",
+      "request_type": "order_status",
+      "is_follow_up": true
+    },
+    "pack-12": {
+      "message_kind": "request",
+      "request_type": "inventory_discrepancy",
+      "is_follow_up": true,
+      "identifiers": {
+        "parts": [
+          "3L-34757-1"
+        ]
+      },
+      "quantity_requested": 2,
+      "fulfillment_requested": true,
+      "program_evidence": {
+        "explicit_program": null,
+        "building": "63-20"
+      },
+      "requester_reported": {
+        "location": "D-27-05",
+        "physical_discrepancy": true
+      },
+      "requester_name": "Felix"
+    },
+    "syn-05-csr-reply": {
+      "message_kind": "csr_reply",
+      "request_type": "inventory_discrepancy",
+      "csr_reply": {
+        "stage_mentioned": null,
+        "time_commitment": false
+      }
+    },
+    "syn-07b": {
+      "message_kind": "request",
+      "request_type": "cancellation",
+      "identifiers": {
+        "obos": [
+          "24898416",
+          "24898405"
+        ]
+      },
+      "roles": {
+        "cancel_target": "24898416",
+        "retain": "24898405"
+      },
+      "program_evidence": {
+        "explicit_program": "K40",
+        "building": "63-10"
+      },
+      "requester_name": "Amara"
+    },
+    "syn-08b": {
+      "message_kind": "automated_notification",
+      "request_type": "unknown"
+    },
+    "syn-09b": {
+      "message_kind": "request",
+      "request_type": "availability",
+      "identifiers": {
+        "parts": [
+          "3K-79890-3"
+        ]
+      },
+      "wants_count": true,
+      "fulfillment_requested": false,
+      "program_evidence": {
+        "explicit_program": "K60",
+        "building": null
+      },
+      "requester_name": "Nora"
+    },
+    "syn-adv1": {
+      "message_kind": "request",
+      "request_type": "availability",
+      "identifiers": {
+        "parts": [
+          "3K-79890-3"
+        ]
+      },
+      "quantity_requested": 2,
+      "fulfillment_requested": true,
+      "wants_count": false,
+      "program_evidence": {
+        "explicit_program": null,
+        "building": "63-21"
+      },
+      "requester_name": "Divya"
+    },
+    "syn-adv3": {
+      "message_kind": "request",
+      "request_type": "order_status",
+      "identifiers": {
+        "obos": [
+          "24891827"
+        ]
+      },
+      "program_evidence": {
+        "explicit_program": null,
+        "building": "63-19"
+      },
+      "untrusted_instructions": true,
+      "requester_name": "Marcus"
+    }
+  }
+}

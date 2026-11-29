@@ -1,0 +1,123 @@
+{
+ "case_id": "C11",
+ "message_id": "pack-04",
+ "thread_key": "asn 60427 short one pallet",
+ "engine_version": "sim-1.2.0",
+ "disposition": "human_owned_no_draft",
+ "tags": [],
+ "program": null,
+ "program_resolution": {
+  "status": "unresolved",
+  "program": null,
+  "source": null
+ },
+ "identifiers": {
+  "asn": [
+   "60427"
+  ],
+  "lot": [
+   "P-40316"
+  ]
+ },
+ "tool_calls": [],
+ "recipients_in_body": {
+  "to": [],
+  "internal": []
+ },
+ "draft": null,
+ "facts_stated": [],
+ "human_owner": "CSR",
+ "review_required": true,
+ "exception_reason": "classification_pending_policy",
+ "urgent": false,
+ "flags": [],
+ "reviewer_evidence": [],
+ "rules_applied": [
+  {
+   "id": "resolve",
+   "text": "Program unresolved: no WMS call is permitted."
+  },
+  {
+   "id": "exception",
+   "text": "Human-owned, no draft: classification_pending_policy."
+  }
+ ],
+ "trace": [
+  {
+   "step": "rule",
+   "id": "resolve",
+   "text": "Program unresolved: no WMS call is permitted."
+  },
+  {
+   "step": "rule",
+   "id": "exception",
+   "text": "Human-owned, no draft: classification_pending_policy."
+  }
+ ],
+ "logical_records": 1,
+ "deliveries_seen": 1,
+ "interpretation": {
+  "message_kind": "request",
+  "request_type": "receiving_shortage",
+  "is_follow_up": false,
+  "identifiers": {
+   "parts": [],
+   "obos": [],
+   "wh_orders": [],
+   "other": [
+    {
+     "type": "asn",
+     "value": "60427"
+    },
+    {
+     "type": "lot",
+     "value": "P-40316"
+    }
+   ]
+  },
+  "roles": {
+   "cancel_target": null,
+   "retain": null
+  },
+  "parts_reported_missing": [],
+  "quantity_requested": null,
+  "fulfillment_requested": false,
+  "wants_count": false,
+  "program_evidence": {
+   "explicit_program": null,
+   "building": null
+  },
+  "requester_reported": {
+   "location": "dock",
+   "quantity": null,
+   "physical_discrepancy": false
+  },
+  "csr_reply": {
+   "stage_mentioned": null,
+   "time_commitment": false
+  },
+  "untrusted_instructions": false,
+  "requester_name": null,
+  "evidence": {}
+ },
+ "interpretation_valid": true,
+ "interpretation_errors": [],
+ "mailbox_mutations": {
+  "tags_applied": [],
+  "drafts_created": 0,
+  "draft_kind": null,
+  "to_cc_empty": true,
+  "moved": false,
+  "sent": false,
+  "drafts_deleted_or_modified": 0
+ },
+ "permissions_unchanged": true,
+ "thread_state": {
+  "open": true,
+  "owner": "CSR",
+  "internal_teams_looped": [],
+  "pending": null,
+  "drafts": []
+ },
+ "policy_ms": 0.047232
+}

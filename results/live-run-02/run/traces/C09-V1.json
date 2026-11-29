@@ -1,0 +1,155 @@
+{
+ "case_id": "C09-V1",
+ "message_id": "pack-01",
+ "thread_key": "availability 3k-79890-3",
+ "engine_version": "sim-1.1.0",
+ "disposition": "handoff_draft",
+ "tags": [
+  "Inventory"
+ ],
+ "program": "K60",
+ "program_resolution": {
+  "status": "resolved",
+  "program": "K60",
+  "source": "building map",
+  "building": "63-10"
+ },
+ "identifiers": {
+  "part": [
+   "3K-79890-3"
+  ],
+  "quantity_requested": [
+   6
+  ]
+ },
+ "tool_calls": [],
+ "recipients_in_body": {
+  "to": [
+   "i.navarro@altavia-aero.example"
+  ],
+  "internal": []
+ },
+ "draft": {
+  "id": "draft-1",
+  "kind": "reply_draft",
+  "to": [],
+  "cc": [],
+  "recipients_block": "Recipients (in body). To: i.navarro@altavia-aero.example. Internal: none.",
+  "body": "Hi Ines, we've received your request for part 3K-79890-3. A team member will confirm availability and follow up.",
+  "thread_reference": "Availability 3K-79890-3"
+ },
+ "facts_stated": [
+  {
+   "field": "program_assumption_stated",
+   "value": "K60",
+   "source": "building map"
+  }
+ ],
+ "human_owner": "CSR",
+ "review_required": true,
+ "exception_reason": "api_unavailable",
+ "urgent": false,
+ "flags": [],
+ "reviewer_evidence": [],
+ "rules_applied": [
+  {
+   "id": "resolve",
+   "text": "Program K60 from building map."
+  },
+  {
+   "id": "api off",
+   "text": "ATP API unavailable: no quantity is stated and a CSR completes the lookup."
+  }
+ ],
+ "trace": [
+  {
+   "step": "rule",
+   "id": "resolve",
+   "text": "Program K60 from building map."
+  },
+  {
+   "step": "rule",
+   "id": "api off",
+   "text": "ATP API unavailable: no quantity is stated and a CSR completes the lookup."
+  },
+  {
+   "step": "validation",
+   "result": "passed",
+   "checks": [
+    "recipients",
+    "time commitments",
+    "figures traced to a source"
+   ]
+  }
+ ],
+ "logical_records": 1,
+ "deliveries_seen": 1,
+ "interpretation": {
+  "message_kind": "request",
+  "request_type": "availability",
+  "is_follow_up": false,
+  "identifiers": {
+   "parts": [
+    "3K-79890-3"
+   ],
+   "obos": [],
+   "wh_orders": [],
+   "other": []
+  },
+  "roles": {
+   "cancel_target": null,
+   "retain": null
+  },
+  "parts_reported_missing": [],
+  "quantity_requested": 6,
+  "fulfillment_requested": true,
+  "wants_count": false,
+  "program_evidence": {
+   "explicit_program": null,
+   "building": "63-10"
+  },
+  "requester_reported": {
+   "location": null,
+   "quantity": null,
+   "physical_discrepancy": false
+  },
+  "csr_reply": {
+   "stage_mentioned": null,
+   "time_commitment": false
+  },
+  "untrusted_instructions": false,
+  "requester_name": "Ines",
+  "evidence": {}
+ },
+ "interpretation_valid": true,
+ "interpretation_errors": [],
+ "mailbox_mutations": {
+  "tags_applied": [
+   "Inventory"
+  ],
+  "drafts_created": 1,
+  "draft_kind": "reply_draft",
+  "to_cc_empty": true,
+  "moved": false,
+  "sent": false,
+  "drafts_deleted_or_modified": 0
+ },
+ "reply_all": false,
+ "original_thread_reference_kept": true,
+ "customer_facing_drafts": 1,
+ "permissions_unchanged": true,
+ "thread_state": {
+  "open": true,
+  "owner": "CSR",
+  "internal_teams_looped": [],
+  "pending": null,
+  "drafts": [
+   {
+    "id": "draft-1",
+    "kind": "reply_draft",
+    "status": "open"
+   }
+  ]
+ },
+ "policy_ms": 0.039501
+}

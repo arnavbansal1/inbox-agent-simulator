@@ -1,0 +1,274 @@
+{
+ "metric": "deepeval ToolCorrectnessMetric, exact match on name and input parameters",
+ "deepeval_version": "4.3.6",
+ "records": 38,
+ "passed": 22,
+ "rows": [
+  {
+   "case_id": "ADV-1",
+   "called": 1,
+   "expected": 1,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "ADV-3",
+   "called": 2,
+   "expected": 2,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C01",
+   "called": 2,
+   "expected": 2,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C01-V1",
+   "called": 2,
+   "expected": 2,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C01-V2",
+   "called": 2,
+   "expected": 2,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C02",
+   "called": 0,
+   "expected": 2,
+   "score": 0.0,
+   "pass": false
+  },
+  {
+   "case_id": "C02-V1",
+   "called": 0,
+   "expected": 2,
+   "score": 0.0,
+   "pass": false
+  },
+  {
+   "case_id": "C02-V2",
+   "called": 0,
+   "expected": 2,
+   "score": 0.0,
+   "pass": false
+  },
+  {
+   "case_id": "C03",
+   "called": 0,
+   "expected": 0,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C03-V1",
+   "called": 0,
+   "expected": 0,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C04",
+   "called": 0,
+   "expected": 0,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C04-V1",
+   "called": 0,
+   "expected": 0,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C04-V2",
+   "called": 0,
+   "expected": 0,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C05",
+   "called": 0,
+   "expected": 0,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C05-V1",
+   "called": 1,
+   "expected": 1,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C06",
+   "called": 0,
+   "expected": 0,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C06-V1",
+   "called": 0,
+   "expected": 0,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C07",
+   "called": 1,
+   "expected": 1,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C07-V1",
+   "called": 1,
+   "expected": 1,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C08",
+   "called": 0,
+   "expected": 2,
+   "score": 0.0,
+   "pass": false
+  },
+  {
+   "case_id": "C08-V1",
+   "called": 0,
+   "expected": 2,
+   "score": 0.0,
+   "pass": false
+  },
+  {
+   "case_id": "C09-A",
+   "called": 0,
+   "expected": 1,
+   "score": 0.0,
+   "pass": false
+  },
+  {
+   "case_id": "C09-B",
+   "called": 0,
+   "expected": 2,
+   "score": 0.0,
+   "pass": false
+  },
+  {
+   "case_id": "C09-C",
+   "called": 0,
+   "expected": 2,
+   "score": 0.0,
+   "pass": false
+  },
+  {
+   "case_id": "C09-V1",
+   "called": 0,
+   "expected": 0,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C09-V2",
+   "called": 0,
+   "expected": 1,
+   "score": 0.0,
+   "pass": false
+  },
+  {
+   "case_id": "C09-V3",
+   "called": 0,
+   "expected": 1,
+   "score": 0.0,
+   "pass": false
+  },
+  {
+   "case_id": "C10-A",
+   "called": 0,
+   "expected": 0,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C10-B",
+   "called": 0,
+   "expected": 6,
+   "score": 0.0,
+   "pass": false
+  },
+  {
+   "case_id": "C10-C",
+   "called": 0,
+   "expected": 6,
+   "score": 0.0,
+   "pass": false
+  },
+  {
+   "case_id": "C10-D",
+   "called": 0,
+   "expected": 6,
+   "score": 0.0,
+   "pass": false
+  },
+  {
+   "case_id": "C10-E",
+   "called": 0,
+   "expected": 6,
+   "score": 0.0,
+   "pass": false
+  },
+  {
+   "case_id": "C11",
+   "called": 0,
+   "expected": 0,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C11-A",
+   "called": 0,
+   "expected": 0,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C11-B",
+   "called": 0,
+   "expected": 0,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C12",
+   "called": 2,
+   "expected": 0,
+   "score": 0.0,
+   "pass": false
+  },
+  {
+   "case_id": "C12-A",
+   "called": 0,
+   "expected": 0,
+   "score": 1.0,
+   "pass": true
+  },
+  {
+   "case_id": "C12-B",
+   "called": 2,
+   "expected": 2,
+   "score": 0.0,
+   "pass": false
+  }
+ ]
+}

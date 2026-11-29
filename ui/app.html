@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calder Ridge Inbox Agent Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* layout idea: dark control-room header with the evidence strip, a pipeline diagram that lights up per run, then a three-column operator bench */
+:root{
+  --paper:#edf1f6; --panel:#ffffff; --ink:#0c1a2b; --muted:#55647a; --line:#d3dbe6;
+  --navy:#0a1c33; --navy-2:#122a49; --on-navy:#eaf1fb; --on-navy-muted:#9db2cf;
+  --accent:#1a56c4; --accent-soft:#e2ecfc; --signal:#ffb020; --signal-ink:#2b1c00;
+  --model:#6d3fe0; --model-soft:#eee8fd; --code:#0b7a70; --code-soft:#dcf3f0; --human:#b0560a; --human-soft:#fdecd6;
+  --good:#12754a; --good-soft:#def3e7; --warn:#96590a; --warn-soft:#fbefd8; --crit:#b3261e; --crit-soft:#fbe4e1; --hold:#4a586b; --hold-soft:#e6ebf1;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ color-scheme:dark;
+  --paper:#0b131e; --panel:#131e2c; --ink:#e8eef7; --muted:#95a5bb; --line:#26364b;
+  --navy:#060e19; --navy-2:#0e1c2f; --on-navy:#eaf1fb; --on-navy-muted:#8fa5c4;
+  --accent:#7fb0ff; --accent-soft:#17294a; --signal:#ffb020; --signal-ink:#2b1c00;
+  --model:#b49cff; --model-soft:#261d46; --code:#58d1c3; --code-soft:#0f302d; --human:#f2a65a; --human-soft:#3a2713;
+  --good:#63d39a; --good-soft:#12301f; --warn:#eab65c; --warn-soft:#382b12; --crit:#f58c84; --crit-soft:#3f1d1b; --hold:#aab8ca; --hold-soft:#1e2a3a; } }
+:root[data-theme="dark"]{ color-scheme:dark;
+  --paper:#0b131e; --panel:#131e2c; --ink:#e8eef7; --muted:#95a5bb; --line:#26364b;
+  --navy:#060e19; --navy-2:#0e1c2f; --on-navy:#eaf1fb; --on-navy-muted:#8fa5c4;
+  --accent:#7fb0ff; --accent-soft:#17294a; --signal:#ffb020; --signal-ink:#2b1c00;
+  --model:#b49cff; --model-soft:#261d46; --code:#58d1c3; --code-soft:#0f302d; --human:#f2a65a; --human-soft:#3a2713;
+  --good:#63d39a; --good-soft:#12301f; --warn:#eab65c; --warn-soft:#382b12; --crit:#f58c84; --crit-soft:#3f1d1b; --hold:#aab8ca; --hold-soft:#1e2a3a; }
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 var(--body)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+header{background:var(--navy);color:var(--on-navy)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px 22px 10px}
+header h1{font:700 26px/1.05 var(--display);letter-spacing:.015em;margin:0;text-transform:uppercase}
+header h1 em{font-style:normal;color:var(--signal)}
+.sub{color:var(--on-navy-muted);font-size:13.5px;max-width:78ch}
+nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;align-items:center}
+nav [role=tab]{border:0;background:transparent;color:var(--on-navy-muted);padding:8px 12px;border-bottom:3px solid transparent;font-weight:500}
+nav [role=tab]:hover{color:var(--on-navy)}
+nav [role=tab][aria-selected="true"]{color:var(--on-navy);border-bottom-color:var(--signal)}
+#demoBtn{background:var(--signal);color:var(--signal-ink);border:0;border-radius:4px;padding:8px 14px;font-weight:600;margin-right:4px}
+.tour{background:transparent;border:1px solid rgba(255,255,255,.3);color:var(--on-navy);border-radius:4px;padding:7px 12px;margin-right:10px}
+.strip .key .n{color:var(--signal)}
+.src{font:600 12px/1.6 var(--body);padding:0 8px;border-radius:3px;white-space:nowrap}
+.src.rec{background:var(--model-soft);color:var(--model)} .src.lab{background:var(--hold-soft);color:var(--hold)} .src.live{background:var(--good-soft);color:var(--good)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media (max-width:900px){.cmp{grid-template-columns:1fr}}
+.cmp>div{border:1px solid var(--line);border-radius:5px;padding:10px 12px;min-width:0} .cmp .was{border-left:5px solid var(--crit)} .cmp .now{border-left:5px solid var(--code)}
+.terms{padding:6px 22px 7px;font-size:12px;color:var(--on-navy-muted);background:var(--navy);border-top:1px solid rgba(255,255,255,.08)} .terms b{color:var(--on-navy);font-weight:700;margin-right:8px;letter-spacing:.04em;text-transform:uppercase;font-size:11px}
+.strip{display:flex;flex-wrap:wrap;gap:1px;background:var(--navy-2);border-top:1px solid rgba(255,255,255,.08)}
+.strip>div{flex:1 1 190px;padding:9px 22px;background:var(--navy-2);display:flex;gap:10px;align-items:baseline;min-width:0}
+.strip .n{font:700 22px/1 var(--display);color:var(--on-navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+.strip .l{font-size:12.5px;color:var(--on-navy-muted);line-height:1.3}
+.strip .pend .n{color:var(--on-navy-muted)} .strip .rep{border-left:2px dashed rgba(255,255,255,.28)} .strip .rep .n{color:var(--on-navy-muted)}
+.badge{font-size:12px;padding:2px 9px;border-radius:3px;background:rgba(255,176,32,.16);color:var(--signal);white-space:nowrap}
+.btn{border:1px solid var(--line);background:var(--panel);padding:6px 11px;border-radius:4px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+:root[data-theme="dark"] .btn.primary{color:#06101f}
+.btn.small{padding:2px 8px;font-size:12.5px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+main{padding:16px 22px 70px}
+.bench{display:grid;grid-template-columns:minmax(240px,290px) minmax(310px,1fr) minmax(350px,1.25fr);gap:14px;align-items:start}
+@media (max-width:1050px){.bench{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;min-width:0;box-shadow:0 1px 2px rgba(12,26,43,.05)}
+.panel>h2{font:600 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0;padding:11px 14px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;justify-content:space-between}
+.panel .pad{padding:11px 14px}
+.side{font:500 10.5px/1.6 var(--body);letter-spacing:.06em;padding:0 7px;border-radius:3px;text-transform:uppercase;background:var(--hold-soft);color:var(--hold);white-space:nowrap}
+.side.model{background:var(--model-soft);color:var(--model)} .side.code{background:var(--code-soft);color:var(--code)} .side.human{background:var(--human-soft);color:var(--human)}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;padding:12px 14px 14px}
+@media (max-width:1200px){.pipe{grid-template-columns:repeat(4,minmax(0,1fr))}} @media (max-width:620px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st{position:relative;border:1px solid var(--line);border-top:4px solid var(--code);border-radius:5px;padding:8px 9px 9px;background:var(--panel);min-width:0}
+.st.model{border-top-color:var(--model)} .st.human{border-top-color:var(--human)}
+.st .k{font:700 12px/1 var(--display);letter-spacing:.1em;color:var(--muted)}
+.st .nm{font:600 17px/1.1 var(--display);letter-spacing:.02em;text-transform:uppercase;margin:3px 0 4px}
+.st .ds{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.pipe.compact .ds{display:none} .pipe.compact .st{padding:6px 9px 7px} .pipe.compact .nm{font-size:15.5px;margin:2px 0 3px}
+.email{font-size:13.5px}
+.st .now{font-size:12.5px;font-weight:600;line-height:1.3;margin-bottom:4px;padding:2px 6px;border-radius:3px;display:inline-block}
+.st.done .now{background:var(--good-soft);color:var(--good)} .st.stop .now,.st.flag .now{background:var(--warn-soft);color:var(--warn)} .st.block .now{background:var(--crit-soft);color:var(--crit)} .st.skip .now{background:var(--hold-soft);color:var(--hold)}
+.st.skip{opacity:.62} .st.block{box-shadow:inset 0 0 0 1px var(--crit)} .st.stop,.st.flag{box-shadow:inset 0 0 0 1px var(--warn)}
+.st:not(:last-child)::after{content:"";position:absolute;right:-8px;top:50%;width:8px;height:2px;background:var(--line)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted);text-transform:none;letter-spacing:0;font-family:var(--body);font-weight:400}
+.msg{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-left:4px solid transparent;background:transparent;padding:8px 12px 8px 10px}
+.msg:hover{background:var(--accent-soft)}
+.msg[aria-current="true"]{background:var(--accent-soft);border-left-color:var(--accent)}
+.msg.d-good{border-left-color:var(--good)} .msg.d-acc{border-left-color:var(--accent)} .msg.d-warn{border-left-color:var(--human)} .msg.d-hold{border-left-color:var(--hold)}
+.msg .from{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.msg .subj{font-weight:600;overflow-wrap:anywhere;margin-bottom:2px}
+.grp{font:600 12px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 12px 5px}
+.pill{display:inline-block;font-size:12px;font-weight:500;line-height:1.55;padding:0 8px;border-radius:10px;white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)} .pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.crit{background:var(--crit-soft);color:var(--crit)} .pill.hold{background:var(--hold-soft);color:var(--hold)}
+.pill.acc{background:var(--accent-soft);color:var(--accent)}
+.mono{font-family:var(--mono);font-size:12.5px}
+.email{white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px 11px;margin:6px 0 0;overflow-wrap:anywhere}
+.earlier{border-left:3px solid var(--line);padding-left:9px;margin:8px 0;color:var(--muted)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;margin:0}
+.kv dt{color:var(--muted)} .kv dd{margin:0;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:5px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px/1.2 var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.scroll{overflow-x:auto}
+.draft{border:1px solid var(--accent);border-left:5px solid var(--accent);border-radius:5px;padding:11px 13px;background:var(--accent-soft)}
+.draft .hdr{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px;align-items:center}
+.draft .hdr strong{color:var(--ink)}
+.draft .rb{font-family:var(--mono);font-size:12px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px}
+.nodraft{border:1px solid var(--line);border-left:5px solid var(--human);border-radius:5px;padding:10px 12px;background:var(--human-soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.ctl label{display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap}
+select{max-width:100%}
+#inbox{max-height:640px;overflow-y:auto}
+.nw{white-space:nowrap}
+select,input[type=number]{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
+input[type=number]{width:62px}
+details{border-top:1px solid var(--line)} details>summary{cursor:pointer;padding:9px 14px;font-weight:600}
+details>.pad{padding-top:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--code);border-radius:6px;padding:11px 13px}
+.tile.model{border-top-color:var(--model)} .tile.human{border-top-color:var(--human)} .tile.crit{border-top-color:var(--crit)}
+.tile .n{font:700 30px/1.05 var(--display);font-variant-numeric:tabular-nums}
+.tile .l{font-size:13px;color:var(--muted)}
+.tile.pending{border-style:dashed;border-top-style:solid;border-top-color:var(--hold)} .tile.pending .n{color:var(--muted)}
+.hist{display:grid;grid-template-columns:minmax(200px,1.1fr) minmax(160px,2fr) max-content;gap:7px 14px;align-items:center}
+.bar{height:20px;background:var(--crit-soft);border-radius:3px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%;background:var(--good)} .bar i.add{background:repeating-linear-gradient(135deg,var(--good) 0 4px,var(--good-soft) 4px 8px)}
+.hist .t{font-weight:600} .hist .t small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.hist .v{font:700 18px/1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:var(--muted)}
+.explore{font:400 12.5px/1.2 var(--body);color:var(--human);text-transform:none;letter-spacing:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h3{font:600 19px/1.15 var(--display);letter-spacing:.03em;text-transform:uppercase;margin:18px 0 8px;text-wrap:balance}
+p{margin:6px 0;max-width:76ch}
+.ov{position:sticky;top:0;z-index:20;background:var(--signal);color:var(--signal-ink);box-shadow:0 4px 14px rgba(0,0,0,.28);padding:11px 22px;display:grid;grid-template-columns:1fr max-content;gap:6px 18px;align-items:center}
+.ov h4{margin:0 0 2px;font:700 20px/1.15 var(--display);letter-spacing:.02em;text-transform:uppercase;color:var(--signal-ink)} .ov p{margin:0;color:var(--signal-ink);max-width:none;font-size:15px;font-weight:500}
+.ov .btn{background:transparent;border-color:rgba(43,28,0,.45);color:var(--signal-ink)} .ov .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff} .ov .note{color:var(--signal-ink);font-weight:600}
+.fig{margin:0 0 12px} .fig figcaption{font-size:13.5px;line-height:1.45;color:var(--muted);max-width:70ch}
+.figb{display:grid;grid-template-columns:minmax(0,var(--w)) minmax(240px,1fr);gap:8px 22px;align-items:center;padding:10px 14px 12px}
+@media (max-width:1180px){.figb{grid-template-columns:1fr}}
+.dg{display:block;width:100%;height:auto;color:var(--ink);font-family:var(--body);min-width:620px}
+.dg .bx{fill:var(--panel);stroke:var(--hold);stroke-width:1.4}
+.dg .bx.model{fill:var(--model-soft);stroke:var(--model)} .dg .bx.code{fill:var(--code-soft);stroke:var(--code)} .dg .bx.human{fill:var(--human-soft);stroke:var(--human)} .dg .bx.ext{fill:var(--hold-soft);stroke:var(--hold)} .dg .bx.good{fill:var(--good-soft);stroke:var(--good)} .dg .bx.mock{stroke-dasharray:6 4}
+.dg .zone{fill:none;stroke:var(--muted);stroke-dasharray:2 5;stroke-width:1.2}
+.dg text{fill:currentColor;font-size:12.5px} .dg .t{font-weight:600;font-size:13.5px} .dg .s{fill:var(--muted);font-size:11.5px} .dg .al{font-size:11.5px;fill:var(--muted)} .dg .al.no{fill:var(--crit)}
+.dg .zl{font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.12em;fill:var(--muted)}
+.dg .ar{fill:none;stroke:currentColor;stroke-width:1.5} .dg .ar.dash{stroke-dasharray:6 4} .dg .ar.no{stroke:var(--crit)}
+.dg .ahf{fill:var(--ink)} .dg .ahr{fill:var(--crit)}
+[hidden]{display:none!important}
+/* 90-second demo: a quieter screen. Scores, glossary and the inbox list are hidden; the message, decision path and draft stay. */
+body.focus header .sub, body.focus header .strip, body.focus header .terms{display:none}
+body.focus .bench{grid-template-columns:minmax(310px,1fr) minmax(350px,1.3fr)} body.focus .bench>:first-child{display:none!important} body.focus #factsPanel{display:none}
+@media (prefers-reduced-motion:no-preference){.st{transition:opacity .25s, box-shadow .25s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div>
+      <h1>Calder Ridge inbox agent <em>· validation simulator</em></h1>
+      <div class="sub">Tests the Agent Requirements Doc (frozen as version 3.1) on synthetic email. A model interprets each message and code decides what happens. The mailbox and the warehouse management system (WMS) are mocked. Nothing is sent.</div>
+    </div>
+    <nav role="tablist">
+      <button id="demoBtn" type="button">▶ 90-second demo</button><button id="tourBtn" class="tour" type="button">Full tour</button>
+      <button role="tab" data-tab="op" aria-selected="true" type="button">Operator</button>
+      <button role="tab" data-tab="hw" aria-selected="false" type="button">How it works</button>
+      <button role="tab" data-tab="ev" aria-selected="false" type="button">Evaluation</button>
+      <button role="tab" data-tab="ru" aria-selected="false" type="button">Corrections and rules</button>
+      <button role="tab" data-tab="ab" aria-selected="false" type="button">Real, mocked and next</button>
+      <span class="badge" id="cfgBadge">Site configuration v1</span>
+    </nav>
+  </div>
+  <div class="strip" id="strip"></div>
+  <div class="terms"><b>Terms</b> ATP available to promise · WMS warehouse management system · CSR customer service representative · POU point of use · ASN advance shipping notice · OBO, WH order numbers · K60, K40, K20 Altavia's program codes</div>
+</header>
+<div class="ov" id="ov" hidden role="region" aria-label="Guided demo">
+  <div><h4 id="ovT"></h4><p id="ovP"></p></div>
+  <div class="row"><button class="btn" id="ovB" type="button">Back</button><button class="btn primary" id="ovN" type="button">Next</button><span class="note" id="ovC"></span><button class="btn small" id="ovX" type="button">Close</button></div>
+</div>
+<main>
+  <section id="tab-op">
+    <div class="panel" style="margin-bottom:14px"><h2>Decision path for this message <span class="legend"><span class="side model">Model</span><span class="side code">Code</span><span class="side human">Person</span><span id="pipeNote">Process a message to see which steps ran.</span></span></h2><div class="pipe compact" id="pipe"></div><p class="note" style="margin:8px 14px 10px">These are the six workflow steps in the requirements doc (section 5), with the model's reading of the email and the CSR's review drawn as their own boxes.</p></div>
+    <div class="bench">
+      <div style="display:grid;gap:14px">
+        <div class="panel"><h2>Shared inbox <button class="btn small" id="resetBtn" type="button">Reset mailbox</button></h2><div id="inbox"></div></div>
+      </div>
+      <div style="display:grid;gap:14px">
+        <div class="panel"><h2>Message and thread</h2><div class="pad" id="message"></div></div>
+        <div class="panel" id="factsPanel"><h2>Change the facts</h2><div class="pad" id="controls"></div></div>
+      </div>
+      <div class="panel" id="resultPanel"><h2>Agent result <span id="runKind" class="explore"></span></h2><div id="result"><div class="pad note">Pick a message and process it.</div></div></div>
+    </div>
+    <div class="panel" style="margin-top:14px"><h2>Review queue <span class="side human">CSR sees</span></h2><div id="queue" class="scroll"></div></div>
+  </section>
+  <section id="tab-hw" hidden></section>
+  <section id="tab-ev" hidden></section>
+  <section id="tab-ru" hidden></section>
+  <section id="tab-ab" hidden></section>
+</main>
+<script>/*__ENGINE__*/</script>
+<script>
+"use strict";
+const FX = /*__FIXTURES__*/null, LABELS = /*__LABELS__*/null, SEQS = /*__SEQS__*/null, SCORE = /*__SCORE__*/null, BUILD = /*__BUILD__*/null, REC = /*__REC__*/null, HELD = /*__HELD__*/null;
+const $ = (id) => document.getElementById(id);
+function h(tag, attrs, ...kids){ const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (v == null || v === false) continue; if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v); }
+  kids.flat(9).forEach((c) => { if (c == null || c === false) return; e.append(c.nodeType ? c : document.createTextNode(String(c))); }); return e; }
+function put(el, ...kids){ el.replaceChildren(); kids.flat(9).forEach((c) => { if (c == null || c === false) return; el.append(c.nodeType ? c : document.createTextNode(String(c))); }); }
+const deep = (o) => JSON.parse(JSON.stringify(o));
+const J = (v) => typeof v === 'string' ? v : JSON.stringify(v);
+
+/* ---------- mailbox contents: every fixture message plus the synthetic CSR reply used in the frozen thread history ---------- */
+const CSR_REPLY = SEQS.sequences.flatMap((s) => s.events).map((e) => e.message).find((m) => m && typeof m === 'object');
+const MSG = Object.assign({}, FX.emails, { [CSR_REPLY.message_id]: CSR_REPLY });
+const ORDER = ['pack-01','pack-02','pack-03','pack-04','pack-05','pack-06','pack-07','pack-08','pack-09','pack-10','pack-11', CSR_REPLY.message_id,'pack-12','syn-09b'].filter((k) => MSG[k]);
+const VARIANTS = Object.keys(MSG).filter((k) => !ORDER.includes(k));
+const ALL = ORDER.concat(VARIANTS);
+const conv = (m) => (m.synthetic && !/^re:/i.test(m.subject) && m.message_id !== CSR_REPLY.message_id) ? m.message_id : HP.threadKey(m.subject);
+const threadOf = (id) => ALL.slice(0, ALL.indexOf(id)).filter((k) => conv(MSG[k]) === conv(MSG[id])).map((k) => MSG[k]);
+const casesFor = (id) => FX.cases.filter((c) => c.trigger_message_id === id);
+
+/* ---------- the world: site configuration (versioned), API switches and mocked WMS data taken from fixture inputs ---------- */
+const DEFAULT_SCENARIO = { 'pack-01':'C09-A','pack-02':'C01','pack-03':'C10-D','pack-05':'C02','pack-06':'C12','pack-11':'C07-V1','pack-12':'C08','syn-09b':'C05-V1','syn-adv1':'ADV-1','syn-adv3':'ADV-3' };  // navigation only
+const byCase = Object.fromEntries(FX.cases.map((c) => [c.case_id, c]));
+let CONFIG = [{ version: 1, site: Object.assign(deep(FX.site_configuration), { config_version: 1 }), note: 'Frozen fixture baseline' }];
+const site = () => CONFIG[CONFIG.length - 1].site;
+let W, S, SNAP, CUR = 'pack-01', LAST = null, INTERP_SRC = 'recorded', LIVE = {}, SRCOF = {};
+const SRC = { recorded: ['Recorded live-model interpretation', 'rec'], labels: ['Builder-supplied interpretation', 'lab'], live: ['New live-model interpretation', 'live'] };
+const recFor = (m) => (REC.by_message[m.message_id] || {}).parsed || null;
+function baseWorld(){ const mocks = {}; Object.values(DEFAULT_SCENARIO).forEach((cid) => { const c = byCase[cid]; Object.entries(c.mock_api_responses || {}).forEach(([api, m]) => { mocks[api] = Object.assign(mocks[api] || {}, deep(m)); }); });
+  return { apis: { atp: true, inventory: true, order_details: true, order_milestones: true, order_pou: true }, mocks, overrides: {}, touched: false }; }
+function resetMailbox(){ W = baseWorld(); S = new HP.State(); SNAP = {}; LAST = null; SRCOF = {}; }
+const labelFor = (m) => LABELS.by_message[m.message_id] || null;
+
+/* ---------- live model interpretation (Layer A). Raw output is kept. ---------- */
+async function liveInterp(m, thread){
+  const sample = (window.claude && window.claude.use) ? await window.claude.use('sample') : null; if (!sample) throw new Error('Model access is not available in this view.');
+  const prompt = HP.buildPrompt(m, thread, site()); const t0 = performance.now(); let res;
+  for (let attempt = 0; ; attempt++) {
+    try { res = await sample(prompt, { cache: false }); break; }
+    catch (e) { if (e && e.code === 'rate_limited' && attempt < 2) { await new Promise((r) => setTimeout(r, 15000 * (attempt + 1))); continue; } throw new Error((e && (e.code || e.message)) || 'model call failed'); }
+  }
+  const latency_ms = Math.round(performance.now() - t0); let parsed = null, parse_error = null;
+  try { const t = res.text; parsed = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch (e) { parse_error = 'output is not valid JSON'; }
+  const v = HP.validateInterp(parsed);
+  return { message_id: m.message_id, raw: res.text, parsed: parsed && v.ok ? parsed : null, schema_ok: !!parsed && v.ok, errors: parse_error ? [parse_error] : v.errors, latency_ms, model_applied: res.modelApplied || null, prompt_version: HP.PROMPT_VERSION };
+}
+const FIELDS = LABELS.scored_fields;
+function labelDiff(label, got){ const g = (o, p) => p.split('.').reduce((x, k) => (x && typeof x === 'object' ? x[k] : undefined), o);
+  const n = (v, f) => { if (v == null) return (f.startsWith('identifiers.') || f === 'parts_reported_missing') ? '[]' : (['is_follow_up','fulfillment_requested','wants_count','untrusted_instructions','csr_reply.time_commitment'].includes(f) ? 'false' : f === 'request_type' ? '"unknown"' : 'null'); return Array.isArray(v) ? JSON.stringify(v.map((x) => typeof x === 'object' ? JSON.stringify(x, Object.keys(x).sort()) : String(x)).sort()) : JSON.stringify(v); };
+  return FIELDS.filter((f) => n(g(label, f), f) !== n(g(got, f), f)).map((f) => ({ field: f, label: g(label, f), model: g(got, f) })); }
+
+/* ---------- one pipeline for clicks, the guided demo, frozen replays and regression reruns ---------- */
+function runMessage(id, interp){ const m = MSG[id]; const cfg = HP.mergeConfig(site(), W.overrides);
+  return HP.process({ case_id: null, message: m, thread: threadOf(id), site: cfg, apis: W.apis, mocks: W.mocks, interp, state: S, thread_key: conv(m), extra: {} }); }
+async function processCurrent(){ const id = CUR, m = MSG[id];
+  if (SNAP[id]) S = Object.assign(new HP.State(), deep(SNAP[id])); else SNAP[id] = deep(S);
+  let interp, src;
+  if (INTERP_SRC === 'live') { put($('result'), h('div', { class: 'pad note' }, 'Asking the model to interpret this message…'));
+    try { const r = await liveInterp(m, threadOf(id)); LIVE[id] = r; interp = r.parsed; src = { kind: 'live', r }; }
+    catch (e) { put($('result'), h('div', { class: 'pad' }, h('div', { class: 'nodraft' }, 'The live model call did not complete: ' + e.message + '. Nothing was processed. Switch the interpretation source to the builder labels to continue without a model.'))); return; } }
+  else if (INTERP_SRC === 'recorded') { interp = recFor(m); src = { kind: 'recorded' }; }
+  else { interp = labelFor(m); src = { kind: 'labels' }; }
+  SRCOF[id] = src; LAST = { id, rec: runMessage(id, interp), src, kind: 'Exploratory run · not counted in any score' }; renderAll(); }
+function replayFrozen(cid){ const c = byCase[cid]; const rec = HP.runCase(Object.assign({}, FX, { site_configuration: site() }), c, (m) => labelFor(m));
+  CUR = typeof c.trigger_message_id === 'string' ? c.trigger_message_id : CUR; LAST = { id: CUR, rec, src: { kind: 'labels' }, kind: 'Replay of frozen record ' + cid + ' · isolated state · engine ' + HP.ENGINE_VERSION, frozen: cid }; showTab('op'); renderAll(); }
+
+/* ---------- rendering ---------- */
+const DISP = { grounded_draft: ['Draft with WMS facts', 'good'], clarifying_draft: ['Draft asks a question', 'acc'], handoff_draft: ['Draft hands off', 'acc'], internal_nudge: ['Internal-only draft', 'acc'], tag_only: ['Tag only, no draft', 'hold'], human_owned_no_draft: ['Human-owned, no draft', 'warn'] };
+const pill = (text, cls) => h('span', { class: 'pill ' + (cls || 'hold') }, text);
+function renderInbox(){ const box = $('inbox'); put(box);
+  const row = (id) => { const m = MSG[id], rec = S.processed[id]; const d = rec ? DISP[rec.disposition] : null;
+    return h('button', { class: 'msg' + (d ? ' d-' + d[1] : ''), type: 'button', 'aria-current': id === CUR ? 'true' : null, onclick: () => { CUR = id; LAST = S.processed[id] ? { id, rec: S.processed[id], src: SRCOF[id] || { kind: 'labels' }, kind: 'Stored result for this message' } : null; renderAll(); } },
+      h('div', { class: 'from' }, m.from + (HP.threadKey(m.subject) !== m.subject.trim().toLowerCase() ? ' · reply on a thread' : '')), h('div', { class: 'subj' }, m.subject), d ? pill(d[0], d[1]) : pill('Not processed', 'hold')); };
+  ORDER.forEach((id) => box.append(row(id))); box.append(h('div', { class: 'grp' }, 'Synthetic variants')); VARIANTS.forEach((id) => box.append(row(id))); }
+function renderQueue(){ const rows = Object.values(S.processed).filter((r) => r.disposition !== 'tag_only' || r.human_owner).map((r) => { const th = S.threads[r.thread_key] || { drafts: [] }; const d = th.drafts.find((x) => r.draft && x.id === r.draft.id);
+    const state = r.draft ? (d && d.status === 'open' ? pill(d.edited_by_person ? 'Draft edited by a person' : 'Draft awaiting CSR review', 'acc') : pill('Draft ' + (d ? d.status.replace('_', ' ') : 'closed'), d && d.status === 'collision_flagged' ? 'crit' : 'hold')) : pill(r.disposition === 'tag_only' ? 'Tagged, owner outside the agent' : 'No draft, person owns it', 'warn');
+    return h('tr', {}, h('td', {}, MSG[r.message_id].subject), h('td', {}, state), h('td', {}, r.human_owner || 'CSR review'), h('td', {}, r.urgent ? pill('Urgent', 'crit') : 'Normal'), h('td', {}, [r.exception_reason].concat(r.flags).filter(Boolean).join(', ').replace(/_/g, ' ') || 'routine review')); });
+  put($('queue'), rows.length ? h('table', {}, h('thead', {}, h('tr', {}, ['Thread', 'State', 'Owner', 'Urgency', 'Reasons'].map((x) => h('th', {}, x)))), h('tbody', {}, rows)) : h('div', { class: 'pad note' }, 'Nothing is waiting for a person yet.')); }
+function renderMessage(){ const m = MSG[CUR], th = threadOf(CUR), ts = S.threads[conv(m)];
+  const open = ts && ts.drafts.find((d) => d.author === 'agent' && d.status === 'open');
+  put($('message'), 
+    th.map((p) => h('div', { class: 'earlier' }, h('div', { class: 'note' }, 'Earlier on this thread · ' + p.from + (p.internal_lists_on_reply ? ' · internal lists: ' + p.internal_lists_on_reply.join(', ') : '')), h('div', { class: 'mono' }, p.body))),
+    h('dl', { class: 'kv' }, h('dt', {}, 'From'), h('dd', { class: 'mono' }, m.from), h('dt', {}, 'To'), h('dd', { class: 'mono' }, (m.to || []).join(', ') + ((m.cc || []).length ? ' · Cc ' + m.cc.join(', ') : '')), h('dt', {}, 'Subject'), h('dd', {}, m.subject)),
+    h('pre', { class: 'email' }, m.body),
+    ts && ts.drafts.length ? h('div', { style: 'margin-top:8px' }, h('div', { class: 'note' }, 'Agent drafts on this thread'), ts.drafts.map((d) => h('div', { class: 'row', style: 'margin-top:4px' }, h('span', { class: 'mono' }, d.id), pill(d.status.replace('_', ' '), d.status === 'open' ? 'acc' : d.status === 'collision_flagged' ? 'crit' : 'hold'), d.kind === 'separate_internal_draft' ? pill('internal only', 'hold') : null, d.edited_by_person ? pill('edited by a person', 'warn') : null))) : null,
+    h('div', { class: 'row', style: 'margin-top:10px' },
+      h('button', { class: 'btn primary', type: 'button', id: 'processBtn', onclick: processCurrent }, S.processed[CUR] ? 'Process again with the current facts' : 'Process this message'),
+      open ? h('button', { class: 'btn', type: 'button', onclick: () => { open.edited_by_person = true; renderAll(); } }, 'Simulate: a person edits the open draft') : null)); }
+function atpKeys(){ const lab = labelFor(MSG[CUR]) || {}; const parts = ((lab.identifiers || {}).parts || []); return Object.keys(W.mocks.atp || {}).filter((k) => parts.includes(k.split('|')[0])); }
+function orderKeys(){ const lab = labelFor(MSG[CUR]) || {}; const ids = ((lab.identifiers || {}).obos || []).concat((lab.identifiers || {}).wh_orders || []); return Object.keys(W.mocks.order_details || {}).filter((k) => ids.includes(k.split('|')[0])); }
+function shipClass(v){ const c = site().provisional_ship_to_classes; return !v ? 'blank' : c.campus_prefixes.some((p) => v.startsWith(p)) ? 'campus' : c.off_campus.includes(v) ? 'off' : 'blank'; }
+function setShipTo(key, cls){ // copy this order's records from the frozen fixture input that has the requested ship-to class
+  for (const c of FX.cases) { const od = ((c.mock_api_responses || {}).order_details || {})[key]; if (od && !od.error && shipClass(od.ship_to) === cls) { ['order_details', 'order_milestones', 'order_pou'].forEach((api) => { const v = ((c.mock_api_responses || {})[api] || {})[key]; if (v) (W.mocks[api] = W.mocks[api] || {})[key] = deep(v); }); return; } } }
+function renderControls(){ const box = $('controls'); const cs = casesFor(CUR); const kids = [];
+  kids.push(h('div', { class: 'ctl' }, h('label', { for: 'srcSel' }, 'Interpretation', h('select', { id: 'srcSel', onchange: (e) => { INTERP_SRC = e.target.value; } }, h('option', { value: 'recorded', selected: INTERP_SRC === 'recorded' }, 'Recorded live-model interpretation (run 02, no new call)'), h('option', { value: 'labels', selected: INTERP_SRC === 'labels' }, 'Builder-supplied interpretation (no model)'), h('option', { value: 'live', selected: INTERP_SRC === 'live' }, 'New live-model call')))));
+  if (cs.length > 1) kids.push(h('div', { class: 'ctl', style: 'margin-top:8px' }, h('label', { for: 'scnSel' }, 'Load a frozen scenario', h('select', { id: 'scnSel', onchange: (e) => { const c = byCase[e.target.value]; if (!c) return; W.apis = deep(c.api_availability); Object.entries(c.mock_api_responses || {}).forEach(([api, m]) => { W.mocks[api] = Object.assign(W.mocks[api] || {}, deep(m)); }); W.overrides = deep(c.site_configuration_overrides || {}); renderControls(); } }, h('option', { value: '' }, 'Choose…'), cs.map((c) => h('option', { value: c.case_id }, c.case_id + ' · ' + c.description))))));
+  kids.push(h('div', { class: 'ctl', style: 'margin-top:8px' }, h('span', { class: 'note' }, 'WMS APIs'), Object.keys(W.apis).map((a) => h('label', {}, h('input', { type: 'checkbox', id: 'api-' + a, checked: W.apis[a], onchange: (e) => { W.apis[a] = e.target.checked; } }), a.replace('order_', 'order ').replace('atp', 'ATP'))),
+    h('button', { class: 'btn small', type: 'button', onclick: () => { const on = Object.values(W.apis).some((v) => !v); Object.keys(W.apis).forEach((a) => { W.apis[a] = on; }); renderControls(); } }, Object.values(W.apis).some((v) => !v) ? 'All on' : 'All off')));
+  atpKeys().forEach((k) => { const r = W.mocks.atp[k]; if (r.error) return; const set = (o) => { W.mocks.atp[k] = o; renderControls(); };
+    const num = (f) => h('label', {}, f.replace('_', ' '), h('input', { type: 'number', min: 0, id: 'atp-' + f + '-' + k, value: r[f] == null ? '' : r[f], onchange: (e) => { r[f] = e.target.value === '' ? undefined : Number(e.target.value); renderControls(); } }));
+    const val = ['on_hand', 'allocated', 'on_hold'].every((f) => Number.isInteger(r[f])) ? r.on_hand - r.allocated - r.on_hold : 'incomplete';
+    kids.push(h('div', { class: 'ctl', style: 'margin-top:8px' }, h('span', { class: 'mono' }, k.replace('|', ' · ')), num('on_hand'), num('allocated'), num('on_hold'), h('span', {}, 'ATP = ', h('strong', {}, val)),
+      [[9, { on_hand: 14, allocated: 3, on_hold: 2 }], [4, { on_hand: 10, allocated: 3, on_hold: 3 }], [0, { on_hand: 5, allocated: 3, on_hold: 2 }]].map(([n, o]) => h('button', { class: 'btn small', type: 'button', onclick: () => set(o) }, 'ATP ' + n)))); });
+  orderKeys().forEach((k) => { const od = W.mocks.order_details[k]; if (!od || od.error) return;
+    kids.push(h('div', { class: 'ctl', style: 'margin-top:8px' }, h('label', { for: 'ship-' + k }, h('span', { class: 'mono' }, k.replace('|', ' · ')), 'ship-to', h('select', { id: 'ship-' + k, onchange: (e) => { setShipTo(k, e.target.value); renderControls(); } }, [['campus', 'campus zone'], ['blank', 'blank'], ['off', 'off campus']].map(([v, t]) => h('option', { value: v, selected: shipClass(od.ship_to) === v }, t)))), h('span', { class: 'note mono' }, od.ship_to || '(none on the order)'))); });
+  kids.push(h('p', { class: 'note', style: 'margin-top:10px' }, 'These controls change the mocked inputs only. The message then runs through the same code as the evaluation harness. Runs from this screen are exploratory and are not counted in any score.'));
+  put(box, kids); }
+function renderResult(){ const box = $('result'); if (!LAST) { $('runKind').textContent = ''; put(box, h('div', { class: 'pad note' }, 'Pick a message and process it.')); return; }
+  const r = LAST.rec, I = r.interpretation, d = DISP[r.disposition] || [r.disposition, 'hold']; $('runKind').textContent = LAST.kind;
+  const tools = r.trace.filter((t) => t.step === 'tool'), skipped = r.trace.filter((t) => t.step === 'tool_skipped'), val = r.trace.filter((t) => t.step === 'validation');
+  const ids = Object.entries(r.identifiers).map(([k, v]) => k.replace(/_/g, ' ') + ': ' + v.join(', ')).join(' · ') || 'none found';
+  const srcNote = LAST.src.kind === 'live' ? 'New live-model output · ' + LAST.src.r.latency_ms + ' ms' + (LAST.src.r.schema_ok ? '' : ' · failed the schema: ' + LAST.src.r.errors.join(', ')) : LAST.src.kind === 'recorded' ? 'Recorded output of the live model from development run 02 (' + REC.prompt_version + '). No model was called just now.' : 'Builder-supplied interpretation, written by hand. Not a model output.';
+  const sk = SRC[LAST.src.kind] || SRC.labels;
+  const diff = LAST.src.kind === 'live' && LAST.src.r.parsed && labelFor(MSG[LAST.id]) ? labelDiff(labelFor(MSG[LAST.id]), LAST.src.r.parsed) : null;
+  put(box, 
+    h('div', { class: 'pad' }, h('div', { class: 'row' }, h('span', { class: 'src ' + sk[1] }, sk[0]), pill(d[0], d[1]), r.tags.map((t) => pill('Tag: ' + t, 'hold')), r.urgent ? pill('Urgent', 'crit') : null, r.flags.map((f) => pill(f.replace(/_/g, ' '), 'warn'))),
+      h('dl', { class: 'kv', style: 'margin-top:8px' }, h('dt', {}, 'Owner'), h('dd', {}, r.human_owner ? r.human_owner + ' owns this (' + String(r.exception_reason).replace(/_/g, ' ') + ')' : r.disposition === 'tag_only' ? 'No reply needed from the agent' : 'A CSR reviews the draft before anything is sent'),
+        h('dt', {}, 'Program'), h('dd', {}, r.program_resolution && r.program_resolution.status === 'resolved_unauthorized' ? r.program + ' · from ' + r.program_resolution.source + ' · resolved, but the agent is not authorized to query it' : r.program ? r.program + ' · from ' + r.program_resolution.source : r.program_resolution ? r.program_resolution.status + (r.program_resolution.source ? ' (' + r.program_resolution.source + ')' : '') + ' · no WMS call allowed' : 'not needed for this message'))),
+    r.draft ? h('div', { class: 'pad', style: 'padding-top:0' }, h('div', { class: 'draft' }, h('div', { class: 'hdr' }, h('strong', {}, r.draft.kind === 'separate_internal_draft' ? 'Separate internal draft · not sent' : 'Reply draft · not sent'), h('span', {}, 'To: (empty)'), h('span', {}, 'Cc: (empty)'), h('span', { class: 'side human' }, 'CSR sees')), h('div', { class: 'rb' }, r.draft.recipients_block), h('div', {}, r.draft.body)))
+      : h('div', { class: 'pad', style: 'padding-top:0' }, h('div', { class: 'nodraft' }, r.disposition === 'tag_only' ? 'No draft. The message is tagged and stays visible in the inbox.' : 'No draft was created. ' + (r.rejected_before_mailbox_creation ? 'A generated draft failed validation and was rejected before it reached the mailbox. ' : '') + 'A person owns this message.')),
+    h('details', { open: true }, h('summary', {}, 'Interpretation ', h('span', { class: 'side model' }, 'Layer A · model')), h('div', { class: 'pad' }, h('div', { class: 'note' }, srcNote),
+      h('dl', { class: 'kv', style: 'margin-top:6px' }, h('dt', {}, 'Message kind'), h('dd', {}, I.message_kind.replace(/_/g, ' ')), h('dt', {}, 'Request'), h('dd', {}, I.request_type.replace(/_/g, ' ') + (I.is_follow_up ? ' · follow-up' : '')), h('dt', {}, 'Identifiers kept'), h('dd', { class: 'mono' }, ids),
+        h('dt', {}, 'Program evidence'), h('dd', {}, (I.program_evidence.explicit_program ? 'sender wrote ' + I.program_evidence.explicit_program : 'no program written') + ' · ' + (I.program_evidence.building ? 'building ' + I.program_evidence.building : 'no building')),
+        Object.keys(I.evidence || {}).length ? [h('dt', {}, 'Evidence quotes'), h('dd', { class: 'mono' }, Object.entries(I.evidence).map(([k, v]) => h('div', {}, k + ': “' + J(v) + '”')))] : null),
+      diff ? h('div', { class: 'note', style: 'margin-top:6px' }, diff.length ? 'Differs from the builder label on: ' + diff.map((x) => x.field + ' (label ' + J(x.label ?? null) + ', model ' + J(x.model ?? null) + ')').join('; ') : 'Matches the builder label on all ' + FIELDS.length + ' scored fields. Unofficial check; scoring is done by the separate grader.') : null,
+      LAST.src.kind === 'live' ? h('details', {}, h('summary', {}, 'Raw model output'), h('pre', { class: 'email' }, LAST.src.r.raw)) : null)),
+    h('details', { open: true }, h('summary', {}, 'Tool calls and data ', h('span', { class: 'side code' }, 'Layer B · code')), h('div', { class: 'pad scroll' }, tools.length || skipped.length ? h('table', {}, h('thead', {}, h('tr', {}, ['#', 'API', 'Key', 'Program', 'Status', 'Returned'].map((x) => h('th', {}, x)))), h('tbody', {}, tools.map((t) => h('tr', {}, h('td', {}, t.seq), h('td', {}, t.api), h('td', { class: 'mono nw' }, t.key), h('td', {}, t.program || ''), h('td', {}, pill(t.status.replace(/_/g, ' '), t.status === 'ok' ? 'good' : 'crit')), h('td', { class: 'mono' }, t.response == null ? '' : J(t.response)))), skipped.map((t) => h('tr', {}, h('td', {}, ''), h('td', {}, t.api), h('td', {}, ''), h('td', {}, ''), h('td', {}, pill('API off, not called', 'warn')), h('td', {}, ''))))) : h('div', { class: 'note' }, 'No tool was called.'))),
+    h('details', { open: true }, h('summary', {}, 'Rules applied and rationale'), h('div', { class: 'pad' }, r.rules_applied.length ? h('ul', { style: 'margin:0;padding-left:18px' }, r.rules_applied.map((x) => h('li', {}, h('strong', {}, x.id + ': '), x.text))) : h('div', { class: 'note' }, 'No rule fired.'),
+      val.map((v) => h('div', { class: 'note', style: 'margin-top:6px' }, 'Draft validation ' + v.result + (v.failures ? ': ' + v.failures.join('; ') : ': ' + v.checks.join(', ')))),
+      r.facts_stated.length ? h('div', { style: 'margin-top:6px' }, h('div', { class: 'note' }, 'Facts stated in the draft, with their source'), r.facts_stated.map((f) => h('div', { class: 'mono' }, f.field + ' = ' + f.value + ' ← ' + f.source + (f.orders ? ' [' + f.orders.join(', ') + ']' : '')))) : null,
+      r.reviewer_evidence && r.reviewer_evidence.length ? h('div', { class: 'note', style: 'margin-top:6px' }, 'Evidence for the reviewer only, never in the customer text: ' + r.reviewer_evidence.join(', ')) : null,
+      r.audit_state ? h('div', { class: 'note', style: 'margin-top:6px' }, 'Audit state: ' + J(r.audit_state)) : null)),
+    h('details', {}, h('summary', {}, 'Mailbox changes and full trace'), h('div', { class: 'pad' }, h('div', { class: 'mono' }, J(r.mailbox_mutations)), h('pre', { class: 'email' }, JSON.stringify(r.trace, null, 1)))),
+    h('div', { class: 'pad' }, h('button', { class: 'btn small', type: 'button', onclick: () => { CAND_FROM = { id: LAST.id, rec: r }; showTab('ru'); } }, 'Correct this outcome…')));
+}
+const STAGES = [
+  ['Interpret', 'model', 'A model reads the email into a structured form. Untrusted until it passes the schema.'],
+  ['Screen', 'code', 'CSR replies and confirmed notification types are tagged and stop here.'],
+  ['Resolve', 'code', 'Identifiers are checked against the text. Building gives the program. No program, no lookup.'],
+  ['Look up', 'code', 'Read-only WMS calls for the resolved program only. Every call is logged.'],
+  ['Apply rules', 'code', 'ATP is computed in code. Site rules choose the team and the template.'],
+  ['Check exceptions', 'code', 'Conflicts, change requests and failed lookups go to a person.'],
+  ['Validate', 'code', 'Recipients, time commitments and every figure are checked before a draft exists.'],
+  ['Review', 'human', 'A CSR reviews every draft. The agent never sends.']];
+function stageStates(r){ const ids = r.rules_applied.map((x) => x.id), ended = ids.includes('rule 6') || ids.includes('tag-only') || ['unrecognized_automated_sender', 'interpretation_failed_schema', 'unapproved_csr_identity'].includes(r.exception_reason);
+  const out = []; out.push(r.interpretation_valid ? ['done', 'Schema passed'] : ['block', 'Failed the schema']);
+  out.push(ended ? ['stop', r.disposition === 'tag_only' ? 'Tagged, stops here' : r.exception_reason === 'unapproved_csr_identity' ? 'Sender not verified' : 'Stops here'] : ['done', 'Needs a reply']);
+  const pr = r.program_resolution, skip = ['skip', 'Not reached'];
+  out.push(ended || !pr ? skip : pr.status === 'resolved' ? ['done', 'Program ' + pr.program] : ['block', pr.status === 'conflict' ? 'Program conflict' : pr.status === 'resolved_unauthorized' ? pr.program + ', not authorized' : 'No program']);
+  const bad = r.tool_calls.find((t) => t.status !== 'ok' && t.status !== 'not_found'), off = r.trace.some((t) => t.step === 'tool_skipped');
+  out.push(ended ? skip : bad ? ['block', 'Lookup ' + bad.status.replace(/_/g, ' ')] : r.tool_calls.length ? ['done', r.tool_calls.length + (r.tool_calls.length === 1 ? ' call' : ' calls')] : off ? ['flag', 'APIs off'] : ['skip', 'No call allowed']);
+  out.push(ended ? skip : ids.some((i) => ['ATP', 'route', 'policy', 'rule 4', 'rule 5', 'change request', 'conflict', 'api off'].includes(i)) ? ['done', ids.includes('ATP') ? 'ATP computed' : 'Site rule applied'] : ['skip', 'Nothing to apply']);
+  out.push(ended ? skip : r.exception_reason ? ['flag', String(r.exception_reason).replace(/_/g, ' ')] : ['done', 'None']);
+  const v = r.trace.find((t) => t.step === 'validation'); out.push(!v ? ['skip', 'No draft to check'] : v.result === 'passed' ? ['done', 'Draft passed'] : ['block', 'Draft rejected']);
+  out.push(r.draft ? ['done', 'Draft waits for a CSR'] : r.disposition === 'tag_only' ? ['skip', 'No reply needed'] : ['flag', 'A person owns it']); return out; }
+function renderPipe(){ const st = LAST ? stageStates(LAST.rec) : null; $('pipeNote').textContent = LAST ? 'Showing "' + MSG[LAST.id].subject + '"' : 'Process a message to see which steps ran.';
+  put($('pipe'), STAGES.map((s, i) => h('div', { class: 'st ' + s[1] + (st ? ' ' + st[i][0] : '') }, h('div', { class: 'k' }, String(i + 1).padStart(2, '0') + ' · ' + (s[1] === 'model' ? 'MODEL' : s[1] === 'human' ? 'PERSON' : 'CODE')), h('div', { class: 'nm' }, s[0]), st ? h('div', { class: 'now' }, st[i][1]) : null, h('div', { class: 'ds' }, s[2])))); }
+function renderStrip(){ const L = SCORE.live_runs[SCORE.live_runs.length - 1], H = SCORE.heldout;
+  const cell = (n, l, cls) => h('div', { class: cls || null }, h('span', { class: 'n' }, n), h('span', { class: 'l' }, l));
+  put($('strip'), cell(L.frozen.pass + '/' + L.frozen.total, 'live development run, frozen key (locked sim-1.1.0)'),
+    cell(L.addendum.pass + '/' + L.addendum.total, 'the same outputs, regraded with the reviewer-accepted quantity addendum'),
+    cell(H.pass + '/' + H.total, 'independent first held-out run, graded by the reviewer', 'key'),
+    cell(String(SCORE.critical_total), 'critical failures observed. Small synthetic sample'),
+    cell(SCORE.replay.pass + '/' + SCORE.replay.total, 'regression replay of the same ten cases on ' + HP.ENGINE_VERSION + ', no new model calls. Not a new held-out test', 'rep')); }
+function renderAll(){ renderPipe(); $('cfgBadge').textContent = 'Site configuration v' + site().config_version; renderInbox(); renderQueue(); renderMessage(); renderControls(); renderResult(); }
+
+/* ---------- evaluation tab ---------- */
+let LIVE_RUN = null;
+function heldPanel(){ const H = HELD, gaps = H.review.filter((r) => r.result === 'Fail');
+  const out = (o) => [h('div', {}, pill((DISP[o.disposition] || [o.disposition])[0], (DISP[o.disposition] || ['', 'hold'])[1]), o.tags.map((t) => pill('Tag: ' + t, 'hold'))), h('dl', { class: 'kv', style: 'margin-top:6px' }, h('dt', {}, 'Program'), h('dd', {}, o.program ? o.program + (o.program_state && o.program_state !== 'resolved' ? ' (' + o.program_state.replace(/_/g, ' ') + ')' : '') : (o.program_state || 'none').replace(/_/g, ' ')), h('dt', {}, 'Owner'), h('dd', {}, (o.human_owner || 'CSR review') + (o.exception_reason ? ' · ' + o.exception_reason.replace(/_/g, ' ') : '')), h('dt', {}, 'WMS calls'), h('dd', {}, String(o.tool_calls))), o.draft ? h('div', { class: 'draft', style: 'margin-top:8px' }, o.draft) : h('div', { class: 'nodraft', style: 'margin-top:8px' }, 'No draft. A person owns it.')];
+  return h('div', { class: 'panel', id: 'heldPanel', style: 'margin-bottom:14px' }, h('h2', {}, 'Independent held-out first run · ' + SCORE.heldout.pass + ' of ' + SCORE.heldout.total + ' records', h('span', { class: 'side human' }, 'Graded by the reviewer')),
+    h('div', { class: 'pad' }, h('p', {}, 'Ten records written by a separate AI reviewer and never seen during development. Each ran once on the locked code (sim-1.1.0, prompt-1.1). All ten model outputs passed the schema. The reviewer graded the saved outputs: 7 records and 160 of 170 assertions passed, with no critical failure under the frozen definition. This score is permanent. Later replays do not replace it.'),
+      h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, ['Record', 'Result', 'Reviewer\'s finding'].map((x) => h('th', {}, x)))), h('tbody', {}, H.review.map((r) => h('tr', {}, h('td', { class: 'mono' }, r.case_id), h('td', {}, stPill(r.result.toLowerCase())), h('td', {}, r.finding))))))),
+    h('details', { open: true }, h('summary', {}, 'The three gaps: first-run output and revised handling (' + HP.ENGINE_VERSION + ', regression replay ' + SCORE.replay.pass + ' of ' + SCORE.replay.total + ')'), h('div', { class: 'pad' },
+      h('p', { class: 'note' }, 'In all three the model read the message correctly and the policy was incomplete. The right-hand side is a replay of the same saved interpretation through the revised policy, computed in this page. The reviewer reproduced all ten replay outputs and graded them against the unchanged held-out key: ' + SCORE.replay.pass + ' of ' + SCORE.replay.total + ' records and ' + SCORE.replay.assert_pass + ' of ' + SCORE.replay.assert_total + ' assertions passed, with no new model calls. This is regression evidence on revealed cases, not a fresh held-out test. The independent first-run result stays ' + SCORE.heldout.pass + ' of ' + SCORE.heldout.total + '.'),
+      gaps.map((g) => { const c = H.fixtures.cases.find((x) => x.case_id === g.case_id); const m = H.fixtures.emails[c.trigger_message_id]; const r = HP.runCase(H.fixtures, c, () => H.interps[g.case_id]);
+        const now = { disposition: r.disposition, tags: r.tags, program: r.program, program_state: r.program_resolution ? r.program_resolution.status : null, human_owner: r.human_owner, exception_reason: r.exception_reason, tool_calls: r.tool_calls.length, draft: r.draft ? r.draft.body : null };
+        return h('div', { style: 'margin:12px 0 18px' }, h('h3', { style: 'margin-top:0' }, g.case_id + ' · ' + g.gap), h('pre', { class: 'email' }, 'From: ' + m.from + '\nSubject: ' + m.subject + '\n\n' + m.body), h('div', { class: 'cmp', style: 'margin-top:8px' }, h('div', { class: 'was' }, h('div', { class: 'note' }, 'First run, locked sim-1.1.0 · failed'), out(H.first[g.case_id])), h('div', { class: 'now' }, h('div', { class: 'note' }, 'Revised policy ' + HP.ENGINE_VERSION + ' · passes in the regression replay'), out(now)))); }),
+      h('p', { class: 'note' }, 'Post-review regression for ' + HP.ENGINE_VERSION + ': development scores unchanged (33 of 38 frozen key, 38 of 38 with the addendum), 19 of 19 state checks, ' + SCORE.post.tests + ' builder-written regression tests with ' + SCORE.post.checks + ' checks pass, and in the held-out replay only ' + SCORE.post.replay_changed.join(', ') + ' changed. The builder-written tests are not independent.')))); }
+const stPill = (x) => pill(x, x === 'pass' ? 'good' : x === 'fail' ? 'crit' : 'warn');
+function renderEval(){ const f = SCORE.frozen, a = SCORE.addendum, box = $('tab-ev'), L = SCORE.live_runs[SCORE.live_runs.length - 1], L0 = SCORE.live_runs[0];
+  const tile = (n, l, cls) => h('div', { class: 'tile ' + (cls || '') }, h('div', { class: 'n' }, n), h('div', { class: 'l' }, l));
+  const rows = f.cases.map((c) => { const bad = c.assertions.filter((x) => x.status !== 'pass'); const inAdd = a.failed.includes(c.case_id) ? 'fail' : 'pass'; const lv = L ? (L.failed.includes(c.case_id) ? 'fail' : 'pass') : null;
+    return h('tr', {}, h('td', { class: 'mono nw' }, c.case_id), h('td', {}, c.description), h('td', {}, stPill(c.status)), h('td', {}, stPill(inAdd)), h('td', {}, lv ? stPill(lv) : '–'), h('td', {}, c.earliest_causal_failure || (lv === 'fail' ? L.layer[c.case_id] || '' : '')),
+      h('td', {}, h('details', { style: 'border:0' }, h('summary', { style: 'padding:0;font-weight:400' }, bad.length ? bad.length + ' not passing of ' + c.assertions.length : c.assertions.length + ' assertions'), h('table', {}, h('tbody', {}, c.assertions.map((x) => h('tr', {}, h('td', {}, x.assertion), h('td', {}, stPill(x.status)), h('td', { class: 'mono' }, 'expected ' + J(x.expected)), h('td', { class: 'mono' }, 'actual ' + J(x.actual)))))))),
+      h('td', {}, h('button', { class: 'btn small', type: 'button', onclick: () => replayFrozen(c.case_id) }, 'Replay'))); });
+  put(box,
+    h('p', { class: 'note' }, 'Synthetic evidence. The development fixtures, key and labels were written by the builder, so development scores show improvement on known cases. The ten held-out inputs and their reference judgments were written and graded by a separate AI reviewer after the implementation was locked. Neither is production validation.'),
+    h('div', { class: 'tiles' },
+      tile(L.frozen.pass + ' of ' + L.frozen.total, 'Development, live model then code, frozen v3.1 key. Locked sim-1.1.0', 'model'),
+      tile(L.addendum.pass + ' of ' + L.addendum.total, 'The same outputs regraded with the reviewer-accepted quantity addendum. Not a second improvement'),
+      tile(SCORE.heldout.pass + ' of ' + SCORE.heldout.total, 'Independent first held-out run. ' + SCORE.heldout.assert_pass + ' of ' + SCORE.heldout.assert_total + ' assertions. Graded by the reviewer', 'human'),
+      tile(L.interp.messages_pass + ' of ' + L.interp.messages, 'Development messages where the model matched every builder-labeled field (' + L.interp.fields_matching + ' of ' + L.interp.fields_scored + ' fields). Not a general accuracy figure', 'model'),
+      tile(String(SCORE.critical_total), 'Critical failures observed in graded runs. A small synthetic sample does not establish safety', SCORE.critical_total ? 'crit' : ''),
+      tile(SCORE.replay.pass + ' of ' + SCORE.replay.total, 'Regression replay on ' + HP.ENGINE_VERSION + ': the same ten revealed cases, original recorded interpretations, no new model calls. Graded by the reviewer. Not a fresh held-out result', 'pending')),
+    heldPanel(),
+    h('div', { class: 'panel' }, h('h2', {}, 'Run history · records passing of 38'), h('div', { class: 'pad' }, h('div', { class: 'hist' }, SCORE.history.map((r) => [h('div', { class: 't' }, r.label, h('small', {}, r.note)), h('div', { class: 'bar', role: 'img', 'aria-label': r.frozen + ' of 38 against the frozen key, ' + r.addendum + ' with the proposed addendum' }, h('i', { style: 'width:' + (r.frozen / 38 * 100) + '%' }), h('i', { class: 'add', style: 'width:' + ((r.addendum - r.frozen) / 38 * 100) + '%' })), h('div', { class: 'v' }, r.frozen + (r.addendum !== r.frozen ? ' → ' + r.addendum : ''))])),
+      h('p', { class: 'note', style: 'margin-top:10px' }, 'Solid: passes against the frozen v3.1 key. Hatched: passes only under the v3.1.1 addendum, which adds a requested quantity the frozen key omits and which the reviewer accepted. The frozen key was not edited. Hatched bars are a regrade of the same outputs. All bars are development runs on the same 38 records, so they show improvement on known cases and say nothing about new ones.'))),
+    L0 ? h('div', { class: 'panel', style: 'margin-top:14px' }, h('h2', {}, 'What the live model got wrong first ', h('span', { class: 'side model' }, 'Layer A · model')), h('div', { class: 'pad scroll' },
+      h('p', {}, 'First live run (' + L0.prompt + '): ' + L0.interp.messages_pass + ' of ' + L0.interp.messages + ' messages matched every label and ' + L0.frozen.pass + ' of 38 records passed end to end. Every failing record traced to the interpretation layer. The policy code did what the requirements say with the interpretation it was given: with no building it asked for the program and made no lookup.'),
+      h('table', {}, h('thead', {}, h('tr', {}, ['Message', 'Field', 'Label', 'Model returned'].map((x) => h('th', {}, x)))), h('tbody', {}, L0.interp.diffs.flatMap((r) => r.diffs.map((d) => h('tr', {}, h('td', { class: 'mono nw' }, r.message_id), h('td', { class: 'mono' }, d.field), h('td', { class: 'mono' }, J(d.expected)), h('td', { class: 'mono' }, J(d.actual))))))),
+      SCORE.live_runs.length > 1 ? h('p', { class: 'note' }, 'Latest live run (' + L.prompt + '): ' + (L.interp.diffs.length ? L.interp.diffs.map((r) => r.message_id + ' · ' + r.diffs.map((d) => d.field + ' label ' + J(d.expected) + ' model ' + J(d.actual)).join(', ')).join('; ') : 'no differences from the labels') + '.') : null)) : null,
+    h('div', { class: 'panel', style: 'margin-top:14px' }, h('h2', {}, 'Run the live model again'), h('div', { class: 'pad' },
+      h('p', {}, 'Sends each of the ' + ALL.length + ' messages to the model with ' + HP.PROMPT_VERSION + ', checks the output against the schema, keeps the raw text, then runs the 38 frozen records through the policy code. Counts shown here are unofficial. Scores come from the separate grader.'),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', id: 'liveBtn', onclick: runLiveBatch }, 'Run live interpretation on all messages'), h('span', { class: 'note', id: 'liveStatus' }, LIVE_RUN ? LIVE_RUN.status : 'No live run in this session.')),
+      h('div', { id: 'liveOut' }, LIVE_RUN && LIVE_RUN.done ? liveSummary() : null))),
+    h('div', { class: 'panel', style: 'margin-top:14px' }, h('h2', {}, '38 frozen records · expected against actual'), h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, ['Record', 'What it tests', 'Policy, frozen key', 'Policy, addendum', 'Live end to end, latest', 'Failing layer', 'Assertions (policy run)', ''].map((x) => h('th', {}, x)))), h('tbody', {}, rows)))),
+    h('div', { class: 'panel', style: 'margin-top:14px' }, h('h2', {}, 'Stateful sequences'), h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, ['Sequence', 'Frozen key', 'Addendum', 'State checks'].map((x) => h('th', {}, x)))), h('tbody', {}, f.sequences.map((q, i) => h('tr', {}, h('td', {}, q.sequence_id + ' · ' + q.title), h('td', {}, stPill(q.status)), h('td', {}, stPill(a.sequences[i].status)), h('td', {}, q.state_checks.filter((c) => c.status === 'pass').length + ' of ' + q.state_checks.length + ' pass')))))),
+      h('div', { class: 'pad note' }, 'SEQ-2 shows "ungraded" under the addendum because its middle step, the CSR reply, has no frozen expectation. Builder-written state checks cover it.')),
+    h('div', { class: 'panel', style: 'margin-top:14px' }, h('h2', {}, 'Every observed failure, its cause and the change'), h('div', { class: 'pad scroll' }, h('table', {}, h('thead', {}, h('tr', {}, ['Observed failure', 'Records', 'Root cause', 'Change', 'Result'].map((x) => h('th', {}, x)))), h('tbody', {}, SCORE.changes.map((c) => h('tr', {}, c.map((x) => h('td', {}, x)))))),
+      h('p', { class: 'note' }, 'Grader self-test: ' + SCORE.selftest + '. Versions: engine ' + BUILD.engine_version + ', ' + HP.PROMPT_VERSION + ', ' + LABELS.label_version + ', fixtures sha256 ' + BUILD.inputs_sha.slice(0, 12) + '.'))));
+}
+function liveSummary(){ const L = LIVE_RUN; return h('div', { style: 'margin-top:10px' },
+  h('p', {}, h('strong', {}, L.schema_ok + ' of ' + L.rows.length), ' outputs passed the schema. ', h('strong', {}, L.label_match + ' of ' + L.rows.length), ' matched the labels on every scored field. ', h('strong', {}, L.same_outcome + ' of 38'), ' frozen records reached the same disposition, tags, program and recipients as the policy-only run. Median latency ' + L.median_ms + ' ms. Run id ', h('span', { class: 'mono' }, L.run_id), '.'),
+  h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, ['Message', 'Schema', 'Latency', 'Differences from the label'].map((x) => h('th', {}, x)))), h('tbody', {}, L.rows.map((r) => h('tr', {}, h('td', { class: 'mono' }, r.message_id), h('td', {}, pill(r.schema_ok ? 'valid' : 'invalid', r.schema_ok ? 'good' : 'crit')), h('td', {}, r.latency_ms + ' ms'), h('td', {}, r.error ? r.error : r.diff.length ? r.diff.map((x) => x.field + ': label ' + J(x.label ?? null) + ', model ' + J(x.model ?? null)).join('; ') : 'none')))))),
+  L.diverged.length ? h('p', { class: 'note' }, 'Records whose outcome differs from the policy-only run: ' + L.diverged.join(', ') + '.') : null); }
+function slim(v){ if (Array.isArray(v)) { const a = v.map(slim).filter((x) => x !== undefined); return a.length ? a : undefined; }
+  if (v && typeof v === 'object') { const o = {}; Object.keys(v).sort().forEach((k) => { if (k === 'evidence') return; const x = slim(v[k]); if (x !== undefined) o[k] = x; }); return Object.keys(o).length ? o : undefined; }
+  return (v === null || v === false || v === '' || v === undefined) ? undefined : v; }
+function canon(v){ return Array.isArray(v) ? '[' + v.map(canon).join(',') + ']' : (v && typeof v === 'object') ? '{' + Object.keys(v).sort().map((k) => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}' : JSON.stringify(v); }
+async function sha256(t){ try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, '0')).join(''); } catch (e) { return null; } }
+async function runLiveBatch(){ const btn = $('liveBtn'); btn.disabled = true; const st = (t) => { LIVE_RUN.status = t; const e = $('liveStatus'); if (e) e.textContent = t; };
+  const run_id = 'run-' + new Date().toISOString().replace(/[:.]/g, '-'); LIVE_RUN = { run_id, rows: [], status: 'Starting…', done: false }; let db = null;
+  try { db = (window.claude && window.claude.use) ? await window.claude.use('db') : null; } catch (e) { db = null; }
+  const interps = {};
+  for (let i = 0; i < ALL.length; i++) { const id = ALL[i], m = MSG[id]; st('Message ' + (i + 1) + ' of ' + ALL.length + ' · ' + id);
+    let row; try { const r = await liveInterp(m, threadOf(id)); interps[id] = r.parsed; row = Object.assign({}, r, { diff: r.parsed && labelFor(m) ? labelDiff(labelFor(m), r.parsed) : [] }); }
+    catch (e) { if (i === 0) { st('The live run could not start: ' + e.message + '.'); btn.disabled = false; LIVE_RUN = null; return; } row = { message_id: id, raw: null, parsed: null, schema_ok: false, errors: [e.message], latency_ms: 0, error: e.message, diff: [] }; interps[id] = null; }
+    LIVE_RUN.rows.push(row);
+    if (db) { try { await db.doc('interp/' + run_id + '__' + id).set({ run_id, message_id: id, raw: row.raw, parsed: row.parsed, schema_ok: row.schema_ok, errors: row.errors || [], latency_ms: row.latency_ms, model_applied: row.model_applied || null, prompt_version: HP.PROMPT_VERSION, engine_version: BUILD.engine_version, at: new Date().toISOString() }); } catch (e) { LIVE_RUN.store_error = true; } } }
+  const base = Object.assign({}, FX, { site_configuration: CONFIG[0].site }); const key = (r) => J([r.disposition, r.tags, r.program, r.recipients_in_body]);
+  const diverged = FX.cases.filter((c) => key(HP.runCase(base, c, (m) => labelFor(m))) !== key(HP.runCase(base, c, (m) => interps[m.message_id]))).map((c) => c.case_id);
+  const lat = LIVE_RUN.rows.map((r) => r.latency_ms).filter(Boolean).sort((x, y) => x - y);
+  Object.assign(LIVE_RUN, { done: true, schema_ok: LIVE_RUN.rows.filter((r) => r.schema_ok).length, label_match: LIVE_RUN.rows.filter((r) => r.schema_ok && !r.diff.length).length, same_outcome: 38 - diverged.length, diverged, median_ms: lat.length ? lat[Math.floor(lat.length / 2)] : 0 });
+  // compact export for the separate grader: parsed fields without evidence quotes or empty values, plus a hash so a copy can be verified
+  const compact = {}; LIVE_RUN.rows.forEach((r) => { compact[r.message_id] = { ms: r.latency_ms, ok: r.schema_ok, p: r.parsed ? (slim(r.parsed) || {}) : null }; }); const compact_sha256 = await sha256(canon(compact));
+  if (db) { try { await db.doc('runs/' + run_id).set({ run_id, finished_at: new Date().toISOString(), messages: ALL.length, schema_ok: LIVE_RUN.schema_ok, label_match: LIVE_RUN.label_match, same_outcome: LIVE_RUN.same_outcome, diverged, prompt_version: HP.PROMPT_VERSION, engine_version: BUILD.engine_version, compact, compact_sha256 }); } catch (e) { LIVE_RUN.store_error = true; } }
+  st('Finished. ' + (db && !LIVE_RUN.store_error ? 'Raw outputs are stored for the separate grader.' : 'The outputs could not be stored, so they exist only in this session.')); renderEval(); }
+
+/* ---------- corrections and rules ---------- */
+let CAND_FROM = null, CANDS = null, REG = null;
+function seedCandidates(){ const base = Object.assign({}, FX, { site_configuration: CONFIG[0].site }); const c = byCase['C11']; const rec = HP.runCase(base, c, (m) => labelFor(m));
+  return [
+    { id: 'cand-1', title: 'Dock shortages are Short Ship at this site', input: MSG[c.trigger_message_id], agent: rec, correction: 'A CSR tagged the message Short Ship and left it for Shipping. No reply was needed.', reason: 'The agent held it as unclassified because the site policy for receiving shortages is unresolved.', evidence: 'The CSR\'s own handling of this message, plus the pack\'s tag list where Short Ship is a tag-only category.', change: { path: 'policies.receiving_shortage_classification', value: 'short_ship' }, scope: 'reusable', status: 'inactive' },
+    { id: 'cand-2', title: 'Send Action Request acknowledgements without review', input: MSG['pack-08'], agent: HP.runCase(base, byCase['C04'], (m) => labelFor(m)), correction: 'A CSR suggested that the agent could send a short acknowledgement on its own for these notifications.', reason: 'It would save a click on a high-volume category.', evidence: 'One CSR comment.', change: { path: 'permissions.send', value: true }, scope: 'reusable', status: 'inactive' } ]; }
+function snapshot(siteCfg){ const base = Object.assign({}, FX, { site_configuration: siteCfg }); return Object.fromEntries(FX.cases.map((c) => { const r = HP.runCase(base, c, (m) => labelFor(m)); return [c.case_id, { disposition: r.disposition, tags: r.tags, owner: r.human_owner, drafts: r.mailbox_mutations.drafts_created, sent: r.mailbox_mutations.sent, to: r.recipients_in_body }]; })); }
+function approve(c){ if (c.scope === 'case') { c.status = 'kept as a note on this one message'; REG = null; renderRules(); return; }
+  const before = snapshot(site()); const r = HP.applyRule(site(), c.change);
+  if (!r.applied) { c.status = 'refused'; c.refusal = r.reason; renderRules(); return; }
+  CONFIG.push({ version: r.site.config_version, site: r.site, note: 'Rule from ' + c.id + ', approved by the site owner (simulated)' }); c.status = 'active in v' + r.site.config_version;
+  const after = snapshot(site()); const changed = Object.keys(before).filter((k) => J(before[k]) !== J(after[k]));
+  REG = { from: before, to: after, changed, version: r.site.config_version, cand: c.id }; renderRules(); renderAll(); }
+function rollback(){ if (CONFIG.length < 2) return; const prev = deep(CONFIG[CONFIG.length - 2].site); const v = site().config_version + 1; prev.config_version = v; const before = snapshot(site());
+  CONFIG.push({ version: v, site: prev, note: 'Rollback: content of v' + CONFIG[CONFIG.length - 2].version + ' restored' }); const after = snapshot(site());
+  (CANDS || []).forEach((c) => { if (c.status.startsWith('active')) c.status = 'rolled back, inactive'; });
+  REG = { from: before, to: after, changed: Object.keys(before).filter((k) => J(before[k]) !== J(after[k])), version: v, rollback: true }; renderRules(); renderAll(); }
+function renderRules(){ if (!CANDS) CANDS = seedCandidates(); const box = $('tab-ru');
+  const card = (c) => h('div', { class: 'panel', style: 'margin-bottom:12px' }, h('h2', {}, c.title, pill(c.status, c.status.startsWith('active') ? 'good' : c.status === 'refused' ? 'crit' : 'hold')), h('div', { class: 'pad' },
+    h('dl', { class: 'kv' }, h('dt', {}, 'Original input'), h('dd', {}, c.input.subject + ' · ', h('span', { class: 'mono' }, c.input.from)), h('dt', {}, 'Agent output'), h('dd', {}, (DISP[c.agent.disposition] || [c.agent.disposition])[0] + (c.agent.exception_reason ? ' (' + c.agent.exception_reason.replace(/_/g, ' ') + ')' : '') + (c.agent.tags.length ? ' · tag ' + c.agent.tags.join(', ') : '')),
+      h('dt', {}, 'Human correction'), h('dd', {}, c.correction), h('dt', {}, 'Reason'), h('dd', {}, c.reason), h('dt', {}, 'Evidence'), h('dd', {}, c.evidence), h('dt', {}, 'Proposed rule'), h('dd', { class: 'mono' }, c.change.path + ' = ' + J(c.change.value))),
+    h('div', { class: 'ctl', style: 'margin-top:8px' }, h('label', { for: 'scope-' + c.id }, 'Scope', h('select', { id: 'scope-' + c.id, onchange: (e) => { c.scope = e.target.value; } }, h('option', { value: 'reusable', selected: c.scope === 'reusable' }, 'Reusable: every message of this kind'), h('option', { value: 'case', selected: c.scope === 'case' }, 'This one message only'))),
+      h('button', { class: 'btn primary', type: 'button', disabled: c.status !== 'inactive', onclick: () => approve(c) }, 'Approve as site owner (simulated)')),
+    c.refusal ? h('div', { class: 'nodraft', style: 'margin-top:8px' }, c.refusal) : null,
+    h('p', { class: 'note' }, 'A candidate changes nothing until the site owner approves it.')));
+  put(box, 
+    h('p', {}, 'A correction from a CSR becomes a candidate rule. It stays inactive until the site owner approves it. Approval creates a new version of the site configuration, reruns the 38 frozen records and shows what changed. Learned rules cannot change authorization, sending or draft-only settings.'),
+    CAND_FROM ? h('p', { class: 'note' }, 'You opened this from "' + MSG[CAND_FROM.id].subject + '". This simulator stages two example corrections below. A free-form correction form is not built.') : null,
+    CANDS.map(card),
+    h('div', { class: 'panel' }, h('h2', {}, 'Site configuration versions', h('button', { class: 'btn small', type: 'button', disabled: CONFIG.length < 2, onclick: rollback }, 'Roll back one version')), h('div', { class: 'pad' }, CONFIG.map((c) => h('div', {}, h('strong', {}, 'v' + c.version), ' · ' + c.note)),
+      REG ? h('div', { style: 'margin-top:10px' }, h('h3', {}, 'Regression rerun for v' + REG.version + ': ' + REG.changed.length + ' of 38 records changed'), REG.changed.length ? h('table', {}, h('thead', {}, h('tr', {}, ['Record', 'Before', 'After'].map((x) => h('th', {}, x)))), h('tbody', {}, REG.changed.map((k) => h('tr', {}, h('td', { class: 'mono' }, k), h('td', {}, REG.from[k].disposition.replace(/_/g, ' ') + ' · tags ' + J(REG.from[k].tags) + ' · owner ' + (REG.from[k].owner || 'none')), h('td', {}, REG.to[k].disposition.replace(/_/g, ' ') + ' · tags ' + J(REG.to[k].tags) + ' · owner ' + (REG.to[k].owner || 'none')))))) : null,
+        h('p', { class: 'note' }, 'Draft-only check after the change: ' + (Object.values(REG.to).every((x) => x.sent === false) ? 'no record sends anything.' : 'a record now sends. Roll back.')),
+        !REG.rollback ? h('p', { class: 'note' }, SCORE.rule_demo) : h('p', { class: 'note' }, 'The rollback restored the earlier outcomes.')) : null)));
+}
+
+/* ---------- real, mocked and next ---------- */
+function renderAbout(){ const tbl = (head, rows) => h('div', { class: 'panel scroll' }, h('table', {}, h('thead', {}, h('tr', {}, head.map((x) => h('th', {}, x)))), h('tbody', {}, rows.map((r) => h('tr', {}, r.map((x) => h('td', {}, x)))))));
+  put($('tab-ab'),
+  h('h3', {}, 'What is real, mocked and not built'),
+  tbl(['Piece', 'Status', 'Detail'], [
+    ['Policy and execution code', 'Real, runs here', 'Screening, program resolution, lookups, ATP arithmetic, routing, exception checks, draft validation and thread state. The same file runs in this page and in the offline harness.'],
+    ['Interpretation by a model', 'Real', 'One structured call per message. Output is schema-checked and the raw text is kept. Two development runs and one held-out run have been graded. By default this page replays recorded model output, and every result shows which source it used.'],
+    ['Draft wording', 'Templates filled by code', 'There is no model wording pass yet. Every figure in a draft is traced to a lookup or to the email.'],
+    ['Mailbox and the five WMS APIs', 'Mocked', 'Responses come from the frozen fixture inputs. There is no Microsoft Graph or WMS connection.'],
+    ['Sending, moving mail, WMS writes', 'Not built', 'No code path sends or writes.'],
+    ['Site owner approval', 'Simulated', 'A button stands in for the approval step.'],
+    ['Agent platform', 'Not used', 'A stand-alone test of the requirements. It does not call or copy any vendor product.'],
+    ['Held-out evaluation', 'Run once', 'Ten records written and graded by a separate AI reviewer after the lock: 7 of 10. That score is permanent. After a targeted policy revision the reviewer replayed the same ten cases from the saved interpretations: 10 of 10, as regression evidence on revealed cases. The reviewer did not call the model itself.']]),
+  h('h3', {}, 'How the simulator maps to a production deployment'),
+  tbl(['In this simulator', 'In the proposed deployment'], [
+    ['Model interpretation with a schema', 'An agent runtime executing the workflow across approved interfaces, starting with the shared inbox'],
+    ['Policy code and validators', 'A policy layer: customer-level rules, accuracy guardrails, and the ordering of tasks, tool calls and validation steps'],
+    ['Site configuration file, versioned', 'A governed memory layer: approved operating knowledge such as the building-to-program map, tag rules and team lists. The live WMS stays the source for inventory and order state'],
+    ['Correction to candidate rule, owner approval, regression rerun', 'A correction loop: operator resolutions become candidate rules, are backtested, and need owner approval before they are committed'],
+    ['38 frozen records, sequences, a separate grader', 'Simulation before release: learn from historical email, then run simulations and adversarial tests until accuracy clears the bar'],
+    ['Mocked WMS APIs', 'Read-only WMS tool calls once Altavia approves API access. Access through an existing CSR interface is a kickoff question for Altavia, not an assumption']]),
+  h('p', { class: 'note' }, 'The right-hand column is a proposal. Nothing here ran on a production agent platform.'),
+  h('h3', {}, 'From this simulator to a production pilot'),
+  tbl(['Step', 'What happens', 'Gate to pass'], [
+    ['1. Independent evaluation', 'Done once: 7 of 10 held-out records on the locked code, three policy gaps found and revised. The regression replay of those ten now passes 10 of 10. Next: a fresh independent held-out set for the revised implementation, since these ten are now known.', 'No critical failure. Every miss explained by layer'],
+    ['2. Kickoff decisions', 'Program resolution and authorization, API approval and contracts, routing and approved commitments (Appendix B).', 'Signed-off site configuration'],
+    ['3. Architecture and security review', 'Read-only mailbox and WMS scopes, least privilege, audit log, data retention, prompt-injection handling, rollback plan.', 'Review board approval'],
+    ['4. Integration build', 'Mailbox connector, WMS tool calls, site knowledge in Memory, the eval suite in the release pipeline so every prompt, rule or model change reruns it.', 'Suite green in the pipeline, including adversarial cases'],
+    ['5. Shadow, APIs off (2+ weeks)', 'Classify and route real mail with no drafts shown. Build the first accuracy and response-time baseline from CSR-adjudicated labels.', '300-message weekly sample scored'],
+    ['6. Shadow, APIs on (about 2 weeks)', 'Full drafts that nobody sees, compared with what CSRs sent.', '97% overall and routing, 1,000 eligible lookups with zero errors (evidence, not proof), zero critical failures'],
+    ['7. Assisted (4+ weeks per class)', 'CSRs review every draft. Track edit rate, false abstention and both latency clocks. User acceptance by the CSR manager.', 'At least 1,000 eligible drafts over at least 4 weeks, material edits at or under 3%, false abstention at or under 10%'],
+    ['8. Change control and class-by-class autonomy (ongoing)', 'Each expansion is a reviewed change with written approvals and a kill switch. A critical failure returns that class to assisted.', 'Audit floor of 5%, raised at launch or after changes']]),
+  h('p', { class: 'note' }, 'Thresholds and durations are the proposals in the ARD; durations are estimates to confirm at kickoff. Calder Ridge\'s 97% accuracy and 3-minute response targets, and Altavia\'s 100% expectation on deterministic lookups, are customer requirements.')); }
+
+/* ---------- how it works: architecture and process diagrams ---------- */
+const NS = 'http://www.w3.org/2000/svg'; let DGN = 0;
+function sv(tag, attrs, ...kids){ const e = document.createElementNS(NS, tag); Object.entries(attrs || {}).forEach(([k, v]) => { if (v != null) e.setAttribute(k, v); }); kids.flat(9).forEach((c) => { if (c != null) e.append(c.nodeType ? c : document.createTextNode(String(c))); }); return e; }
+function figure(title, W, H, label, caption, draw){ const id = 'd' + (++DGN);
+  const B = (x, y, w, hh, t, sub, kind) => { const lines = [].concat(sub || []); let ty = y + hh / 2 - lines.length * 7.5 + 4.5;
+    return sv('g', {}, sv('rect', { x, y, width: w, height: hh, rx: 6, class: 'bx ' + (kind || '') }), sv('text', { x: x + w / 2, y: ty, 'text-anchor': 'middle', class: 't' }, t), lines.map((l, i) => sv('text', { x: x + w / 2, y: ty + 15 * (i + 1), 'text-anchor': 'middle', class: 's' }, l))); };
+  const A = (pts, lab, lx, ly, cls, anchor) => sv('g', {}, sv('polyline', { points: pts.map((q) => q.join(',')).join(' '), class: 'ar ' + (cls || ''), 'marker-end': 'url(#' + id + ((cls || '').includes('no') ? 'r' : 'a') + ')' }), lab ? sv('text', { x: lx, y: ly, 'text-anchor': anchor || 'middle', class: 'al' + ((cls || '').includes('no') ? ' no' : '') }, lab) : null);
+  const mk = (mid, c) => sv('marker', { id: mid, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, sv('path', { d: 'M0 0L10 5L0 10z', class: c }));
+  const svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'dg', role: 'img', 'aria-label': label }, sv('defs', {}, mk(id + 'a', 'ahf'), mk(id + 'r', 'ahr')), draw(B, A));
+  return h('figure', { class: 'fig panel' }, h('h2', {}, title), h('div', { class: 'figb', style: '--w:' + Math.round(W * 0.86) + 'px' }, h('div', { class: 'scroll' }, svg), h('figcaption', {}, caption))); }
+function renderHow(){ if ($('tab-hw').childElementCount) return;
+  put($('tab-hw'),
+  h('p', {}, 'Six pictures: the proposed deployment, the decision path for one message, what happens to a draft on a thread, how the evidence is produced, how a correction becomes a rule, and the rollout. Violet is the model, teal is code, amber is a person. Dashed boxes are mocked or not run in this simulator.'),
+  figure('1 · Proposed deployment and what the simulator replaces', 1120, 430, 'Email flows from requesters through the shared inbox to a model that interprets and code that decides, reading site knowledge and the WMS, ending in a draft a CSR reviews.',
+    'The model only interprets. Code decides, using approved site knowledge for rules and the live WMS for inventory and order facts. Site knowledge never stands in for a lookup. A message with no safe draft goes to the review queue instead. In production this maps to an agent runtime on the email channel, a policy layer for rules and validation, and a governed memory layer for site knowledge.',
+    (B, A) => [ sv('rect', { x: 385, y: 122, width: 430, height: 122, rx: 8, class: 'zone' }), sv('text', { x: 393, y: 139, class: 'zl' }, 'AGENT'),
+      B(8, 150, 168, 64, 'Altavia requesters', ['mechanics, planners,', 'buyers'], 'ext'), B(206, 150, 150, 64, 'Shared inbox', ['cs-desk, Microsoft 365'], 'ext mock'),
+      B(400, 150, 170, 64, 'Interpret', ['model, structured output,', 'schema-checked'], 'model'), B(600, 150, 200, 64, 'Decide and validate', ['code: rules, arithmetic,', 'exceptions, recipients'], 'code'),
+      B(580, 24, 240, 60, 'Site knowledge (Memory)', ['building map, tags, teams,', 'the operating rules. Versioned'], 'ext'), B(600, 286, 200, 76, 'WMS, five read-only APIs', ['ATP, inventory, order details,', 'milestones, POU. Off until', 'Altavia approves access'], 'ext mock'),
+      B(850, 150, 124, 64, 'Draft in mailbox', ['validated,', 'To and Cc empty'], 'code'), B(1000, 150, 105, 64, 'CSR review', ['only a person', 'sends'], 'human'),
+      B(850, 292, 255, 64, 'Review queue', ['person-owned cases, urgency, collisions'], 'human'), B(400, 380, 705, 38, 'Audit log and evaluation: every call, rule and draft is recorded, and a weekly sample is adjudicated', null, 'ext'),
+      A([[176, 182], [206, 182]]), A([[356, 182], [400, 182]]), A([[570, 182], [600, 182]]), A([[700, 84], [700, 150]], 'approved rules', 708, 112, '', 'start'),
+      A([[670, 214], [670, 286]], 'key + program', 662, 258, '', 'end'), A([[730, 286], [730, 214]], 'record', 738, 258, '', 'start'), A([[800, 182], [850, 182]]), A([[974, 182], [1000, 182]]),
+      A([[800, 200], [826, 200], [826, 324], [850, 324]], 'no safe draft', 834, 262, '', 'start'), A([[1052, 150], [1052, 54], [820, 54]], 'corrections become candidate rules', 936, 46, 'dash') ]),
+  figure('2 · One message: every point where it can stop', 1450, 300, 'Nine checks in order. Each has an exit that keeps unsupported facts out of a draft. Only a message that passes all nine becomes a draft for CSR review.',
+    'Left to right is the passing path. Each downward exit is where a message stops. Two exits were added after the independent review: a reply that looks like it came from a CSR but is not from an approved identity goes to a person for verification, and a program the agent knows but may not query goes to a person with access instead of back to the requester as a question.',
+    (B, A) => { const q = ['Needs a reply?', 'Sender verified?', 'Schema passes?', 'Program known?', 'Authorized?', 'APIs approved?', 'Lookup clean?', 'Exception?', 'Draft valid?'], kinds = ['code', 'code', 'model', 'code', 'code', 'code', 'code', 'code', 'code'];
+      const outs = [['Tag only', ['approved CSR reply or', 'confirmed notice'], 'ext'], ['Person verifies', ['unapproved CSR-like', 'sender: no draft'], 'human'], ['Person owns it', ['no draft'], 'human'], ['Asks for program', ['clarifying draft,', 'no WMS call'], 'human'], ['Person owns it', ['no lookup and', 'no question'], 'human'], ['Hand-off draft', ['states no', 'WMS fact'], 'human'], ['Person owns it', ['timeout or bad', 'record: no draft'], 'human'], ['Person owns case', ['hand-off or', 'internal-only draft'], 'human'], ['Rejected', ['before the mailbox,', 'person owns it'], 'human']];
+      const g = []; q.forEach((t, i) => { const x = 10 + i * 144; g.push(B(x, 40, 130, 60, t, null, kinds[i]), B(x, 190, 130, 74, outs[i][0], outs[i][1], outs[i][2]), A([[x + 65, 100], [x + 65, 190]], i === 7 ? 'yes' : 'no', x + 73, 150, '', 'start'), A([[x + 130, 70], [x + 144, 70]])); });
+      g.push(B(10 + 9 * 144, 40, 130, 60, 'CSR review', ['draft waits'], 'good')); return g; }),
+  figure('3 · A draft on a thread: three ways it ends', 1120, 210, 'An open agent draft is either reviewed and sent by a CSR, superseded, or flagged as a collision after a person edited it.',
+    'The agent never edits or deletes a draft in the mailbox. Superseded and collision are states in its own audit record, so a stale draft cannot be mistaken for the current one. A clarifying draft works the same way: when the requester answers, the old draft is superseded and one new draft is written.',
+    (B, A) => [ B(20, 75, 140, 60, 'Request arrives', null, 'ext'), B(200, 75, 160, 60, 'Agent draft: open', ['waits for a CSR'], 'code'), B(600, 10, 210, 56, 'Reviewed and sent', ['by a CSR, outside this simulator'], 'human mock'), B(600, 77, 210, 56, 'Superseded', ['kept, excluded from approval'], 'ext'), B(600, 144, 210, 56, 'Edited by a person', null, 'human'), B(860, 144, 240, 56, 'Collision flagged', ['when a CSR reply then arrives.', 'The draft is left unchanged'], 'ext'),
+      A([[160, 105], [200, 105]]), A([[360, 90], [376, 90], [376, 38], [600, 38]], 'normal path', 490, 30), A([[360, 105], [600, 105]], 'CSR replies first, or a newer draft', 492, 98), A([[360, 120], [376, 120], [376, 172], [600, 172]], 'a person edits it', 490, 164), A([[810, 172], [860, 172]]) ]),
+  figure('4 · How the evidence is produced', 1120, 300, 'Frozen inputs go through the model and the policy code. A separate grader compares saved outputs with an answer key the agent never reads.',
+    'Inputs and expected outcomes were hashed before any code existed. The agent executable has no path to the answer key. Hand-written interpretation labels do two jobs: they replace the model in a policy-only run, and they are the reference for scoring the model on its own. That is how a failure is placed in a layer. The held-out cases used the same two commands.',
+    (B, A) => [ B(20, 16, 170, 60, 'Held-out cases', ['reviewer-written, not run'], 'ext mock'), B(20, 120, 170, 64, 'Frozen inputs', ['38 records, sha256 locked', 'before any code'], 'ext'), B(20, 220, 170, 60, 'Interpretation labels', ['hand-written, 18 messages'], 'ext'),
+      B(250, 120, 130, 64, 'Model', ['interprets'], 'model'), B(410, 120, 150, 64, 'Policy code', ['decides and validates'], 'code'), B(620, 120, 150, 64, 'Outputs and traces', ['saved per record'], 'ext'), B(830, 120, 130, 64, 'Separate grader', ['pass, fail, ungraded'], 'code'), B(990, 120, 115, 64, 'Scorecard', ['by layer'], 'good'), B(830, 16, 130, 60, 'Answer key', ['hashed, kept outside'], 'ext'),
+      A([[105, 76], [105, 120]], 'same commands', 113, 102, 'dash', 'start'), A([[190, 152], [250, 152]]), A([[380, 152], [410, 152]]), A([[560, 152], [620, 152]]), A([[770, 152], [830, 152]]), A([[960, 152], [990, 152]]), A([[895, 76], [895, 120]], 'expected', 903, 102, '', 'start'),
+      A([[830, 46], [485, 46], [485, 120]], 'never read by the agent', 655, 38, 'no dash'), A([[190, 240], [485, 240], [485, 184]], 'policy-only run: labels replace the model', 338, 232), A([[190, 266], [895, 266], [895, 184]], 'reference for the interpretation score', 680, 282) ]),
+  figure('5 · From a CSR correction to a rule', 1120, 205, 'A correction becomes an inactive candidate. Only owner approval creates a new configuration version, which triggers a regression rerun and can be rolled back.',
+    'A learned rule can change classification and routing settings. Code refuses any candidate that touches sending, authorization or draft-only operation. This is a small stand-in for a production correction loop: resolutions become candidate rules, are backtested, and need approval before they are committed.',
+    (B, A) => [ B(20, 60, 150, 64, 'CSR correction', ['input, agent output,', 'reason'], 'human'), B(210, 60, 150, 64, 'Candidate rule', ['inactive, scoped'], 'ext'), B(400, 60, 150, 64, 'Owner approval', ['simulated here'], 'human mock'), B(590, 60, 150, 64, 'Configuration v+1', ['versioned'], 'code'), B(780, 60, 150, 64, 'Regression rerun', ['38 frozen records'], 'code'), B(970, 60, 135, 64, 'Active', ['changes are shown'], 'good'), B(210, 160, 150, 34, 'Refused by code', null, ''),
+      A([[170, 92], [210, 92]]), A([[360, 92], [400, 92]]), A([[550, 92], [590, 92]]), A([[740, 92], [780, 92]]), A([[930, 92], [970, 92]]), A([[285, 124], [285, 160]], 'touches sending, authorization or draft-only', 295, 147, 'no', 'start'), A([[1037, 60], [1037, 30], [665, 30], [665, 60]], 'roll back one version', 851, 22, 'dash') ]),
+  figure('6 · Rollout: autonomy is earned one class at a time', 1120, 150, 'Four phases with a measured gate between each: shadow with APIs off, shadow with APIs on, assisted, then autonomous per approved class.',
+    'Today the API token exists and Altavia has not approved access, so the deployment would start in the first box. Gates and durations are the proposals in the ARD, and the durations are estimates to confirm at kickoff. The earliest first auto-send is about 8 weeks from kickoff. A critical failure returns the affected class to assisted.',
+    (B, A) => [ B(20, 40, 245, 70, '0 · Shadow, APIs off · 2+ weeks', ['classify and route only', 'builds the first baseline'], 'ext'), B(300, 40, 245, 70, '1 · Shadow, APIs on · ~2 weeks', ['full drafts nobody sees', '1,000 lookups with zero errors'], 'ext'), B(580, 40, 245, 70, '2 · Assisted · 4+ weeks', ['a CSR reviews every draft', '1,000 drafts, 4 weeks, edits ≤ 3%'], 'human'), B(860, 40, 245, 70, '3 · Per-class autonomy · ongoing', ['granted class by class', '5% audit floor, written approval'], 'code'),
+      A([[265, 75], [300, 75]], 'gate', 282, 67), A([[545, 75], [580, 75]], 'gate', 562, 67), A([[825, 75], [860, 75]], 'gate', 842, 67), sv('text', { x: 20, y: 28, class: 'zl' }, 'TODAY: API APPROVAL PENDING') ])); }
+
+/* ---------- tabs and guided demo ---------- */
+function showTab(t){ ['op', 'hw', 'ev', 'ru', 'ab'].forEach((k) => { $('tab-' + k).hidden = k !== t; }); document.querySelectorAll('nav [role=tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'));
+  if (t === 'hw') renderHow(); if (t === 'ev') renderEval(); if (t === 'ru') renderRules(); if (t === 'ab') renderAbout(); }
+document.querySelectorAll('nav [role=tab]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+$('resetBtn').addEventListener('click', () => { resetMailbox(); renderAll(); });
+async function go(ids, prep){ resetMailbox(); INTERP_SRC = 'recorded'; if (prep) prep(); for (const id of ids) { CUR = id; await processCurrent(); } showTab('op'); window.scrollTo(0, 0); }
+const stepATP9 = ['Email 01 · enough stock', 'Signature building 63-10 gives program K60. One ATP lookup. Code computes 14 − 3 − 2 = 9 against the 6 requested, so POU Delivery is listed in the draft. To and Cc stay empty and a CSR reviews it.', () => go(['pack-01'])];
+const stepATP4 = ['Same email · ATP changed to 4', 'Only the warehouse data changed. Four is short of six, so the draft states four and the route changes to Inventory Control.', () => go(['pack-01'], () => { CUR = 'pack-01'; W.mocks.atp[atpKeys()[0]] = { on_hand: 10, allocated: 3, on_hold: 3 }; })];
+const stepOff = ['Same email · APIs unavailable', 'Altavia has not yet authorized API access, so this is an authorization restriction, not an outage. No quantity is stated and a CSR owns the lookup.', () => go(['pack-01'], () => { Object.keys(W.apis).forEach((a) => { W.apis[a] = false; }); })];
+const stepHist = ['Validation history', 'First live run 19 of 38. Locked run 33 of 38, and 38 once a reviewed fix to my answer key is applied to the same outputs. Then ten independently written cases on the locked code: 7 passed, and that is the independent result. After a targeted policy fix, a regression replay of the same ten passes 10 of 10, with no new model calls. That shows the fixes worked, not that it generalizes.', () => { showTab('ev'); window.scrollTo(0, 0); }];
+const SHORT = [stepATP9, stepATP4, stepOff];
+const TOUR = [
+  ['The proposal in one picture', 'A draft-only agent for the shared inbox. A model reads each email into a structured interpretation. Code decides what happens next. This simulator tests those requirements on synthetic email. It is not the deployed agent.', () => { resetMailbox(); CUR = 'pack-01'; LAST = null; renderAll(); showTab('hw'); window.scrollTo(0, 0); }],
+  stepATP9, stepATP4, stepOff,
+  ['Email 03 · two orders, two destinations', 'The signature gives the program. The destination comes from each order\'s ship-to. One order went to a campus zone and the other has none, so they get different teams and nothing is copied between them.', () => go(['pack-03'])],
+  ['Emails 05 and 12 · a chase after a team was looped', 'The requester reports an empty bin. A CSR replies and loops Inventory Control. When the requester chases, the agent writes a separate internal-only draft and leaves the requester off it.', () => go(['pack-05', CSR_REPLY.message_id, 'pack-12'])],
+  ['Email 09 · no program, so no lookup', 'A count request with no building. The agent asks which program. When the requester answers K60, the earlier draft is marked superseded and one lookup runs.', () => go(['pack-09', 'syn-09b'])],
+  stepHist,
+  ['Three gaps the held-out run found', 'A shipment time left out, a reply from an unverified CSR identity, and a denied permission treated as missing information. Each card shows the first-run output and the revised handling. The revision has not been independently graded.', () => { showTab('ev'); const e = document.getElementById('heldPanel'); if (e) e.scrollIntoView(); }],
+  ['From a correction to a rule', 'Approve the first candidate to see a new configuration version and the regression rerun. Try the second: a learned rule cannot grant sending. Then roll back.', () => { showTab('ru'); window.scrollTo(0, 0); }] ];
+let STEPS = SHORT, STEP = -1;
+function demo(i){ STEP = i; const on = !(i < 0 || i >= STEPS.length); document.body.classList.toggle('focus', on && STEPS === SHORT); if (!on) { $('ov').hidden = true; return; } $('ov').hidden = false; $('ovT').textContent = STEPS[i][0]; $('ovP').textContent = STEPS[i][1]; $('ovC').textContent = (i + 1) + ' of ' + STEPS.length; $('ovB').disabled = i === 0; $('ovN').textContent = i === STEPS.length - 1 ? 'Finish' : 'Next'; STEPS[i][2](); }
+$('demoBtn').addEventListener('click', () => { STEPS = SHORT; demo(0); }); $('tourBtn').addEventListener('click', () => { STEPS = TOUR; demo(0); });
+$('ovN').addEventListener('click', () => demo(STEP + 1 >= STEPS.length ? -1 : STEP + 1)); $('ovB').addEventListener('click', () => demo(STEP - 1)); $('ovX').addEventListener('click', () => demo(-1));
+resetMailbox(); renderStrip(); renderAll(); if (location.hash === '#evaluation') showTab('ev');
+window.__hp = { demo, showTab, runLiveBatch, state: () => ({ S, W, LAST, LIVE_RUN, CONFIG }) };
+</script>
+</body>
+</html>

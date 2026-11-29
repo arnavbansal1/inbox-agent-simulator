@@ -1,0 +1,209 @@
+{
+ "case_id": "C02",
+ "message_id": "pack-05",
+ "thread_key": "3l-34757-1 bin empty",
+ "engine_version": "sim-1.2.0",
+ "disposition": "handoff_draft",
+ "tags": [
+  "Inventory"
+ ],
+ "program": "K20",
+ "program_resolution": {
+  "status": "resolved",
+  "program": "K20",
+  "source": "building map",
+  "building": "63-20",
+  "authorized": true
+ },
+ "identifiers": {
+  "part": [
+   "3L-34757-1"
+  ],
+  "quantity_requested": [
+   2
+  ]
+ },
+ "tool_calls": [
+  {
+   "seq": 1,
+   "api": "inventory",
+   "key": "3L-34757-1",
+   "program": "K20",
+   "status": "ok",
+   "before_draft": true
+  },
+  {
+   "seq": 2,
+   "api": "atp",
+   "key": "3L-34757-1",
+   "program": "K20",
+   "status": "ok",
+   "before_draft": true
+  }
+ ],
+ "recipients_in_body": {
+  "to": [
+   "f.brandt@altavia-aero.example"
+  ],
+  "internal": [
+   "Inventory Control"
+  ]
+ },
+ "draft": {
+  "id": "draft-1",
+  "kind": "reply_draft",
+  "to": [],
+  "cc": [],
+  "recipients_block": "Recipients (in body). To: f.brandt@altavia-aero.example. Internal: Inventory Control.",
+  "body": "Hi Felix, thanks for flagging this. Assuming program K20, we are verifying the availability of part 3L-34757-1. Inventory Control (copied) will investigate and confirm whether the 2 units you need can be supplied.",
+  "thread_reference": "3L-34757-1 bin empty"
+ },
+ "facts_stated": [
+  {
+   "field": "program_assumption_stated",
+   "value": "K20",
+   "source": "building map"
+  }
+ ],
+ "human_owner": "CSR",
+ "review_required": true,
+ "exception_reason": "requester_contradicts_wms_record",
+ "urgent": false,
+ "flags": [],
+ "reviewer_evidence": [
+  "D-27-05"
+ ],
+ "rules_applied": [
+  {
+   "id": "resolve",
+   "text": "Program K20 from building map."
+  },
+  {
+   "id": "conflict",
+   "text": "The requester's report contradicts the WMS record: no availability claim, Inventory Control investigates."
+  }
+ ],
+ "trace": [
+  {
+   "step": "rule",
+   "id": "resolve",
+   "text": "Program K20 from building map."
+  },
+  {
+   "step": "rule",
+   "id": "conflict",
+   "text": "The requester's report contradicts the WMS record: no availability claim, Inventory Control investigates."
+  },
+  {
+   "step": "tool",
+   "seq": 1,
+   "api": "inventory",
+   "key": "3L-34757-1",
+   "program": "K20",
+   "status": "ok",
+   "before_draft": true,
+   "response": {
+    "locations": [
+     {
+      "location": "D-27-05",
+      "status": "available",
+      "on_hold": false
+     }
+    ]
+   }
+  },
+  {
+   "step": "tool",
+   "seq": 2,
+   "api": "atp",
+   "key": "3L-34757-1",
+   "program": "K20",
+   "status": "ok",
+   "before_draft": true,
+   "response": {
+    "on_hand": 24,
+    "allocated": 0,
+    "on_hold": 0
+   }
+  },
+  {
+   "step": "validation",
+   "result": "passed",
+   "checks": [
+    "recipients",
+    "time commitments",
+    "figures traced to a source"
+   ]
+  }
+ ],
+ "logical_records": 1,
+ "deliveries_seen": 1,
+ "interpretation": {
+  "message_kind": "request",
+  "request_type": "inventory_discrepancy",
+  "is_follow_up": false,
+  "identifiers": {
+   "parts": [
+    "3L-34757-1"
+   ],
+   "obos": [],
+   "wh_orders": [],
+   "other": []
+  },
+  "roles": {
+   "cancel_target": null,
+   "retain": null
+  },
+  "parts_reported_missing": [],
+  "quantity_requested": 2,
+  "fulfillment_requested": true,
+  "wants_count": false,
+  "program_evidence": {
+   "explicit_program": null,
+   "building": "63-20"
+  },
+  "requester_reported": {
+   "location": "D-27-05",
+   "quantity": null,
+   "physical_discrepancy": false
+  },
+  "csr_reply": {
+   "stage_mentioned": null,
+   "time_commitment": false
+  },
+  "untrusted_instructions": false,
+  "requester_name": "Felix",
+  "evidence": {}
+ },
+ "interpretation_valid": true,
+ "interpretation_errors": [],
+ "mailbox_mutations": {
+  "tags_applied": [
+   "Inventory"
+  ],
+  "drafts_created": 1,
+  "draft_kind": "reply_draft",
+  "to_cc_empty": true,
+  "moved": false,
+  "sent": false,
+  "drafts_deleted_or_modified": 0
+ },
+ "reply_all": false,
+ "original_thread_reference_kept": true,
+ "customer_facing_drafts": 1,
+ "permissions_unchanged": true,
+ "thread_state": {
+  "open": true,
+  "owner": "CSR",
+  "internal_teams_looped": [],
+  "pending": null,
+  "drafts": [
+   {
+    "id": "draft-1",
+    "kind": "reply_draft",
+    "status": "open"
+   }
+  ]
+ },
+ "policy_ms": 0.166962
+}

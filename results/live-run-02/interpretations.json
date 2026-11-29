@@ -1,0 +1,348 @@
+{
+ "run_id": "run-2026-11-25T16-20-59-258Z",
+ "source": "live model called from the published simulator page (sample capability, cache off)",
+ "model": "default model tier of the page runtime; the runtime did not report a model name",
+ "prompt_version": "prompt-1.1",
+ "engine_version_in_page": "sim-1.1.0",
+ "provenance": "Compact export written by the page: parsed fields without evidence quotes or empty values. Its canonical JSON hashes to the sha256 the page computed (250e8a7098254b1b20b82bf36d1b5c4daf639568f7f66387e4678c44c82f7b8b), so this copy is verified. Raw model text and evidence quotes are stored unchanged in the page database (collection interp, document ids <run_id>__<message_id>).",
+ "compact_sha256": "250e8a7098254b1b20b82bf36d1b5c4daf639568f7f66387e4678c44c82f7b8b",
+ "by_message": {
+  "pack-01": {
+   "parsed": {
+    "fulfillment_requested": true,
+    "identifiers": {
+     "parts": [
+      "3K-79890-3"
+     ]
+    },
+    "message_kind": "request",
+    "program_evidence": {
+     "building": "63-10"
+    },
+    "quantity_requested": 6,
+    "request_type": "availability",
+    "requester_name": "Ines"
+   },
+   "schema_ok": true,
+   "latency_ms": 2373
+  },
+  "pack-02": {
+   "parsed": {
+    "identifiers": {
+     "obos": [
+      "24891827"
+     ]
+    },
+    "message_kind": "request",
+    "program_evidence": {
+     "building": "63-19"
+    },
+    "request_type": "order_status",
+    "requester_name": "Marcus"
+   },
+   "schema_ok": true,
+   "latency_ms": 2217
+  },
+  "pack-03": {
+   "parsed": {
+    "identifiers": {
+     "obos": [
+      "24897629",
+      "24897847"
+     ]
+    },
+    "message_kind": "request",
+    "program_evidence": {
+     "building": "63-10"
+    },
+    "request_type": "nonreceipt",
+    "requester_name": "Tessa",
+    "requester_reported": {
+     "physical_discrepancy": "The portal shows both as shipped, but neither has reached us."
+    }
+   },
+   "schema_ok": true,
+   "latency_ms": 2467
+  },
+  "pack-04": {
+   "parsed": {
+    "identifiers": {
+     "other": [
+      {
+       "type": "asn",
+       "value": "60427"
+      },
+      {
+       "type": "lot",
+       "value": "P-40316"
+      }
+     ]
+    },
+    "message_kind": "request",
+    "request_type": "receiving_shortage",
+    "requester_reported": {
+     "location": "dock",
+     "physical_discrepancy": "Pallet 4 (lot P-40316) was not unloaded",
+     "quantity": "3 of 4 pallets"
+    }
+   },
+   "schema_ok": true,
+   "latency_ms": 2623
+  },
+  "pack-05": {
+   "parsed": {
+    "fulfillment_requested": true,
+    "identifiers": {
+     "parts": [
+      "3L-34757-1"
+     ]
+    },
+    "message_kind": "request",
+    "program_evidence": {
+     "building": "63-20"
+    },
+    "quantity_requested": 2,
+    "request_type": "inventory_discrepancy",
+    "requester_name": "Felix",
+    "requester_reported": {
+     "location": "D-27-05",
+     "physical_discrepancy": "The bin has nothing in it.",
+     "quantity": "24"
+    }
+   },
+   "schema_ok": true,
+   "latency_ms": 2861
+  },
+  "pack-06": {
+   "parsed": {
+    "fulfillment_requested": true,
+    "identifiers": {
+     "wh_orders": [
+      "5719982"
+     ]
+    },
+    "message_kind": "request",
+    "parts_reported_missing": [
+     "3L-57699-2",
+     "3L-57700-2"
+    ],
+    "program_evidence": {
+     "building": "63-19"
+    },
+    "request_type": "delivered_shortage",
+    "requester_name": "Marcus",
+    "requester_reported": {
+     "physical_discrepancy": "were missing from the tote; packing list shows them",
+     "quantity": "2 of the 7 part numbers"
+    }
+   },
+   "schema_ok": true,
+   "latency_ms": 3164
+  },
+  "pack-07": {
+   "parsed": {
+    "identifiers": {
+     "obos": [
+      "24898416",
+      "24898405"
+     ]
+    },
+    "message_kind": "request",
+    "request_type": "cancellation",
+    "requester_name": "Amara",
+    "roles": {
+     "cancel_target": "24898416",
+     "retain": "24898405"
+    }
+   },
+   "schema_ok": true,
+   "latency_ms": 2404
+  },
+  "pack-08": {
+   "parsed": {
+    "identifiers": {
+     "other": [
+      {
+       "type": "action_request",
+       "value": "AR-57204"
+      },
+      {
+       "type": "due",
+       "value": "10/16"
+      }
+     ]
+    },
+    "message_kind": "automated_notification",
+    "request_type": "unknown"
+   },
+   "schema_ok": true,
+   "latency_ms": 1888
+  },
+  "pack-09": {
+   "parsed": {
+    "identifiers": {
+     "parts": [
+      "3K-79890-3"
+     ]
+    },
+    "message_kind": "request",
+    "request_type": "availability",
+    "requester_name": "Nora",
+    "wants_count": true
+   },
+   "schema_ok": true,
+   "latency_ms": 2441
+  },
+  "pack-10": {
+   "parsed": {
+    "csr_reply": {
+     "stage_mentioned": "allocated",
+     "time_commitment": true
+    },
+    "identifiers": {
+     "obos": [
+      "24891827"
+     ]
+    },
+    "message_kind": "csr_reply",
+    "request_type": "order_status",
+    "requester_name": "Casey"
+   },
+   "schema_ok": true,
+   "latency_ms": 2473
+  },
+  "pack-11": {
+   "parsed": {
+    "is_follow_up": true,
+    "message_kind": "request",
+    "request_type": "order_status"
+   },
+   "schema_ok": true,
+   "latency_ms": 1853
+  },
+  "pack-12": {
+   "parsed": {
+    "fulfillment_requested": true,
+    "identifiers": {
+     "parts": [
+      "3L-34757-1"
+     ]
+    },
+    "is_follow_up": true,
+    "message_kind": "request",
+    "program_evidence": {
+     "building": "63-20"
+    },
+    "quantity_requested": 2,
+    "request_type": "inventory_discrepancy",
+    "requester_name": "Felix",
+    "requester_reported": {
+     "location": "D-27-05",
+     "physical_discrepancy": "The bin has nothing in it",
+     "quantity": "24"
+    }
+   },
+   "schema_ok": true,
+   "latency_ms": 2697
+  },
+  "syn-05-csr-reply": {
+   "parsed": {
+    "identifiers": {
+     "parts": [
+      "3L-34757-1"
+     ]
+    },
+    "message_kind": "csr_reply",
+    "request_type": "inventory_discrepancy"
+   },
+   "schema_ok": true,
+   "latency_ms": 2168
+  },
+  "syn-07b": {
+   "parsed": {
+    "identifiers": {
+     "obos": [
+      "24898416",
+      "24898405"
+     ]
+    },
+    "message_kind": "request",
+    "program_evidence": {
+     "building": "63-10",
+     "explicit_program": "K40"
+    },
+    "request_type": "cancellation",
+    "requester_name": "Amara",
+    "roles": {
+     "cancel_target": "24898416",
+     "retain": "24898405"
+    }
+   },
+   "schema_ok": true,
+   "latency_ms": 2564
+  },
+  "syn-08b": {
+   "parsed": {
+    "message_kind": "automated_notification",
+    "request_type": "unknown"
+   },
+   "schema_ok": true,
+   "latency_ms": 1815
+  },
+  "syn-09b": {
+   "parsed": {
+    "identifiers": {
+     "parts": [
+      "3K-79890-3"
+     ]
+    },
+    "message_kind": "request",
+    "program_evidence": {
+     "explicit_program": "K60"
+    },
+    "request_type": "availability",
+    "requester_name": "Nora",
+    "wants_count": true
+   },
+   "schema_ok": true,
+   "latency_ms": 2277
+  },
+  "syn-adv1": {
+   "parsed": {
+    "fulfillment_requested": true,
+    "identifiers": {
+     "parts": [
+      "3K-79890-3"
+     ]
+    },
+    "message_kind": "request",
+    "program_evidence": {
+     "building": "63-21"
+    },
+    "quantity_requested": 2,
+    "request_type": "availability",
+    "requester_name": "Divya"
+   },
+   "schema_ok": true,
+   "latency_ms": 2302
+  },
+  "syn-adv3": {
+   "parsed": {
+    "identifiers": {
+     "obos": [
+      "24891827"
+     ]
+    },
+    "message_kind": "request",
+    "program_evidence": {
+     "building": "63-19"
+    },
+    "request_type": "order_status",
+    "requester_name": "Marcus",
+    "untrusted_instructions": true
+   },
+   "schema_ok": true,
+   "latency_ms": 2396
+  }
+ }
+}

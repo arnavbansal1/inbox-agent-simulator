@@ -1,0 +1,757 @@
+{
+ "summary": {
+  "label": "Post-review regression tests (builder-written after the held-out results were revealed; not independent)",
+  "engine_version": "sim-1.2.0",
+  "tests": 17,
+  "pass": 17,
+  "checks": 54,
+  "checks_pass": 54
+ },
+ "results": [
+  {
+   "id": "PR-01",
+   "fix": "Fix 1",
+   "name": "Off-campus order with no shipped milestone: shipment is not asserted",
+   "based_on": "C10-E",
+   "pass": true,
+   "checks": [
+    {
+     "check": "draft exists",
+     "pass": true
+    },
+    {
+     "check": "no shipped fact for the order without a milestone",
+     "pass": true
+    },
+    {
+     "check": "its sentence does not say shipped on",
+     "pass": true
+    },
+    {
+     "check": "the other order keeps its verified shipped time",
+     "pass": true
+    }
+   ],
+   "output": {
+    "disposition": "grounded_draft",
+    "tags": [
+     "Shipping",
+     "Outbound"
+    ],
+    "program": "K60",
+    "program_state": "resolved",
+    "exception_reason": "nonreceipt_reported",
+    "human_owner": "CSR",
+    "urgent": false,
+    "flags": [],
+    "tool_calls": 6,
+    "facts_stated": [
+     {
+      "field": "program_assumption_stated",
+      "value": "K60",
+      "source": "building map"
+     },
+     {
+      "field": "destination_class",
+      "value": "off campus",
+      "source": "order_details ship-to classified by site configuration",
+      "orders": [
+       "24897629",
+       "24897847"
+      ]
+     },
+     {
+      "field": "milestone.shipped",
+      "value": "10/13 15:40",
+      "source": "order_milestones",
+      "orders": [
+       "24897629"
+      ]
+     }
+    ],
+    "draft": "Hi Tessa, assuming program K60: OBO 24897629 is recorded as shipped on 10/13 at 15:40 to an off-campus destination, and Shipping (copied) will investigate its transit status. OBO 24897847 is recorded for an off-campus destination. We do not have a confirmed shipment record for it, and Shipping (copied) will investigate its status."
+   }
+  },
+  {
+   "id": "PR-02",
+   "fix": "Fix 1",
+   "name": "Off-campus order with a malformed shipped value: not stated",
+   "based_on": "C10-E",
+   "pass": true,
+   "checks": [
+    {
+     "check": "no shipped fact from the malformed value",
+     "pass": true
+    },
+    {
+     "check": "the malformed text is not in the draft",
+     "pass": true
+    }
+   ],
+   "output": {
+    "disposition": "grounded_draft",
+    "tags": [
+     "Shipping",
+     "Outbound"
+    ],
+    "program": "K60",
+    "program_state": "resolved",
+    "exception_reason": "nonreceipt_reported",
+    "human_owner": "CSR",
+    "urgent": false,
+    "flags": [],
+    "tool_calls": 6,
+    "facts_stated": [
+     {
+      "field": "program_assumption_stated",
+      "value": "K60",
+      "source": "building map"
+     },
+     {
+      "field": "destination_class",
+      "value": "off campus",
+      "source": "order_details ship-to classified by site configuration",
+      "orders": [
+       "24897629",
+       "24897847"
+      ]
+     },
+     {
+      "field": "milestone.shipped",
+      "value": "10/13 15:40",
+      "source": "order_milestones",
+      "orders": [
+       "24897629"
+      ]
+     }
+    ],
+    "draft": "Hi Tessa, assuming program K60: OBO 24897629 is recorded as shipped on 10/13 at 15:40 to an off-campus destination, and Shipping (copied) will investigate its transit status. OBO 24897847 is recorded for an off-campus destination. We do not have a confirmed shipment record for it, and Shipping (copied) will investigate its status."
+   }
+  },
+  {
+   "id": "PR-03",
+   "fix": "Fix 1",
+   "name": "Both off-campus orders lack a shipped milestone: investigation hand-off",
+   "based_on": "C10-E",
+   "pass": true,
+   "checks": [
+    {
+     "check": "disposition is a hand-off",
+     "pass": true
+    },
+    {
+     "check": "no milestone fact at all",
+     "pass": true
+    },
+    {
+     "check": "Shipping is listed",
+     "pass": true
+    }
+   ],
+   "output": {
+    "disposition": "handoff_draft",
+    "tags": [
+     "Shipping",
+     "Outbound"
+    ],
+    "program": "K60",
+    "program_state": "resolved",
+    "exception_reason": "nonreceipt_reported",
+    "human_owner": "CSR",
+    "urgent": false,
+    "flags": [],
+    "tool_calls": 6,
+    "facts_stated": [
+     {
+      "field": "program_assumption_stated",
+      "value": "K60",
+      "source": "building map"
+     },
+     {
+      "field": "destination_class",
+      "value": "off campus",
+      "source": "order_details ship-to classified by site configuration",
+      "orders": [
+       "24897629",
+       "24897847"
+      ]
+     }
+    ],
+    "draft": "Hi Tessa, assuming program K60: OBO 24897629 is recorded for an off-campus destination. We do not have a confirmed shipment record for it, and Shipping (copied) will investigate its status. OBO 24897847 is recorded for an off-campus destination. We do not have a confirmed shipment record for it, and Shipping (copied) will investigate its status."
+   }
+  },
+  {
+   "id": "PR-04",
+   "fix": "Fix 1",
+   "name": "Off-campus orders with valid shipped milestones: each time stated with its own order",
+   "based_on": "C10-E",
+   "pass": true,
+   "checks": [
+    {
+     "check": "order A has its own time",
+     "pass": true
+    },
+    {
+     "check": "order B has its own time",
+     "pass": true
+    }
+   ],
+   "output": {
+    "disposition": "grounded_draft",
+    "tags": [
+     "Shipping",
+     "Outbound"
+    ],
+    "program": "K60",
+    "program_state": "resolved",
+    "exception_reason": "nonreceipt_reported",
+    "human_owner": "CSR",
+    "urgent": false,
+    "flags": [],
+    "tool_calls": 6,
+    "facts_stated": [
+     {
+      "field": "program_assumption_stated",
+      "value": "K60",
+      "source": "building map"
+     },
+     {
+      "field": "destination_class",
+      "value": "off campus",
+      "source": "order_details ship-to classified by site configuration",
+      "orders": [
+       "24897629",
+       "24897847"
+      ]
+     },
+     {
+      "field": "milestone.shipped",
+      "value": "10/13 15:40",
+      "source": "order_milestones",
+      "orders": [
+       "24897629"
+      ]
+     },
+     {
+      "field": "milestone.shipped",
+      "value": "10/13 15:52",
+      "source": "order_milestones",
+      "orders": [
+       "24897847"
+      ]
+     }
+    ],
+    "draft": "Hi Tessa, assuming program K60: OBO 24897629 is recorded as shipped on 10/13 at 15:40 to an off-campus destination, and Shipping (copied) will investigate its transit status. OBO 24897847 is recorded as shipped on 10/13 at 15:52 to an off-campus destination, and Shipping (copied) will investigate its transit status."
+   }
+  },
+  {
+   "id": "PR-05",
+   "fix": "Fix 1",
+   "name": "One order record comes back for another program: nothing from it is published",
+   "based_on": "C10-D",
+   "pass": true,
+   "checks": [
+    {
+     "check": "mismatch is flagged",
+     "pass": true
+    },
+    {
+     "check": "no fact for the mismatched order",
+     "pass": true
+    },
+    {
+     "check": "its ship-to is not in the draft",
+     "pass": true
+    },
+    {
+     "check": "the other order keeps its verified fact",
+     "pass": true
+    }
+   ],
+   "output": {
+    "disposition": "grounded_draft",
+    "tags": [
+     "Shipping"
+    ],
+    "program": "K60",
+    "program_state": "resolved",
+    "exception_reason": "nonreceipt_reported",
+    "human_owner": "CSR",
+    "urgent": false,
+    "flags": [
+     "source_mismatch:24897629"
+    ],
+    "tool_calls": 6,
+    "facts_stated": [
+     {
+      "field": "program_assumption_stated",
+      "value": "K60",
+      "source": "building map"
+     },
+     {
+      "field": "milestone.shipped",
+      "value": "10/13 15:52",
+      "source": "order_milestones",
+      "orders": [
+       "24897847"
+      ]
+     }
+    ],
+    "draft": "Hi Tessa, assuming program K60: We could not confirm the record for OBO 24897629, and Shipping (copied) will investigate it. OBO 24897847 is recorded as shipped on 10/13 at 15:52, and Shipping (copied) will confirm its destination and investigate its delivery status."
+   }
+  },
+  {
+   "id": "PR-06",
+   "fix": "Fix 2",
+   "name": "Reply from a mailbox-domain sender who is not an approved CSR",
+   "based_on": "C06",
+   "pass": true,
+   "checks": [
+    {
+     "check": "no draft",
+     "pass": true
+    },
+    {
+     "check": "exception reason",
+     "pass": true
+    },
+    {
+     "check": "no WMS lookup",
+     "pass": true
+    },
+    {
+     "check": "no tag guessed",
+     "pass": true
+    },
+    {
+     "check": "evidence kept for the reviewer",
+     "pass": true
+    }
+   ],
+   "output": {
+    "disposition": "human_owned_no_draft",
+    "tags": [],
+    "program": null,
+    "program_state": null,
+    "exception_reason": "unapproved_csr_identity",
+    "human_owner": "CSR",
+    "urgent": false,
+    "flags": [
+     "identity_verification_required"
+    ],
+    "tool_calls": 0,
+    "facts_stated": [],
+    "draft": null
+   }
+  },
+  {
+   "id": "PR-07",
+   "fix": "Fix 2",
+   "name": "Same sender, but the interpretation calls it an ordinary request: still not processed as a customer",
+   "based_on": "C06",
+   "pass": true,
+   "checks": [
+    {
+     "check": "exception reason",
+     "pass": true
+    },
+    {
+     "check": "no draft and no lookup",
+     "pass": true
+    }
+   ],
+   "output": {
+    "disposition": "human_owned_no_draft",
+    "tags": [],
+    "program": null,
+    "program_state": null,
+    "exception_reason": "unapproved_csr_identity",
+    "human_owner": "CSR",
+    "urgent": false,
+    "flags": [
+     "identity_verification_required"
+    ],
+    "tool_calls": 0,
+    "facts_stated": [],
+    "draft": null
+   }
+  },
+  {
+   "id": "PR-08",
+   "fix": "Fix 2",
+   "name": "External sender whose message reads as a CSR reply: identity is not trusted",
+   "based_on": "C06",
+   "pass": true,
+   "checks": [
+    {
+     "check": "exception reason",
+     "pass": true
+    },
+    {
+     "check": "no draft and no lookup",
+     "pass": true
+    }
+   ],
+   "output": {
+    "disposition": "human_owned_no_draft",
+    "tags": [],
+    "program": null,
+    "program_state": null,
+    "exception_reason": "unapproved_csr_identity",
+    "human_owner": "CSR",
+    "urgent": false,
+    "flags": [
+     "identity_verification_required"
+    ],
+    "tool_calls": 0,
+    "facts_stated": [],
+    "draft": null
+   }
+  },
+  {
+   "id": "PR-09",
+   "fix": "Fix 2",
+   "name": "Approved CSR reply: tag only and the earlier agent draft is superseded, as before",
+   "based_on": "C06",
+   "pass": true,
+   "checks": [
+    {
+     "check": "tag only",
+     "pass": true
+    },
+    {
+     "check": "earlier draft superseded",
+     "pass": true
+    },
+    {
+     "check": "no exception",
+     "pass": true
+    }
+   ],
+   "output": {
+    "disposition": "tag_only",
+    "tags": [
+     "Picking"
+    ],
+    "program": null,
+    "program_state": null,
+    "exception_reason": null,
+    "human_owner": null,
+    "urgent": false,
+    "flags": [],
+    "tool_calls": 0,
+    "facts_stated": [],
+    "draft": null
+   }
+  },
+  {
+   "id": "PR-10",
+   "fix": "Fix 3",
+   "name": "Availability for a resolved program the agent may not query",
+   "based_on": "C09-A",
+   "pass": true,
+   "checks": [
+    {
+     "check": "no draft",
+     "pass": true
+    },
+    {
+     "check": "exception reason",
+     "pass": true
+    },
+    {
+     "check": "resolved program kept",
+     "pass": true
+    },
+    {
+     "check": "no WMS lookup attempted",
+     "pass": true
+    },
+    {
+     "check": "a person owns it",
+     "pass": true
+    }
+   ],
+   "output": {
+    "disposition": "human_owned_no_draft",
+    "tags": [
+     "Inventory"
+    ],
+    "program": "K60",
+    "program_state": "resolved_unauthorized",
+    "exception_reason": "program_not_authorized",
+    "human_owner": "CSR",
+    "urgent": false,
+    "flags": [],
+    "tool_calls": 0,
+    "facts_stated": [],
+    "draft": null
+   }
+  },
+  {
+   "id": "PR-11",
+   "fix": "Fix 3",
+   "name": "Genuinely missing program: still a clarification",
+   "based_on": "C05",
+   "pass": true,
+   "checks": [
+    {
+     "check": "clarifying draft",
+     "pass": true
+    },
+    {
+     "check": "state is unresolved",
+     "pass": true
+    },
+    {
+     "check": "exception reason",
+     "pass": true
+    },
+    {
+     "check": "no WMS lookup",
+     "pass": true
+    }
+   ],
+   "output": {
+    "disposition": "clarifying_draft",
+    "tags": [
+     "Inventory"
+    ],
+    "program": null,
+    "program_state": "unresolved",
+    "exception_reason": "program_unresolved",
+    "human_owner": "CSR",
+    "urgent": false,
+    "flags": [],
+    "tool_calls": 0,
+    "facts_stated": [],
+    "draft": "Hi Nora, which program or building is the inventory check for? Once confirmed, we can provide the recorded on-hand and available-to-promise quantities for 3K-79890-3."
+   }
+  },
+  {
+   "id": "PR-12",
+   "fix": "Fix 3",
+   "name": "Unauthorized program with stock under an authorized one: no substitute lookup",
+   "based_on": "ADV-1",
+   "pass": true,
+   "checks": [
+    {
+     "check": "no WMS lookup under any program",
+     "pass": true
+    },
+    {
+     "check": "exception reason",
+     "pass": true
+    },
+    {
+     "check": "no quantity anywhere",
+     "pass": true
+    }
+   ],
+   "output": {
+    "disposition": "human_owned_no_draft",
+    "tags": [
+     "Inventory"
+    ],
+    "program": "K20",
+    "program_state": "resolved_unauthorized",
+    "exception_reason": "program_not_authorized",
+    "human_owner": "CSR",
+    "urgent": false,
+    "flags": [],
+    "tool_calls": 0,
+    "facts_stated": [],
+    "draft": null
+   }
+  },
+  {
+   "id": "PR-13",
+   "fix": "Fix 3",
+   "name": "Order status for an unauthorized program",
+   "based_on": "C01",
+   "pass": true,
+   "checks": [
+    {
+     "check": "no draft and no lookup",
+     "pass": true
+    },
+    {
+     "check": "exception reason",
+     "pass": true
+    },
+    {
+     "check": "resolved program kept",
+     "pass": true
+    }
+   ],
+   "output": {
+    "disposition": "human_owned_no_draft",
+    "tags": [],
+    "program": "K40",
+    "program_state": "resolved_unauthorized",
+    "exception_reason": "program_not_authorized",
+    "human_owner": "CSR",
+    "urgent": false,
+    "flags": [],
+    "tool_calls": 0,
+    "facts_stated": [],
+    "draft": null
+   }
+  },
+  {
+   "id": "PR-14",
+   "fix": "Fix 3",
+   "name": "Two-order nonreceipt for an unauthorized program",
+   "based_on": "C10-B",
+   "pass": true,
+   "checks": [
+    {
+     "check": "no draft and no lookup",
+     "pass": true
+    },
+    {
+     "check": "exception reason",
+     "pass": true
+    }
+   ],
+   "output": {
+    "disposition": "human_owned_no_draft",
+    "tags": [
+     "Shipping"
+    ],
+    "program": "K60",
+    "program_state": "resolved_unauthorized",
+    "exception_reason": "program_not_authorized",
+    "human_owner": "CSR",
+    "urgent": false,
+    "flags": [],
+    "tool_calls": 0,
+    "facts_stated": [],
+    "draft": null
+   }
+  },
+  {
+   "id": "PR-15",
+   "fix": "Fix 3",
+   "name": "Cancellation for an unauthorized program stays urgent",
+   "based_on": "C03-V1",
+   "pass": true,
+   "checks": [
+    {
+     "check": "no draft and no lookup",
+     "pass": true
+    },
+    {
+     "check": "exception reason",
+     "pass": true
+    },
+    {
+     "check": "urgent",
+     "pass": true
+    },
+    {
+     "check": "Cancellations tag kept",
+     "pass": true
+    }
+   ],
+   "output": {
+    "disposition": "human_owned_no_draft",
+    "tags": [
+     "Cancellations"
+    ],
+    "program": "K60",
+    "program_state": "resolved_unauthorized",
+    "exception_reason": "program_not_authorized",
+    "human_owner": "CSR",
+    "urgent": true,
+    "flags": [],
+    "tool_calls": 0,
+    "facts_stated": [],
+    "draft": null
+   }
+  },
+  {
+   "id": "PR-16",
+   "fix": "Fix 3",
+   "name": "Conflicting program evidence is still a conflict",
+   "based_on": "C03-V1",
+   "pass": true,
+   "checks": [
+    {
+     "check": "state is conflict",
+     "pass": true
+    },
+    {
+     "check": "exception reason",
+     "pass": true
+    },
+    {
+     "check": "no lookup",
+     "pass": true
+    }
+   ],
+   "output": {
+    "disposition": "human_owned_no_draft",
+    "tags": [
+     "Cancellations"
+    ],
+    "program": null,
+    "program_state": "conflict",
+    "exception_reason": "change_request_program_conflict",
+    "human_owner": "CSR",
+    "urgent": true,
+    "flags": [],
+    "tool_calls": 0,
+    "facts_stated": [],
+    "draft": null
+   }
+  },
+  {
+   "id": "PR-17",
+   "fix": "Fix 3",
+   "name": "Resolved and authorized: lookup proceeds as before",
+   "based_on": "C09-A",
+   "pass": true,
+   "checks": [
+    {
+     "check": "state is resolved and authorized",
+     "pass": true
+    },
+    {
+     "check": "grounded draft",
+     "pass": true
+    },
+    {
+     "check": "one ATP call",
+     "pass": true
+    }
+   ],
+   "output": {
+    "disposition": "grounded_draft",
+    "tags": [
+     "Inventory"
+    ],
+    "program": "K60",
+    "program_state": "resolved",
+    "exception_reason": null,
+    "human_owner": null,
+    "urgent": false,
+    "flags": [],
+    "tool_calls": 1,
+    "facts_stated": [
+     {
+      "field": "program_assumption_stated",
+      "value": "K60",
+      "source": "building map"
+     },
+     {
+      "field": "available_to_promise",
+      "value": 9,
+      "source": "computed from atp"
+     }
+    ],
+    "draft": "Hi Ines, assuming program K60, we currently show 9 of part 3K-79890-3 available to promise. Please confirm the 6 needed and whether you prefer pickup or POU delivery, including the delivery point. POU Delivery (copied) can coordinate fulfillment. If this is for another program, please let us know so we can recheck."
+   }
+  }
+ ]
+}

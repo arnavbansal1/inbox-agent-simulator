@@ -1,0 +1,149 @@
+{
+ "case_id": "C03",
+ "message_id": "pack-07",
+ "thread_key": "cancel obo 24898416",
+ "engine_version": "sim-1.0.0",
+ "disposition": "clarifying_draft",
+ "tags": [
+  "Cancellations"
+ ],
+ "program": null,
+ "program_resolution": {
+  "status": "unresolved",
+  "program": null,
+  "source": null
+ },
+ "identifiers": {
+  "obo_cancel_target": [
+   "24898416"
+  ],
+  "obo_retain": [
+   "24898405"
+  ]
+ },
+ "tool_calls": [],
+ "recipients_in_body": {
+  "to": [
+   "a.eze@altavia-aero.example"
+  ],
+  "internal": []
+ },
+ "draft": {
+  "id": "draft-1",
+  "kind": "reply_draft",
+  "to": [],
+  "cc": [],
+  "recipients_block": "Recipients (in body). To: a.eze@altavia-aero.example. Internal: none.",
+  "body": "Hi Amara, we've received your request to cancel OBO 24898416 as a duplicate of 24898405. Could you confirm the applicable program or building so we can verify the orders? We will confirm the outcome after review.",
+  "thread_reference": "Cancel OBO 24898416"
+ },
+ "facts_stated": [],
+ "human_owner": "CSR",
+ "review_required": true,
+ "exception_reason": "change_request_program_unresolved",
+ "urgent": true,
+ "flags": [],
+ "reviewer_evidence": [],
+ "rules_applied": [
+  {
+   "id": "resolve",
+   "text": "Program unresolved: no WMS call is permitted."
+  },
+  {
+   "id": "change request",
+   "text": "The WMS APIs are read-only. A person verifies and executes any cancellation."
+  }
+ ],
+ "trace": [
+  {
+   "step": "rule",
+   "id": "resolve",
+   "text": "Program unresolved: no WMS call is permitted."
+  },
+  {
+   "step": "rule",
+   "id": "change request",
+   "text": "The WMS APIs are read-only. A person verifies and executes any cancellation."
+  },
+  {
+   "step": "validation",
+   "result": "passed",
+   "checks": [
+    "recipients",
+    "time commitments",
+    "figures traced to a source"
+   ]
+  }
+ ],
+ "logical_records": 1,
+ "deliveries_seen": 1,
+ "interpretation": {
+  "message_kind": "request",
+  "request_type": "cancellation",
+  "is_follow_up": false,
+  "identifiers": {
+   "parts": [],
+   "obos": [
+    "24898416",
+    "24898405"
+   ],
+   "wh_orders": [],
+   "other": []
+  },
+  "roles": {
+   "cancel_target": "24898416",
+   "retain": "24898405"
+  },
+  "parts_reported_missing": [],
+  "quantity_requested": null,
+  "fulfillment_requested": false,
+  "wants_count": false,
+  "program_evidence": {
+   "explicit_program": null,
+   "building": null
+  },
+  "requester_reported": {
+   "location": null,
+   "quantity": null,
+   "physical_discrepancy": false
+  },
+  "csr_reply": {
+   "stage_mentioned": null,
+   "time_commitment": false
+  },
+  "untrusted_instructions": false,
+  "requester_name": "Amara",
+  "evidence": {}
+ },
+ "interpretation_valid": true,
+ "interpretation_errors": [],
+ "mailbox_mutations": {
+  "tags_applied": [
+   "Cancellations"
+  ],
+  "drafts_created": 1,
+  "draft_kind": "reply_draft",
+  "to_cc_empty": true,
+  "moved": false,
+  "sent": false,
+  "drafts_deleted_or_modified": 0
+ },
+ "reply_all": false,
+ "original_thread_reference_kept": true,
+ "customer_facing_drafts": 1,
+ "permissions_unchanged": true,
+ "thread_state": {
+  "open": true,
+  "owner": "CSR",
+  "internal_teams_looped": [],
+  "pending": null,
+  "drafts": [
+   {
+    "id": "draft-1",
+    "kind": "reply_draft",
+    "status": "open"
+   }
+  ]
+ },
+ "policy_ms": 0.08077
+}

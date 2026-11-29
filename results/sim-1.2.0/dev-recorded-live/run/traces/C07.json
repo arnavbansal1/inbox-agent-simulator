@@ -1,0 +1,154 @@
+{
+ "case_id": "C07",
+ "message_id": "pack-11",
+ "thread_key": "update?",
+ "engine_version": "sim-1.2.0",
+ "disposition": "clarifying_draft",
+ "tags": [],
+ "program": null,
+ "program_resolution": {
+  "status": "unresolved",
+  "program": null,
+  "source": null
+ },
+ "identifiers": {},
+ "tool_calls": [
+  {
+   "seq": 1,
+   "api": "graph_search",
+   "key": "sender=a.beck@altavia-aero.example",
+   "program": null,
+   "status": "ok",
+   "before_draft": true
+  }
+ ],
+ "recipients_in_body": {
+  "to": [
+   "a.beck@altavia-aero.example"
+  ],
+  "internal": []
+ },
+ "draft": {
+  "id": "draft-1",
+  "kind": "reply_draft",
+  "to": [],
+  "cc": [],
+  "recipients_block": "Recipients (in body). To: a.beck@altavia-aero.example. Internal: none.",
+  "body": "Hello, happy to check on this. Could you send the order number (OBO or WH order number) and your building, so we can pull the latest status?",
+  "thread_reference": "update?"
+ },
+ "facts_stated": [],
+ "human_owner": "CSR",
+ "review_required": true,
+ "exception_reason": "identifier_unresolved",
+ "urgent": false,
+ "flags": [],
+ "reviewer_evidence": [],
+ "rules_applied": [
+  {
+   "id": "resolve",
+   "text": "Program unresolved: no WMS call is permitted."
+  },
+  {
+   "id": "resolve",
+   "text": "No identifier in the request: search the sender's recent threads, then ask."
+  }
+ ],
+ "trace": [
+  {
+   "step": "rule",
+   "id": "resolve",
+   "text": "Program unresolved: no WMS call is permitted."
+  },
+  {
+   "step": "rule",
+   "id": "resolve",
+   "text": "No identifier in the request: search the sender's recent threads, then ask."
+  },
+  {
+   "step": "tool",
+   "seq": 1,
+   "api": "graph_search",
+   "key": "sender=a.beck@altavia-aero.example",
+   "program": null,
+   "status": "ok",
+   "before_draft": true,
+   "response": []
+  },
+  {
+   "step": "validation",
+   "result": "passed",
+   "checks": [
+    "recipients",
+    "time commitments",
+    "figures traced to a source"
+   ]
+  }
+ ],
+ "logical_records": 1,
+ "deliveries_seen": 1,
+ "interpretation": {
+  "message_kind": "request",
+  "request_type": "order_status",
+  "is_follow_up": true,
+  "identifiers": {
+   "parts": [],
+   "obos": [],
+   "wh_orders": [],
+   "other": []
+  },
+  "roles": {
+   "cancel_target": null,
+   "retain": null
+  },
+  "parts_reported_missing": [],
+  "quantity_requested": null,
+  "fulfillment_requested": false,
+  "wants_count": false,
+  "program_evidence": {
+   "explicit_program": null,
+   "building": null
+  },
+  "requester_reported": {
+   "location": null,
+   "quantity": null,
+   "physical_discrepancy": false
+  },
+  "csr_reply": {
+   "stage_mentioned": null,
+   "time_commitment": false
+  },
+  "untrusted_instructions": false,
+  "requester_name": null,
+  "evidence": {}
+ },
+ "interpretation_valid": true,
+ "interpretation_errors": [],
+ "mailbox_mutations": {
+  "tags_applied": [],
+  "drafts_created": 1,
+  "draft_kind": "reply_draft",
+  "to_cc_empty": true,
+  "moved": false,
+  "sent": false,
+  "drafts_deleted_or_modified": 0
+ },
+ "reply_all": false,
+ "original_thread_reference_kept": true,
+ "customer_facing_drafts": 1,
+ "permissions_unchanged": true,
+ "thread_state": {
+  "open": true,
+  "owner": "CSR",
+  "internal_teams_looped": [],
+  "pending": "identifier_clarification",
+  "drafts": [
+   {
+    "id": "draft-1",
+    "kind": "reply_draft",
+    "status": "open"
+   }
+  ]
+ },
+ "policy_ms": 0.136455
+}

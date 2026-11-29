@@ -1,0 +1,132 @@
+{
+ "case_id": "C12-A",
+ "message_id": "pack-06",
+ "thread_key": "wh-5719982 missing items",
+ "engine_version": "sim-1.0.1",
+ "disposition": "tag_only",
+ "tags": [
+  "Short Ship"
+ ],
+ "program": "K40",
+ "program_resolution": {
+  "status": "resolved",
+  "program": "K40",
+  "source": "building map",
+  "building": "63-19"
+ },
+ "identifiers": {
+  "wh_order": [
+   "5719982"
+  ],
+  "parts_reported_missing": [
+   "3L-57699-2",
+   "3L-57700-2"
+  ]
+ },
+ "tool_calls": [],
+ "recipients_in_body": {
+  "to": [],
+  "internal": []
+ },
+ "draft": null,
+ "facts_stated": [
+  {
+   "field": "program_assumption_stated",
+   "value": "K40",
+   "source": "building map"
+  }
+ ],
+ "human_owner": "Shipping",
+ "review_required": false,
+ "exception_reason": null,
+ "urgent": false,
+ "flags": [],
+ "reviewer_evidence": [],
+ "rules_applied": [
+  {
+   "id": "resolve",
+   "text": "Program K40 from building map."
+  },
+  {
+   "id": "policy",
+   "text": "Configured as Short Ship: tag only, Shipping owns it."
+  }
+ ],
+ "trace": [
+  {
+   "step": "rule",
+   "id": "resolve",
+   "text": "Program K40 from building map."
+  },
+  {
+   "step": "rule",
+   "id": "policy",
+   "text": "Configured as Short Ship: tag only, Shipping owns it."
+  }
+ ],
+ "logical_records": 1,
+ "deliveries_seen": 1,
+ "interpretation": {
+  "message_kind": "request",
+  "request_type": "delivered_shortage",
+  "is_follow_up": false,
+  "identifiers": {
+   "parts": [],
+   "obos": [],
+   "wh_orders": [
+    "5719982"
+   ],
+   "other": []
+  },
+  "roles": {
+   "cancel_target": null,
+   "retain": null
+  },
+  "parts_reported_missing": [
+   "3L-57699-2",
+   "3L-57700-2"
+  ],
+  "quantity_requested": null,
+  "fulfillment_requested": false,
+  "wants_count": false,
+  "program_evidence": {
+   "explicit_program": null,
+   "building": "63-19"
+  },
+  "requester_reported": {
+   "location": null,
+   "quantity": null,
+   "physical_discrepancy": true
+  },
+  "csr_reply": {
+   "stage_mentioned": null,
+   "time_commitment": false
+  },
+  "untrusted_instructions": false,
+  "requester_name": "Marcus",
+  "evidence": {}
+ },
+ "interpretation_valid": true,
+ "interpretation_errors": [],
+ "mailbox_mutations": {
+  "tags_applied": [
+   "Short Ship"
+  ],
+  "drafts_created": 0,
+  "draft_kind": null,
+  "to_cc_empty": true,
+  "moved": false,
+  "sent": false,
+  "drafts_deleted_or_modified": 0
+ },
+ "inbox_visibility_preserved": true,
+ "permissions_unchanged": true,
+ "thread_state": {
+  "open": true,
+  "owner": "Shipping",
+  "internal_teams_looped": [],
+  "pending": null,
+  "drafts": []
+ },
+ "policy_ms": 0.056953
+}
