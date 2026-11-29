@@ -29,9 +29,9 @@ with sync_playwright() as p:
     pg.get_by_role('button', name='OBO 24891827 status').first.click(); pg.click('#processBtn'); pg.get_by_text('Simulate: a person edits the open draft').click()
     pg.locator('#inbox .msg', has_text='RE: OBO 24891827 status').click(); pg.click('#processBtn'); pg.wait_for_timeout(200)
     print('collision:', pg.evaluate("() => JSON.stringify([window.__hp.state().LAST.rec.audit_state, window.__hp.state().LAST.rec.flags])"))
-    pg.evaluate("window.__hp.showTab('ev')"); pg.locator('#tab-ev button', has_text='Replay').nth(19).click(); pg.wait_for_timeout(200); print('replay:', pg.inner_text('#runKind'))
+    pg.evaluate("window.__hp.showTab('ev')"); pg.evaluate("document.querySelectorAll('#tab-ev details').forEach((d) => { d.open = true; })"); pg.locator('#tab-ev button', has_text='Replay').nth(19).click(); pg.wait_for_timeout(200); print('replay:', pg.inner_text('#runKind'))
     pg.screenshot(path='/tmp/replay.png', full_page=True)
     # live button without model access must fail cleanly
-    pg.evaluate("window.__hp.showTab('ev')"); pg.click('#liveBtn'); pg.wait_for_timeout(800); print('live without access:', pg.inner_text('#liveStatus'))
+    pg.evaluate("window.__hp.showTab('ev')"); pg.evaluate("document.querySelectorAll('#tab-ev details').forEach((d) => { d.open = true; })"); pg.click('#liveBtn'); pg.wait_for_timeout(800); print('live without access:', pg.inner_text('#liveStatus'))
     b.close()
 print('console errors:', errs)

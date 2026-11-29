@@ -110,17 +110,19 @@ The three failures from the independent first run were the most useful result: i
 
 ## What is real, mocked and not built
 
-| Piece | Status |
-|---|---|
-| Model reading of each email | Real, recorded from live runs. The demo replays the recordings |
-| Policy, validation, thread state | Real code, tested against synthetic mocks |
-| Draft wording | Templates filled by code. No model wording pass |
-| Mailbox and the five WMS lookups | Mocked from fixture data |
-| Sending, moving mail, WMS writes | Not built. No code path sends or writes |
-| Site-owner approval of a rule | Simulated by a button. Holding activation until the regression rerun passes is not built |
-| CSR review queue and monitoring | Proposed in the ARD, not built. The Operator tab is a demonstration view |
-| Sender authentication, requester entitlement | Not built. Production work |
-| Human expert adjudication, live mail | Not done |
+| Piece | Status | Why not yet, and what it needs |
+|---|---|---|
+| Model reading of each email | Real, recorded from live runs. The demo replays the recordings | |
+| Policy, validation, thread state | Real code, tested against synthetic mocks | |
+| Draft wording | Templates filled by code | Free wording needs a check on tone and disclosure that does not exist yet |
+| Mailbox and the five WMS lookups | Mocked from fixture data | No mailbox access and no API approval. Needs both |
+| Sending, moving mail, WMS writes | Not built | Draft-only by design. Sending needs approval per class on assisted-phase evidence |
+| Site-owner approval of a rule | Simulated by a button | No real owner here. Production holds activation until approval and the regression rerun both pass |
+| CSR review queue and monitoring | Not built. The Operator tab is a demonstration view | Depends on the real mailbox and real volume |
+| Sender authentication, requester entitlement | Not built | Test senders are synthetic. Needs the mailbox's authentication results and an approved identity list |
+| Human expert adjudication, live mail | Not done | Needs real mail and the site's reviewers |
+
+The steps from here to a pilot, with the gate for each, are in [docs/production.md](docs/production.md) and on the demo's "Real, mocked and next" tab.
 
 ## Explore further
 

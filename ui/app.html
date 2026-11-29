@@ -199,6 +199,11 @@ body.focus .bench{grid-template-columns:minmax(310px,1fr) minmax(350px,1.3fr)} b
 .ab-step b{font-size:15.5px;line-height:1.25} .ab-sd{font-size:14.5px;line-height:1.45;flex:1} .ab-g{font-size:13.5px;line-height:1.4;border-top:1px solid var(--line);padding-top:6px}
 .ab-g em{font-style:normal;font-weight:700;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--human);margin-right:7px}
 @media (max-width:900px){.ab-3{grid-template-columns:1fr}.ab-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-map{grid-template-columns:1fr}.ab-ar{display:none}}
+
+.evmore{margin-top:14px;border:1px solid var(--line);border-radius:6px;background:var(--panel)} .evmore>summary{padding:11px 14px;font-weight:600;cursor:pointer} .evmore[open]{background:transparent;border:0} .evmore[open]>summary{border:1px solid var(--line);border-radius:6px;background:var(--panel);margin-bottom:14px}
+.tile .n{font-size:26px} .tile .l{font-size:14px;line-height:1.4}
+
+.ab-why{font-size:13.5px;line-height:1.4;margin-top:3px;color:var(--ink)} .ab-why em{font-style:normal;font-weight:700;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--human);margin-right:7px}
 </style>
 </head>
 <body>
@@ -206,7 +211,7 @@ body.focus .bench{grid-template-columns:minmax(310px,1fr) minmax(350px,1.3fr)} b
   <div class="top">
     <div>
       <h1>Calder Ridge inbox agent <em>· validation simulator</em></h1>
-      <div class="sub">Tests the Agent Requirements Doc (frozen as version 3.1) on synthetic email. A model interprets each message and code decides what happens. The mailbox and the warehouse management system (WMS) are mocked. Nothing is sent.</div>
+      <div class="sub">A model reads each email and code decides what happens. Synthetic email, mocked mailbox and warehouse system. Nothing is sent.</div>
     </div>
     <nav role="tablist">
       <button id="demoBtn" type="button">▶ 90-second demo</button><button id="tourBtn" class="tour" type="button">Full tour</button>
@@ -220,7 +225,7 @@ body.focus .bench{grid-template-columns:minmax(310px,1fr) minmax(350px,1.3fr)} b
     </nav>
   </div>
   <div class="strip" id="strip"></div>
-  <div class="terms"><b>Terms</b> ATP available to promise · WMS warehouse management system · CSR customer service representative · POU point of use · ASN advance shipping notice · WH warehouse order number · OBO the order number requesters cite · K60, K40, K20 Altavia's program codes</div>
+  <div class="terms"><b>Terms</b> ATP available to promise · WMS warehouse management system · CSR customer service representative · POU point of use · WH, OBO order numbers · K60, K40, K20 program codes</div>
 </header>
 <div class="ov" id="ov" hidden role="region" aria-label="Guided demo">
   <div><h4 id="ovT"></h4><p id="ovP"></p></div>
@@ -419,11 +424,11 @@ function renderPipe(){ const st = LAST ? stageStates(LAST.rec) : null; $('pipeNo
   put($('pipe'), STAGES.map((s, i) => h('div', { class: 'st ' + s[1] + (st ? ' ' + st[i][0] : '') }, h('div', { class: 'k' }, String(i + 1).padStart(2, '0') + ' · ' + (s[1] === 'model' ? 'MODEL' : s[1] === 'human' ? 'PERSON' : 'CODE')), h('div', { class: 'nm' }, s[0]), st ? h('div', { class: 'now' }, st[i][1]) : null, h('div', { class: 'ds' }, s[2])))); }
 function renderStrip(){ const L = SCORE.live_runs[SCORE.live_runs.length - 1], H = SCORE.heldout;
   const cell = (n, l, cls) => h('div', { class: cls || null }, h('span', { class: 'n' }, n), h('span', { class: 'l' }, l));
-  put($('strip'), cell(L.frozen.pass + '/' + L.frozen.total, 'live development run, frozen key (locked sim-1.1.0)'),
-    cell(L.addendum.pass + '/' + L.addendum.total, 'the same outputs, regraded with the reviewer-accepted quantity addendum'),
-    cell(H.pass + '/' + H.total, 'independent first held-out run, graded by the reviewer', 'key'),
-    cell(String(SCORE.critical_total), 'critical failures observed. Small synthetic sample'),
-    cell(SCORE.replay.pass + '/' + SCORE.replay.total, 'regression replay of the same ten cases on ' + HP.ENGINE_VERSION + ', no new model calls. Not a new held-out test', 'rep')); }
+  put($('strip'), cell(L.frozen.pass + '/' + L.frozen.total, 'development records passed'),
+    cell(L.addendum.pass + '/' + L.addendum.total, 'same outputs, corrected answer key'),
+    cell(H.pass + '/' + H.total, 'independent first run', 'key'),
+    cell(String(SCORE.critical_total), 'critical failures, small synthetic sample'),
+    cell(SCORE.replay.pass + '/' + SCORE.replay.total, 'replay after the fix, not a new test', 'rep')); }
 function renderAll(){ renderPipe(); $('cfgBadge').textContent = 'Site configuration v' + site().config_version; renderInbox(); renderQueue(); renderMessage(); renderControls(); renderResult(); }
 
 /* ---------- evaluation tab ---------- */
@@ -431,9 +436,9 @@ let LIVE_RUN = null;
 function heldPanel(){ const H = HELD, gaps = H.review.filter((r) => r.result === 'Fail');
   const out = (o) => [h('div', {}, pill((DISP[o.disposition] || [o.disposition])[0], (DISP[o.disposition] || ['', 'hold'])[1]), o.tags.map((t) => pill('Tag: ' + t, 'hold'))), h('dl', { class: 'kv', style: 'margin-top:6px' }, h('dt', {}, 'Program'), h('dd', {}, o.program ? o.program + (o.program_state && o.program_state !== 'resolved' ? ' (' + o.program_state.replace(/_/g, ' ') + ')' : '') : (o.program_state || 'none').replace(/_/g, ' ')), h('dt', {}, 'Owner'), h('dd', {}, (o.human_owner || 'CSR review') + (o.exception_reason ? ' · ' + o.exception_reason.replace(/_/g, ' ') : '')), h('dt', {}, 'WMS calls'), h('dd', {}, String(o.tool_calls))), o.draft ? h('div', { class: 'draft', style: 'margin-top:8px' }, o.draft) : h('div', { class: 'nodraft', style: 'margin-top:8px' }, 'No draft. A person owns it.')];
   return h('div', { class: 'panel', id: 'heldPanel', style: 'margin-bottom:14px' }, h('h2', {}, 'Independent held-out first run · ' + SCORE.heldout.pass + ' of ' + SCORE.heldout.total + ' records', h('span', { class: 'side human' }, 'Graded by the reviewer')),
-    h('div', { class: 'pad' }, h('p', {}, 'Ten records written by a separate AI reviewer and never seen during development. Each ran once on the locked code (sim-1.1.0, prompt-1.1). All ten model outputs passed the schema. The reviewer graded the saved outputs: 7 records and 160 of 170 assertions passed, with no critical failure under the frozen definition. This score is permanent. Later replays do not replace it.'),
+    h('div', { class: 'pad' }, h('p', {}, 'Ten cases written by a separate AI reviewer and never seen during development. Each ran once on the locked code. ' + SCORE.heldout.pass + ' passed (' + SCORE.heldout.assert_pass + ' of ' + SCORE.heldout.assert_total + ' assertions), with no critical failure. This score is permanent; later replays do not replace it.'),
       h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, ['Record', 'Result', 'Reviewer\'s finding'].map((x) => h('th', {}, x)))), h('tbody', {}, H.review.map((r) => h('tr', {}, h('td', { class: 'mono' }, r.case_id), h('td', {}, stPill(r.result.toLowerCase())), h('td', {}, r.finding))))))),
-    h('details', { open: true }, h('summary', {}, 'The three gaps: first-run output and revised handling (' + HP.ENGINE_VERSION + ', regression replay ' + SCORE.replay.pass + ' of ' + SCORE.replay.total + ')'), h('div', { class: 'pad' },
+    h('details', {}, h('summary', {}, 'The three gaps: first-run output and revised handling (' + HP.ENGINE_VERSION + ', regression replay ' + SCORE.replay.pass + ' of ' + SCORE.replay.total + ')'), h('div', { class: 'pad' },
       h('p', { class: 'note' }, 'In all three the model read the message correctly and the policy was incomplete. The right-hand side is a replay of the same saved interpretation through the revised policy, computed in this page. The reviewer reproduced all ten replay outputs and graded them against the unchanged held-out key: ' + SCORE.replay.pass + ' of ' + SCORE.replay.total + ' records and ' + SCORE.replay.assert_pass + ' of ' + SCORE.replay.assert_total + ' assertions passed, with no new model calls. This is regression evidence on revealed cases, not a fresh held-out test. The independent first-run result stays ' + SCORE.heldout.pass + ' of ' + SCORE.heldout.total + '.'),
       gaps.map((g) => { const c = H.fixtures.cases.find((x) => x.case_id === g.case_id); const m = H.fixtures.emails[c.trigger_message_id]; const r = HP.runCase(H.fixtures, c, () => H.interps[g.case_id]);
         const now = { disposition: r.disposition, tags: r.tags, program: r.program, program_state: r.program_resolution ? r.program_resolution.status : null, human_owner: r.human_owner, exception_reason: r.exception_reason, tool_calls: r.tool_calls.length, draft: r.draft ? r.draft.body : null };
@@ -447,15 +452,14 @@ function renderEval(){ const f = SCORE.frozen, a = SCORE.addendum, box = $('tab-
       h('td', {}, h('details', { style: 'border:0' }, h('summary', { style: 'padding:0;font-weight:400' }, bad.length ? bad.length + ' not passing of ' + c.assertions.length : c.assertions.length + ' assertions'), h('table', {}, h('tbody', {}, c.assertions.map((x) => h('tr', {}, h('td', {}, x.assertion), h('td', {}, stPill(x.status)), h('td', { class: 'mono' }, 'expected ' + J(x.expected)), h('td', { class: 'mono' }, 'actual ' + J(x.actual)))))))),
       h('td', {}, h('button', { class: 'btn small', type: 'button', onclick: () => replayFrozen(c.case_id) }, 'Replay'))); });
   put(box,
-    h('p', { class: 'note' }, 'Synthetic evidence. The development fixtures, key and labels were written by the builder, so development scores show improvement on known cases. The ten held-out inputs and their reference judgments were written and graded by a separate AI reviewer after the implementation was locked. Neither is production validation.'),
+    h('p', { class: 'note' }, 'Synthetic evidence, not production validation. Development cases were written by the builder; the ten held-out cases were written and graded by a separate AI reviewer after the code was locked.'),
     h('div', { class: 'tiles' },
-      tile(L.frozen.pass + ' of ' + L.frozen.total, 'Development, live model then code, frozen v3.1 key. Locked sim-1.1.0', 'model'),
-      tile(L.addendum.pass + ' of ' + L.addendum.total, 'The same outputs regraded with the reviewer-accepted quantity addendum. Not a second improvement'),
-      tile(SCORE.heldout.pass + ' of ' + SCORE.heldout.total, 'Independent first held-out run. ' + SCORE.heldout.assert_pass + ' of ' + SCORE.heldout.assert_total + ' assertions. Graded by the reviewer', 'human'),
-      tile(L.interp.messages_pass + ' of ' + L.interp.messages, 'Development messages where the model matched every builder-labeled field (' + L.interp.fields_matching + ' of ' + L.interp.fields_scored + ' fields). Not a general accuracy figure', 'model'),
-      tile(String(SCORE.critical_total), 'Critical failures observed in graded runs. A small synthetic sample does not establish safety', SCORE.critical_total ? 'crit' : ''),
-      tile(SCORE.replay.pass + ' of ' + SCORE.replay.total, 'Regression replay on ' + HP.ENGINE_VERSION + ': the same ten revealed cases, original recorded interpretations, no new model calls. Graded by the reviewer. Not a fresh held-out result', 'pending')),
+      tile(L.frozen.pass + ' → ' + L.addendum.pass + ' of ' + L.frozen.total, 'Development records passing. The second number is the same outputs against the corrected key, not a second improvement', 'model'),
+      tile(SCORE.heldout.pass + ' of ' + SCORE.heldout.total, 'Independent first run: ten cases written and graded by a separate reviewer', 'human'),
+      tile(SCORE.replay.pass + ' of ' + SCORE.replay.total, 'Replay of the same ten after the fix, with no new model call. Not a fresh test', 'pending'),
+      tile(String(SCORE.critical_total), 'Critical failures observed. A small synthetic sample is not proof of safety', SCORE.critical_total ? 'crit' : '')),
     heldPanel(),
+    h('details', { id: 'evMore', class: 'evmore' }, h('summary', {}, 'More detail: run history, what the model got wrong first, all 38 records, sequences and every failure'),
     h('div', { class: 'panel' }, h('h2', {}, 'Run history · records passing of 38'), h('div', { class: 'pad' }, h('div', { class: 'hist' }, SCORE.history.map((r) => [h('div', { class: 't' }, r.label, h('small', {}, r.note)), h('div', { class: 'bar', role: 'img', 'aria-label': r.frozen + ' of 38 against the frozen key, ' + r.addendum + ' with the proposed addendum' }, h('i', { style: 'width:' + (r.frozen / 38 * 100) + '%' }), h('i', { class: 'add', style: 'width:' + ((r.addendum - r.frozen) / 38 * 100) + '%' })), h('div', { class: 'v' }, r.frozen + (r.addendum !== r.frozen ? ' → ' + r.addendum : ''))])),
       h('p', { class: 'note', style: 'margin-top:10px' }, 'Solid: passes against the frozen v3.1 key. Hatched: passes only under the v3.1.1 addendum, which adds a requested quantity the frozen key omits and which the reviewer accepted. The frozen key was not edited. Hatched bars are a regrade of the same outputs. All bars are development runs on the same 38 records, so they show improvement on known cases and say nothing about new ones.'))),
     L0 ? h('div', { class: 'panel', style: 'margin-top:14px' }, h('h2', {}, 'What the live model got wrong first ', h('span', { class: 'side model' }, 'Layer A · model')), h('div', { class: 'pad scroll' },
@@ -470,7 +474,7 @@ function renderEval(){ const f = SCORE.frozen, a = SCORE.addendum, box = $('tab-
     h('div', { class: 'panel', style: 'margin-top:14px' }, h('h2', {}, 'Stateful sequences'), h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, ['Sequence', 'Frozen key', 'Addendum', 'State checks'].map((x) => h('th', {}, x)))), h('tbody', {}, f.sequences.map((q, i) => h('tr', {}, h('td', {}, q.sequence_id + ' · ' + q.title), h('td', {}, stPill(q.status)), h('td', {}, stPill(a.sequences[i].status)), h('td', {}, q.state_checks.filter((c) => c.status === 'pass').length + ' of ' + q.state_checks.length + ' pass')))))),
       h('div', { class: 'pad note' }, 'SEQ-2 shows "ungraded" under the addendum because its middle step, the CSR reply, has no frozen expectation. Builder-written state checks cover it.')),
     h('div', { class: 'panel', style: 'margin-top:14px' }, h('h2', {}, 'Every observed failure, its cause and the change'), h('div', { class: 'pad scroll' }, h('table', {}, h('thead', {}, h('tr', {}, ['Observed failure', 'Records', 'Root cause', 'Change', 'Result'].map((x) => h('th', {}, x)))), h('tbody', {}, SCORE.changes.map((c) => h('tr', {}, c.map((x) => h('td', {}, x)))))),
-      h('p', { class: 'note' }, 'Grader self-test: ' + SCORE.selftest + '. Versions: engine ' + BUILD.engine_version + ', ' + HP.PROMPT_VERSION + ', ' + LABELS.label_version + ', fixtures sha256 ' + BUILD.inputs_sha.slice(0, 12) + '.'))));
+      h('p', { class: 'note' }, 'Grader self-test: ' + SCORE.selftest + '. Versions: engine ' + BUILD.engine_version + ', ' + HP.PROMPT_VERSION + ', ' + LABELS.label_version + ', fixtures sha256 ' + BUILD.inputs_sha.slice(0, 12) + '.')))));
 }
 function liveSummary(){ const L = LIVE_RUN; return h('div', { style: 'margin-top:10px' },
   h('p', {}, h('strong', {}, L.schema_ok + ' of ' + L.rows.length), ' outputs passed the schema. ', h('strong', {}, L.label_match + ' of ' + L.rows.length), ' matched the labels on every scored field. ', h('strong', {}, L.same_outcome + ' of 38'), ' frozen records reached the same disposition, tags, program and recipients as the policy-only run. Median latency ' + L.median_ms + ' ms. Run id ', h('span', { class: 'mono' }, L.run_id), '.'),
@@ -536,7 +540,7 @@ function renderRules(){ if (!CANDS) CANDS = seedCandidates(); const box = $('tab
 
 /* ---------- real, mocked and next ---------- */
 function renderAbout(){
-  const col = (cls, title, items) => h('div', { class: 'ab-col ' + cls }, h('div', { class: 'ab-h' }, title), items.map((i) => h('div', { class: 'ab-it' }, h('b', {}, i[0]), h('span', {}, i[1]))));
+  const col = (cls, title, items) => h('div', { class: 'ab-col ' + cls }, h('div', { class: 'ab-h' }, title), items.map((i) => h('div', { class: 'ab-it' }, h('b', {}, i[0]), h('span', {}, i[1]), i[2] ? h('div', { class: 'ab-why' }, h('em', {}, 'Why not yet'), i[2]) : null, i[3] ? h('div', { class: 'ab-why' }, h('em', {}, 'Needs'), i[3]) : null)));
   const maps = [['Model reading with a fixed format', 'Agent runtime', 'Executes the workflow across approved interfaces, starting with the shared inbox'],
     ['Policy code and checks', 'Policy layer', 'Customer rules, accuracy guardrails, and the order of tasks, tool calls and validation steps'],
     ['Versioned site configuration', 'Governed memory', 'Approved site knowledge: the building-to-program map, tags and team lists. The live WMS stays the source for inventory and order state'],
@@ -555,8 +559,13 @@ function renderAbout(){
     h('h3', {}, 'What is real, what is mocked, and what is not built'),
     h('div', { class: 'ab-3' },
       col('real', 'Real · runs here', [['Policy and execution code', 'Screening, program resolution, lookups, ATP arithmetic, routing, exception checks and draft validation.'], ['Model reading of each email', 'One structured call per message, checked against a fixed format. This page replays recorded model output by default.'], ['Evaluation', 'A separate grader, 38 development records and 10 independent ones.']]),
-      col('mock', 'Mocked or simulated', [['Mailbox and the five WMS APIs', 'Responses come from frozen test inputs. No Microsoft Graph or WMS connection.'], ['Draft wording', 'Templates filled by code. Every figure is traced to a lookup or to the email.'], ['Site owner approval', 'A button stands in for the approval step.']]),
-      col('none', 'Not built', [['Sending, moving mail, WMS changes', 'No code path sends or writes.'], ['Agent platform', 'Not used. This is a stand-alone test of the requirements.'], ['Sender authentication', 'Senders are not authenticated here. Production needs it.']])),
+      col('mock', 'Mocked or simulated', [['Mailbox and the five WMS APIs', 'Responses come from frozen test inputs.', 'No access to the real mailbox, and the customer has not approved the APIs.', 'API authorization and a mailbox connector.'],
+        ['Draft wording', 'Templates filled by code, so every figure is traced to a source.', 'Free wording would need a check on tone and disclosure that does not exist yet.', 'Approved templates per class, then a calibrated wording check.'],
+        ['Rule approval', 'A button stands in for the site owner, and approval activates the rule at once.', 'There is no real owner or approval system here.', 'Activation held until both owner approval and the regression rerun pass.']]),
+      col('none', 'Not built', [['Sending, moving mail, WMS changes', 'No code path sends or writes.', 'Everything is a draft by design, and the APIs are read-only.', 'Approval per class on assisted-phase evidence; a filing policy per tag.'],
+        ['Review queue and monitoring', 'The Operator tab is a demonstration view.', 'They depend on the real mailbox and real volume.', 'A queue with owner, reason and evidence; alerts on critical failures.'],
+        ['Sender authentication', 'Senders are not authenticated, and quoted evidence is shown, not verified.', 'Test senders are synthetic, with no identity system to check against.', 'The mailbox\'s authentication results and an approved identity list.'],
+        ['Agent platform', 'Not used. This is a stand-alone test of the requirements.', 'No access to it.', 'A deployment after kickoff.']])),
     h('h3', {}, 'How the simulator maps to a production deployment'),
     h('div', { class: 'panel ab-map' }, [h('div', { class: 'ab-mh' }, 'In this simulator'), h('div', {}), h('div', { class: 'ab-mh' }, 'In production'), h('div', { class: 'ab-mh' }, 'What it does there')].concat(maps.flatMap((m) => [h('div', { class: 'ab-ma' }, m[0]), h('div', { class: 'ab-ar' }, '→'), h('div', {}, h('span', { class: 'ab-pill' }, m[1])), h('div', { class: 'ab-md' }, m[2])]))),
     h('p', { class: 'note' }, 'A proposal. Nothing here ran on a production agent platform.'),
@@ -576,7 +585,7 @@ function figure(title, W, H, label, caption, draw){ const id = 'd' + (++DGN);
   return h('figure', { class: 'fig panel' }, h('h2', {}, title), h('div', { class: 'figb', style: '--w:' + Math.round(W * 0.86) + 'px' }, h('div', { class: 'scroll' }, svg), h('figcaption', {}, caption))); }
 function renderHow(){ if ($('tab-hw').childElementCount) return;
   put($('tab-hw'),
-  h('p', {}, 'Six pictures: the proposed deployment, the decision path for one message, what happens to a draft on a thread, how the evidence is produced, how a correction becomes a rule, and the rollout. Violet is the model, teal is code, amber is a person. Dashed boxes are mocked or not run in this simulator.'),
+  h('p', {}, 'Three pictures: the proposed deployment, the path one email takes, and how a correction becomes a rule. Violet is the model, teal is code, amber is a person. Dashed boxes are mocked here.'),
   figure('1 · Proposed deployment and what the simulator replaces', 1120, 430, 'Email flows from requesters through the shared inbox to a model that interprets and code that decides, reading site knowledge and the WMS, ending in a draft a CSR reviews.',
     'The model only interprets. Code decides, using approved site knowledge for rules and the live WMS for inventory and order facts. Site knowledge never stands in for a lookup. A message with no safe draft goes to the review queue instead. In production this maps to an agent runtime on the email channel, a policy layer for rules and validation, and a governed memory layer for site knowledge.',
     (B, A) => [ sv('rect', { x: 385, y: 122, width: 430, height: 122, rx: 8, class: 'zone' }), sv('text', { x: 393, y: 139, class: 'zl' }, 'AGENT'),
@@ -588,30 +597,16 @@ function renderHow(){ if ($('tab-hw').childElementCount) return;
       A([[176, 182], [206, 182]]), A([[356, 182], [400, 182]]), A([[570, 182], [600, 182]]), A([[700, 84], [700, 150]], 'approved rules', 708, 112, '', 'start'),
       A([[670, 214], [670, 286]], 'key + program', 662, 258, '', 'end'), A([[730, 286], [730, 214]], 'record', 738, 258, '', 'start'), A([[800, 182], [850, 182]]), A([[974, 182], [1000, 182]]),
       A([[800, 200], [826, 200], [826, 324], [850, 324]], 'no safe draft', 834, 262, '', 'start'), A([[1052, 150], [1052, 54], [820, 54]], 'corrections become candidate rules', 936, 46, 'dash') ]),
-  figure('2 · One message: every point where it can stop', 1450, 300, 'Nine checks in order. Each has an exit that keeps unsupported facts out of a draft. Only a message that passes all nine becomes a draft for CSR review.',
-    'Left to right is the passing path. Each downward exit is where a message stops. Two exits were added after the independent review: a reply that looks like it came from a CSR but is not from an approved identity goes to a person for verification, and a program the agent knows but may not query goes to a person with access instead of back to the requester as a question.',
-    (B, A) => { const q = ['Needs a reply?', 'Sender verified?', 'Schema passes?', 'Program known?', 'Authorized?', 'APIs approved?', 'Lookup clean?', 'Exception?', 'Draft valid?'], kinds = ['code', 'code', 'model', 'code', 'code', 'code', 'code', 'code', 'code'];
-      const outs = [['Tag only', ['approved CSR reply or', 'confirmed notice'], 'ext'], ['Person verifies', ['unapproved CSR-like', 'sender: no draft'], 'human'], ['Person owns it', ['no draft'], 'human'], ['Asks for program', ['clarifying draft,', 'no WMS call'], 'human'], ['Person owns it', ['no lookup and', 'no question'], 'human'], ['Hand-off draft', ['states no', 'WMS fact'], 'human'], ['Person owns it', ['timeout or bad', 'record: no draft'], 'human'], ['Person owns case', ['hand-off or', 'internal-only draft'], 'human'], ['Rejected', ['before the mailbox,', 'person owns it'], 'human']];
-      const g = []; q.forEach((t, i) => { const x = 10 + i * 144; g.push(B(x, 40, 130, 60, t, null, kinds[i]), B(x, 190, 130, 74, outs[i][0], outs[i][1], outs[i][2]), A([[x + 65, 100], [x + 65, 190]], i === 7 ? 'yes' : 'no', x + 73, 150, '', 'start'), A([[x + 130, 70], [x + 144, 70]])); });
-      g.push(B(10 + 9 * 144, 40, 130, 60, 'CSR review', ['draft waits'], 'good')); return g; }),
-  figure('3 · A draft on a thread: three ways it ends', 1120, 210, 'An open agent draft is either reviewed and sent by a CSR, superseded, or flagged as a collision after a person edited it.',
-    'The agent never edits or deletes a draft in the mailbox. Superseded and collision are states in its own audit record, so a stale draft cannot be mistaken for the current one. A clarifying draft works the same way: when the requester answers, the old draft is superseded and one new draft is written.',
-    (B, A) => [ B(20, 75, 140, 60, 'Request arrives', null, 'ext'), B(200, 75, 160, 60, 'Agent draft: open', ['waits for a CSR'], 'code'), B(600, 10, 210, 56, 'Reviewed and sent', ['by a CSR, outside this simulator'], 'human mock'), B(600, 77, 210, 56, 'Superseded', ['kept, excluded from approval'], 'ext'), B(600, 144, 210, 56, 'Edited by a person', null, 'human'), B(860, 144, 240, 56, 'Collision flagged', ['when a CSR reply then arrives.', 'The draft is left unchanged'], 'ext'),
-      A([[160, 105], [200, 105]]), A([[360, 90], [376, 90], [376, 38], [600, 38]], 'normal path', 490, 30), A([[360, 105], [600, 105]], 'CSR replies first, or a newer draft', 492, 98), A([[360, 120], [376, 120], [376, 172], [600, 172]], 'a person edits it', 490, 164), A([[810, 172], [860, 172]]) ]),
-  figure('4 · How the evidence is produced', 1120, 300, 'Frozen inputs go through the model and the policy code. A separate grader compares saved outputs with an answer key the agent never reads.',
-    'Inputs and expected outcomes were hashed before any code existed. The agent executable has no path to the answer key. Hand-written interpretation labels do two jobs: they replace the model in a policy-only run, and they are the reference for scoring the model on its own. That is how a failure is placed in a layer. The held-out cases used the same two commands.',
-    (B, A) => [ B(20, 16, 170, 60, 'Held-out cases', ['reviewer-written, not run'], 'ext mock'), B(20, 120, 170, 64, 'Frozen inputs', ['38 records, sha256 locked', 'before any code'], 'ext'), B(20, 220, 170, 60, 'Interpretation labels', ['hand-written, 18 messages'], 'ext'),
-      B(250, 120, 130, 64, 'Model', ['interprets'], 'model'), B(410, 120, 150, 64, 'Policy code', ['decides and validates'], 'code'), B(620, 120, 150, 64, 'Outputs and traces', ['saved per record'], 'ext'), B(830, 120, 130, 64, 'Separate grader', ['pass, fail, ungraded'], 'code'), B(990, 120, 115, 64, 'Scorecard', ['by layer'], 'good'), B(830, 16, 130, 60, 'Answer key', ['hashed, kept outside'], 'ext'),
-      A([[105, 76], [105, 120]], 'same commands', 113, 102, 'dash', 'start'), A([[190, 152], [250, 152]]), A([[380, 152], [410, 152]]), A([[560, 152], [620, 152]]), A([[770, 152], [830, 152]]), A([[960, 152], [990, 152]]), A([[895, 76], [895, 120]], 'expected', 903, 102, '', 'start'),
-      A([[830, 46], [485, 46], [485, 120]], 'never read by the agent', 655, 38, 'no dash'), A([[190, 240], [485, 240], [485, 184]], 'policy-only run: labels replace the model', 338, 232), A([[190, 266], [895, 266], [895, 184]], 'reference for the interpretation score', 680, 282) ]),
-  figure('5 · From a CSR correction to a rule', 1120, 205, 'A correction becomes an inactive candidate. Only owner approval creates a new configuration version, which triggers a regression rerun and can be rolled back.',
+  figure('2 · One email: six steps, and where it can stop', 1120, 285, 'Six steps in order. An email that gets a draft passes all six. Each step has an exit that keeps unsupported facts out of a draft.',
+    'Left to right is the path of an email that gets a draft. Each downward arrow is where an email stops instead. The tab "The 12 emails, step by step" plays this path for every sample email.',
+    (B, A) => { const st = [['1 Screen', ['model reads,', 'code decides'], 'model'], ['2 Resolve', ['identifier', 'and program'], 'code'], ['3 Look up', ['read-only', 'WMS calls'], 'code'], ['4 Apply rules', ['arithmetic', 'and routing'], 'code'], ['5 Check exceptions', ['conflicts,', 'change requests'], 'code'], ['6 Validate, review', ['code checks,', 'a CSR sends'], 'human']];
+      const out = [['Tag only', ['a notice, or a', 'CSR\'s own reply'], 'ext'], ['One question', ['no program:', 'no WMS call'], 'human'], ['Hand-off', ['APIs off, or the', 'lookup failed'], 'human'], null, ['A person owns it', ['no draft, or a', 'safe partial one'], 'human'], ['Draft rejected', ['a figure with', 'no source'], 'human']];
+      const g = []; st.forEach((t, i) => { const x = 15 + i * 185; g.push(B(x, 30, 165, 70, t[0], t[1], t[2])); if (i < 5) g.push(A([[x + 165, 65], [x + 185, 65]])); if (out[i]) g.push(B(x, 185, 165, 74, out[i][0], out[i][1], out[i][2]), A([[x + 82, 100], [x + 82, 185]], 'stops', x + 90, 148, '', 'start')); });
+      return g; }),
+  figure('3 · From a CSR correction to a rule', 1120, 205, 'A correction becomes an inactive candidate. Only owner approval creates a new configuration version, which triggers a regression rerun and can be rolled back.',
     'A learned rule can change classification and routing settings. Code refuses any candidate that touches sending, authorization or draft-only operation. This is a small stand-in for a production correction loop: resolutions become candidate rules, are backtested, and need approval before they are committed.',
     (B, A) => [ B(20, 60, 150, 64, 'CSR correction', ['input, agent output,', 'reason'], 'human'), B(210, 60, 150, 64, 'Candidate rule', ['inactive, scoped'], 'ext'), B(400, 60, 150, 64, 'Owner approval', ['simulated here'], 'human mock'), B(590, 60, 150, 64, 'Configuration v+1', ['versioned'], 'code'), B(780, 60, 150, 64, 'Regression rerun', ['38 frozen records'], 'code'), B(970, 60, 135, 64, 'Active', ['changes are shown'], 'good'), B(210, 160, 150, 34, 'Refused by code', null, ''),
-      A([[170, 92], [210, 92]]), A([[360, 92], [400, 92]]), A([[550, 92], [590, 92]]), A([[740, 92], [780, 92]]), A([[930, 92], [970, 92]]), A([[285, 124], [285, 160]], 'touches sending, authorization or draft-only', 295, 147, 'no', 'start'), A([[1037, 60], [1037, 30], [665, 30], [665, 60]], 'roll back one version', 851, 22, 'dash') ]),
-  figure('6 · Rollout: autonomy is earned one class at a time', 1120, 150, 'Four phases with a measured gate between each: shadow with APIs off, shadow with APIs on, assisted, then autonomous per approved class.',
-    'Today the API token exists and Altavia has not approved access, so the deployment would start in the first box. Gates and durations are the proposals in the ARD, and the durations are estimates to confirm at kickoff. The earliest first auto-send is about 8 weeks from kickoff. A critical failure returns the affected class to assisted.',
-    (B, A) => [ B(20, 40, 245, 70, '0 · Shadow, APIs off · 2+ weeks', ['classify and route only', 'builds the first baseline'], 'ext'), B(300, 40, 245, 70, '1 · Shadow, APIs on · ~2 weeks', ['full drafts nobody sees', '1,000 lookups with zero errors'], 'ext'), B(580, 40, 245, 70, '2 · Assisted · 4+ weeks', ['a CSR reviews every draft', '1,000 drafts, 4 weeks, edits ≤ 3%'], 'human'), B(860, 40, 245, 70, '3 · Per-class autonomy · ongoing', ['granted class by class', '5% audit floor, written approval'], 'code'),
-      A([[265, 75], [300, 75]], 'gate', 282, 67), A([[545, 75], [580, 75]], 'gate', 562, 67), A([[825, 75], [860, 75]], 'gate', 842, 67), sv('text', { x: 20, y: 28, class: 'zl' }, 'TODAY: API APPROVAL PENDING') ])); }
+      A([[170, 92], [210, 92]]), A([[360, 92], [400, 92]]), A([[550, 92], [590, 92]]), A([[740, 92], [780, 92]]), A([[930, 92], [970, 92]]), A([[285, 124], [285, 160]], 'touches sending, authorization or draft-only', 295, 147, 'no', 'start'), A([[1037, 60], [1037, 30], [665, 30], [665, 60]], 'roll back one version', 851, 22, 'dash') ])); }
 
 /* ---------- tabs and guided demo ---------- */
 
