@@ -182,6 +182,23 @@ body.focus .bench{grid-template-columns:minmax(310px,1fr) minmax(350px,1.3fr)} b
 .sb-out .big{font-size:17px;font-weight:700;margin-bottom:4px}
 .sb-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 @media (max-width:900px){.sb{grid-template-columns:1fr}.sb-pick{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ---------- real, mocked and next ---------- */
+#tab-ab h3{font-size:17px;margin:18px 0 10px} #tab-ab h3:first-child{margin-top:0} #tab-ab p.note{font-size:13.5px;margin:8px 0 0}
+.ab-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ab-col{border:1px solid var(--line);border-top:5px solid var(--good);border-radius:6px;background:var(--panel);padding:12px 15px 6px}
+.ab-col.mock{border-top-color:var(--human)} .ab-col.none{border-top-color:var(--hold)}
+.ab-h{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--good);margin-bottom:4px} .ab-col.mock .ab-h{color:var(--human)} .ab-col.none .ab-h{color:var(--hold)}
+.ab-it{padding:9px 0;border-top:1px solid var(--line)} .ab-it b{display:block;font-size:15.5px;margin-bottom:2px} .ab-it span{font-size:14.5px;line-height:1.45}
+.ab-map{display:grid;grid-template-columns:minmax(0,4fr) 22px minmax(0,3fr) minmax(0,8fr);gap:10px 12px;align-items:center;padding:14px 16px}
+.ab-mh{font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--muted)} .ab-ma{font-size:15.5px;font-weight:600} .ab-ar{color:var(--muted);font-size:18px} .ab-md{font-size:14.5px;line-height:1.45}
+.ab-pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.03em;padding:4px 11px;border-radius:5px;background:var(--code-soft);color:var(--code);border:1px solid var(--code)}
+.ab-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ab-step{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:11px 13px;display:flex;flex-direction:column;gap:5px} .ab-step.done{border-color:var(--good)}
+.ab-n{display:flex;align-items:center;gap:8px} .ab-n>span:first-child{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+.ab-step b{font-size:15.5px;line-height:1.25} .ab-sd{font-size:14.5px;line-height:1.45;flex:1} .ab-g{font-size:13.5px;line-height:1.4;border-top:1px solid var(--line);padding-top:6px}
+.ab-g em{font-style:normal;font-weight:700;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--human);margin-right:7px}
+@media (max-width:900px){.ab-3{grid-template-columns:1fr}.ab-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-map{grid-template-columns:1fr}.ab-ar{display:none}}
 </style>
 </head>
 <body>
@@ -518,38 +535,34 @@ function renderRules(){ if (!CANDS) CANDS = seedCandidates(); const box = $('tab
 }
 
 /* ---------- real, mocked and next ---------- */
-function renderAbout(){ const tbl = (head, rows) => h('div', { class: 'panel scroll' }, h('table', {}, h('thead', {}, h('tr', {}, head.map((x) => h('th', {}, x)))), h('tbody', {}, rows.map((r) => h('tr', {}, r.map((x) => h('td', {}, x)))))));
+function renderAbout(){
+  const col = (cls, title, items) => h('div', { class: 'ab-col ' + cls }, h('div', { class: 'ab-h' }, title), items.map((i) => h('div', { class: 'ab-it' }, h('b', {}, i[0]), h('span', {}, i[1]))));
+  const maps = [['Model reading with a fixed format', 'Agent runtime', 'Executes the workflow across approved interfaces, starting with the shared inbox'],
+    ['Policy code and checks', 'Policy layer', 'Customer rules, accuracy guardrails, and the order of tasks, tool calls and validation steps'],
+    ['Versioned site configuration', 'Governed memory', 'Approved site knowledge: the building-to-program map, tags and team lists. The live WMS stays the source for inventory and order state'],
+    ['Correction, approval, regression rerun', 'Correction loop', 'A resolution becomes a candidate rule, is backtested, and needs owner approval'],
+    ['Frozen records and a separate grader', 'Simulation before release', 'Learns from historical email, then runs simulations and adversarial tests until accuracy clears the bar'],
+    ['Mocked WMS APIs', 'Read-only tool calls', 'Once the customer approves API access. Any other access route is a kickoff question, not an assumption']];
+  const steps = [['Independent evaluation', 'Done once', '7 of 10 on the first run. Three policy gaps fixed; the same ten then replay 10 of 10. Next: a fresh held-out set.', 'No critical failure; every miss explained'],
+    ['Kickoff decisions', 'Next', 'Program resolution, API approval and contracts, routing, approved commitments.', 'Signed-off site configuration'],
+    ['Architecture and security review', '', 'Read-only scopes, least privilege, audit log, retention, prompt-injection handling, rollback.', 'Review approval'],
+    ['Integration build', '', 'Mailbox connector, WMS tool calls, site knowledge in Memory, the eval suite in the release pipeline.', 'Suite green, adversarial cases included'],
+    ['Shadow, APIs off · 2+ weeks', '', 'Classify and route real mail. No drafts shown. First baseline.', '300-message weekly sample scored'],
+    ['Shadow, APIs on · about 2 weeks', '', 'Full drafts that nobody sees, compared with what CSRs sent.', '97% overall and routing; 1,000 lookups, zero errors'],
+    ['Assisted · 4+ weeks per class', '', 'CSRs review every draft. Edits and declined emails are tracked.', '1,000 drafts; material edits ≤ 3%'],
+    ['Autonomy, class by class', '', 'Each expansion is a reviewed change with a kill switch. A critical failure returns the class to assisted.', 'Audit floor 5%']];
   put($('tab-ab'),
-  h('h3', {}, 'What is real, mocked and not built'),
-  tbl(['Piece', 'Status', 'Detail'], [
-    ['Policy and execution code', 'Real, runs here', 'Screening, program resolution, lookups, ATP arithmetic, routing, exception checks, draft validation and thread state. The same file runs in this page and in the offline harness.'],
-    ['Interpretation by a model', 'Real', 'One structured call per message. Output is schema-checked and the raw text is kept. Two development runs and one held-out run have been graded. By default this page replays recorded model output, and every result shows which source it used.'],
-    ['Draft wording', 'Templates filled by code', 'There is no model wording pass yet. Every figure in a draft is traced to a lookup or to the email.'],
-    ['Mailbox and the five WMS APIs', 'Mocked', 'Responses come from the frozen fixture inputs. There is no Microsoft Graph or WMS connection.'],
-    ['Sending, moving mail, WMS writes', 'Not built', 'No code path sends or writes.'],
-    ['Site owner approval', 'Simulated', 'A button stands in for the approval step.'],
-    ['Agent platform', 'Not used', 'A stand-alone test of the requirements. It does not call or copy any vendor product.'],
-    ['Held-out evaluation', 'Run once', 'Ten records written and graded by a separate AI reviewer after the lock: 7 of 10. That score is permanent. After a targeted policy revision the reviewer replayed the same ten cases from the saved interpretations: 10 of 10, as regression evidence on revealed cases. The reviewer did not call the model itself.']]),
-  h('h3', {}, 'How the simulator maps to a production deployment'),
-  tbl(['In this simulator', 'In the proposed deployment'], [
-    ['Model interpretation with a schema', 'An agent runtime executing the workflow across approved interfaces, starting with the shared inbox'],
-    ['Policy code and validators', 'A policy layer: customer-level rules, accuracy guardrails, and the ordering of tasks, tool calls and validation steps'],
-    ['Site configuration file, versioned', 'A governed memory layer: approved operating knowledge such as the building-to-program map, tag rules and team lists. The live WMS stays the source for inventory and order state'],
-    ['Correction to candidate rule, owner approval, regression rerun', 'A correction loop: operator resolutions become candidate rules, are backtested, and need owner approval before they are committed'],
-    ['38 frozen records, sequences, a separate grader', 'Simulation before release: learn from historical email, then run simulations and adversarial tests until accuracy clears the bar'],
-    ['Mocked WMS APIs', 'Read-only WMS tool calls once Altavia approves API access. Access through an existing CSR interface is a kickoff question for Altavia, not an assumption']]),
-  h('p', { class: 'note' }, 'The right-hand column is a proposal. Nothing here ran on a production agent platform.'),
-  h('h3', {}, 'From this simulator to a production pilot'),
-  tbl(['Step', 'What happens', 'Gate to pass'], [
-    ['1. Independent evaluation', 'Done once: 7 of 10 held-out records on the locked code, three policy gaps found and revised. The regression replay of those ten now passes 10 of 10. Next: a fresh independent held-out set for the revised implementation, since these ten are now known.', 'No critical failure. Every miss explained by layer'],
-    ['2. Kickoff decisions', 'Program resolution and authorization, API approval and contracts, routing and approved commitments (Appendix B).', 'Signed-off site configuration'],
-    ['3. Architecture and security review', 'Read-only mailbox and WMS scopes, least privilege, audit log, data retention, prompt-injection handling, rollback plan.', 'Review board approval'],
-    ['4. Integration build', 'Mailbox connector, WMS tool calls, site knowledge in Memory, the eval suite in the release pipeline so every prompt, rule or model change reruns it.', 'Suite green in the pipeline, including adversarial cases'],
-    ['5. Shadow, APIs off (2+ weeks)', 'Classify and route real mail with no drafts shown. Build the first accuracy and response-time baseline from CSR-adjudicated labels.', '300-message weekly sample scored'],
-    ['6. Shadow, APIs on (about 2 weeks)', 'Full drafts that nobody sees, compared with what CSRs sent.', '97% overall and routing, 1,000 eligible lookups with zero errors (evidence, not proof), zero critical failures'],
-    ['7. Assisted (4+ weeks per class)', 'CSRs review every draft. Track edit rate, false abstention and both latency clocks. User acceptance by the CSR manager.', 'At least 1,000 eligible drafts over at least 4 weeks, material edits at or under 3%, false abstention at or under 10%'],
-    ['8. Change control and class-by-class autonomy (ongoing)', 'Each expansion is a reviewed change with written approvals and a kill switch. A critical failure returns that class to assisted.', 'Audit floor of 5%, raised at launch or after changes']]),
-  h('p', { class: 'note' }, 'Thresholds and durations are the proposals in the ARD; durations are estimates to confirm at kickoff. Calder Ridge\'s 97% accuracy and 3-minute response targets, and Altavia\'s 100% expectation on deterministic lookups, are customer requirements.')); }
+    h('h3', {}, 'What is real, what is mocked, and what is not built'),
+    h('div', { class: 'ab-3' },
+      col('real', 'Real · runs here', [['Policy and execution code', 'Screening, program resolution, lookups, ATP arithmetic, routing, exception checks and draft validation.'], ['Model reading of each email', 'One structured call per message, checked against a fixed format. This page replays recorded model output by default.'], ['Evaluation', 'A separate grader, 38 development records and 10 independent ones.']]),
+      col('mock', 'Mocked or simulated', [['Mailbox and the five WMS APIs', 'Responses come from frozen test inputs. No Microsoft Graph or WMS connection.'], ['Draft wording', 'Templates filled by code. Every figure is traced to a lookup or to the email.'], ['Site owner approval', 'A button stands in for the approval step.']]),
+      col('none', 'Not built', [['Sending, moving mail, WMS changes', 'No code path sends or writes.'], ['Agent platform', 'Not used. This is a stand-alone test of the requirements.'], ['Sender authentication', 'Senders are not authenticated here. Production needs it.']])),
+    h('h3', {}, 'How the simulator maps to a production deployment'),
+    h('div', { class: 'panel ab-map' }, [h('div', { class: 'ab-mh' }, 'In this simulator'), h('div', {}), h('div', { class: 'ab-mh' }, 'In production'), h('div', { class: 'ab-mh' }, 'What it does there')].concat(maps.flatMap((m) => [h('div', { class: 'ab-ma' }, m[0]), h('div', { class: 'ab-ar' }, '→'), h('div', {}, h('span', { class: 'ab-pill' }, m[1])), h('div', { class: 'ab-md' }, m[2])]))),
+    h('p', { class: 'note' }, 'A proposal. Nothing here ran on a production agent platform.'),
+    h('h3', {}, 'From this simulator to a production pilot'),
+    h('div', { class: 'ab-steps' }, steps.map((t, i) => h('div', { class: 'ab-step' + (t[1] === 'Done once' ? ' done' : '') }, h('div', { class: 'ab-n' }, h('span', {}, String(i + 1)), t[1] ? pill(t[1], t[1] === 'Done once' ? 'good' : 'acc') : null), h('b', {}, t[0]), h('div', { class: 'ab-sd' }, t[2]), h('div', { class: 'ab-g' }, h('em', {}, 'Gate'), t[3])))),
+    h('p', { class: 'note' }, 'Thresholds and durations are the proposals in the requirements doc; durations are estimates. 97% accuracy, a 3-minute response and 100% on deterministic lookups are the customer\'s requirements.')); }
 
 /* ---------- how it works: architecture and process diagrams ---------- */
 const NS = 'http://www.w3.org/2000/svg'; let DGN = 0;
