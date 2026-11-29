@@ -4,7 +4,7 @@
 
 This is a small test bench for a requirements document, not a deployed agent. It accompanies an Agent Requirements Doc (ARD) for an email agent on a warehouse's shared customer-service inbox, and answers one question about that document: *are the requirements precise enough to build from and to test?*
 
-**[▶ Open the demo](https://arnavbansal1.github.io/inbox-agent-simulator/)** (any browser, no login). Click **90-second demo** for three steps. It replays a recorded model reading, so nothing depends on a live model call.
+**[▶ Open the demo](https://arnavbansal1.github.io/inbox-agent-simulator/)** (any browser, no login). Click **90-second demo** for four steps. It replays a recorded model reading, so nothing depends on a live model call.
 
 ![The 90-second demo: one availability request, traced from email to draft](docs/img/demo_1.png)
 
@@ -21,17 +21,20 @@ This is a small test bench for a requirements document, not a deployed agent. It
 - **Hard constraint.** The read-only WMS interfaces (APIs) exist, but the customer has not yet approved turning them on.
 - **Recommendation.** A draft-only agent with a human in the loop. A CSR reviews and sends every reply, and a person owns anything that needs judgment or physical checking.
 
-## The demo in three steps
+## The demo in four steps
 
-One email, three situations. Ines, a mechanic lead in building 63-10, asks whether six units of a part are available.
+One email in three situations, then an order-status email. Ines, a mechanic lead in building 63-10, asks whether six units of a part are available.
 
 | Step | What changes | What the agent does |
 |---|---|---|
 | 1. Enough stock | 14 on hand, 3 allocated, 2 on hold | Code computes 14 − 3 − 2 = 9 available to promise. The draft states 9 and lists the delivery team in the draft body. |
 | 2. Short stock | Only 4 available against 6 requested | The draft states 4. The intended recipient becomes Inventory Control. |
 | 3. APIs unavailable | The customer has not authorized access | No lookup, no quantity stated. A CSR owns the lookup. |
+| 4. Order status | A different email asks where an order is | Two lookups return the order record. The CSR sees each milestone with its date and the ship-to. The draft states the latest verified milestone and makes no delivery promise. |
 
 In every step the To and Cc fields stay empty, and the draft waits for a CSR.
+
+![Step 4: the order record as a tracker, with each milestone's date and the ship-to](docs/img/demo_order_status.png)
 
 ## How it works
 

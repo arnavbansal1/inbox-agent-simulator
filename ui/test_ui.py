@@ -8,7 +8,7 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto('file://' + __import__('os').path.abspath(__import__('os').path.join(__import__('os').path.dirname(__file__), '..', 'dist', 'index.html'))); pg.wait_for_timeout(500)
     pg.click('#demoBtn')
-    for i in range(3):
+    for i in range(4):
         pg.wait_for_timeout(300); print('short', i + 1, pg.inner_text('#ovT'), '=>', pg.evaluate("() => { const s = window.__hp.state(); return s.LAST ? s.LAST.rec.disposition + ' | ' + s.LAST.src.kind + ' | ' + JSON.stringify(s.LAST.rec.recipients_in_body.internal) : '-' }")); pg.click('#ovN')
     pg.click('#tourBtn')
     for i in range(10):
